@@ -2438,5 +2438,224 @@
       renderDashboard();
     });
   </script>
+<!-- OPIc Studio 애드온 v2: 기존 앱 HTML의 마지막 </script> 바로 뒤, </body> 바로 앞에 통째로 붙여넣으세요. -->
+<style>
+.snt{border-radius:4px;padding:0 1px}.snt.on{background:#fde68a}
+.w{cursor:pointer}.w:hover{background:#e0e7ff;border-radius:3px}
+.sbtn{font-size:11px;margin-right:3px;cursor:pointer;color:#4f46e5}
+.kobtn{display:block;margin-top:6px;font-size:12px;font-weight:600;color:#4338ca;background:#fff;border:1px solid #c7d2fe;border-radius:8px;padding:3px 10px;cursor:pointer}
+.kobox{margin-top:6px;padding:8px 10px;border-radius:10px;background:#eef2ff;color:#312e81;font-size:13px;line-height:1.6}
+#dictPop{position:fixed;z-index:60;max-width:240px;background:#0f172a;color:#fff;border-radius:10px;padding:8px 10px;font-size:13px;display:none}
+#dictPop a{color:#a5b4fc;text-decoration:underline}
+</style>
+<div id="dictPop"></div>
+<script>
+(() => {
+  /* ---------- 1. 모범답안 슬래시 표현 정리 ---------- */
+  const FIX = [['coastal/quiet city','quiet coastal city'],['bag/item','bag'],['plan/schedule','plan'],['service/space','service'],['booking/order','booking'],['refund/credit','refund or credit'],['park/trail area','park']];
+  CHAPTERS.forEach(ch => ch.topics.forEach(t => t.combos.forEach(c => FIX.forEach(([a, b]) => { c.answer = c.answer.split(a).join(b); }))));
+
+  /* ---------- 2. 한글 번역 [질문3개],[답변3개] (답변은 챕터1만 내장, 나머지는 파파고 링크) ---------- */
+  const KO = {
+    'ch1-t1': [['자기소개를 간단히 해주세요. 어떤 일을 하시나요?','당신의 배경은 오늘날 문제를 해결하는 방식에 어떤 영향을 주었나요?','최근 평소 하루는 어떤 모습인가요?'],
+      ['안녕하세요, 저는 한국에 사는 제품 디자이너입니다. 학사와 석사 모두 디자인공학을 공부해서, 사용자의 니즈와 기본적인 기술적 실현 가능성을 연결하는 데 익숙합니다. 그동안 초기 단계의 테크 스타트업에서도 일했는데, 모두가 여러 역할을 맡으며 빠르게 움직였습니다. 일 외의 시간에는 꽤 느긋한 편이라 커피, 산책, 드라마 보기로 재충전합니다.',
+       '디자인공학을 공부하며 복잡한 아이디어에 너무 일찍 빠지지 말라는 것을 배웠습니다. 석사 때는 간단한 프로토타입을 빠르게 테스트하고 실제 피드백을 듣는 법을 익혔습니다. 작은 스타트업 팀에 합류했을 때 그 습관이 정말 도움이 됐는데, 시간도 예산도 무한하지 않았기 때문입니다. 지금은 업무든 개인 계획이든 작게 시작해서 효과를 보고 조정합니다.',
+       '평일에는 커피로 아침을 시작하고 할 일 목록을 확인한 뒤 주요 디자인 업무에 집중합니다. 빠르게 돌아가는 환경에서 일해서, 정신이 분산되지 않도록 오후에 조용한 시간을 확보하는 편입니다. 저녁에는 화면에서 벗어나 산책하거나 저녁을 먹고 다음 날을 준비합니다.']],
+    'ch1-t2': [['직장이나 주로 하는 프로젝트에 대해 말해주세요.','최근에 했던 의미 있는 프로젝트나 업무에 대해 말해주세요.','몇 년 전과 비교해 일하는 방식이 어떻게 달라졌나요?'],
+      ['저는 제품 디자인·개발 프로젝트를 하며, 엔지니어를 비롯해 배경이 다른 팀원들과 자주 협업합니다. 작고 빠르게 움직이는 팀에서는 우선순위가 금방 바뀌기 때문에 소통이 매우 중요합니다. 보통 아이디어를 열어놓고 공유하고, 여러 안을 스케치하며, 사용자에게 무엇이 가장 중요한지 맞춥니다. 일이 역동적이지만 체계적으로 정리하는 것도 중요합니다.',
+       '몇 달 전 마감이 꽤 촉박한 프로젝트에서 제품 콘셉트를 빠르게 다듬어야 했습니다. 처음에는 아이디어는 많은데 전부 만들 시간이 부족했습니다. 그래서 가장 단순하고 명확한 버전에 먼저 집중해 실제 사용감을 테스트하자고 제안했습니다. 범위를 좁히자 팀 전체가 훨씬 빨라졌고 자신감도 생겼습니다.',
+       '몇 년 전에는 뭔가를 공유하기 전에 세부를 다듬느라 시간을 너무 많이 썼습니다. 스타트업 같은 환경에서는 너무 오래 기다리면 모두가 느려지기 때문에 달라졌습니다. 지금도 품질을 중시하지만, 거친 초안을 일찍 공유하고 솔직한 피드백을 받아 단계적으로 개선하는 편을 선호합니다.']],
+    'ch1-t3': [['지금 살고 계신 곳을 설명해주실 수 있나요?','동네에서 자주 가는 곳은 어디인가요?','이사하거나 생활 환경이 바뀐 경험에 대해 말해주세요.'],
+      ['저는 일상 루틴에 잘 맞는 아담하고 실용적인 아파트에 삽니다. 화면을 오래 보고 생각을 정리하는 일이 많아서, 집을 차분하고 어수선하지 않게 유지하는 걸 좋아합니다. 간단한 책상 공간과 물건이 쌓이지 않을 만큼의 수납, 낮에 드는 좋은 자연광이 있습니다. 바쁜 하루 뒤에 쉬기 편한 곳입니다.',
+       '동네에서는 주로 동네 카페, 편한 식당, 근처 산책로를 갑니다. 집에서 멀지 않은 조용한 카페가 있어서 분위기를 바꾸고 머리를 식히러 가끔 갑니다. 기본 가게와 대중교통이 가까워서 바쁜 평일에 시간을 많이 아낄 수 있습니다.',
+       '얼마 전 새 집으로 이사했을 때, 책, 프로토타입, 생활용품을 싸는 데 예상보다 훨씬 오래 걸렸습니다. 처음 며칠은 좋은 마트나 조용한 곳을 몰라서 낯설었습니다. 하지만 약 2주 동안 걸어서 돌아다니고 나니 집처럼 느껴지기 시작했습니다.']],
+    'ch2-t1': [['여가 시간에 집에서 보통 무엇을 하며 쉬시나요?','최근에 본 영화, 드라마, 영상 중 인상 깊었던 것에 대해 말해주세요.','지난 몇 년간 시청 습관이 어떻게 변했나요?']],
+    'ch2-t2': [['일상에서 스마트폰이나 앱을 어떻게 사용하나요?','휴대폰, 앱, 기술 도구 때문에 문제가 생긴 경험을 말해주세요.','최근 기술이나 앱을 사용하는 방식에서 무엇이 달라졌나요?']],
+    'ch2-t3': [['카페나 외식을 좋아하시나요? 어떤 곳을 좋아하세요?','쇼핑 습관이나 최근에 산 물건에 대해 말해주세요.','구매나 식당 경험에서 실망했던 때를 말해주세요.']],
+    'ch3-t1': [['보통 어떤 여행을 즐기고 어떻게 계획하나요?','여행에서 방문했던 기억에 남는 장소를 말해주세요.','여행 중에 일어난 예상치 못한 상황을 말해주세요.']],
+    'ch3-t2': [['좋아하는 공원이나 야외 공간을 설명해주세요.','어떤 가벼운 운동이나 야외 활동을 하나요?','산책이나 운동 중 특별한 일이 있었던 때를 말해주세요.']],
+    'ch3-t3': [['일상에서 예상치 못한 문제를 보통 어떻게 처리하나요?','예상치 못한 문제를 겪고 해결했던 경험을 말해주세요.','그 경험에서 문제 대처에 대해 무엇을 배웠나요?']],
+    'ch4-t1': [['서비스, 수업, 대여, 장소를 이용하려 합니다. 전화해서 적합한지 알아보기 위해 몇 가지 질문을 하세요.','실용적인 질문을 한두 개 더 하고 정중하게 통화를 마무리하세요.','이런 상황에서 명확한 질문이 왜 도움이 되나요?']],
+    'ch4-t2': [['예약, 주문, 준비해둔 일에 문제가 생겼습니다. 담당자에게 상황을 설명하세요.','문제를 해결할 현실적인 대안 두 가지를 제안하세요.','다음 단계를 확인하고 정중하게 마무리하세요.']],
+    'ch4-t3': [['과거에 비슷한 문제나 문의를 처리했던 경험을 말해주세요.','그때 어떻게 했고 결과는 어땠나요?','그 경험에서 무엇을 얻었나요?']]
+  };
+
+  /* ---------- 3. 탭 사전 (핵심 단어 내장, 나머지는 네이버 사전 링크) ---------- */
+  const G = `bridge:연결하다|feasibility:실현 가능성|laid-back:느긋한|recharge:재충전하다|fast-paced:빠르게 돌아가는|scattered:산만한|prototype:프로토타입|budget:예산|adjust:조정하다|priority:우선순위|align:맞추다|dynamic:역동적인|organized:체계적인|tight:빡빡한|deadline:마감|refine:다듬다|concept:콘셉트|narrow:좁히다|confident:자신감 있는|polish:다듬다|compact:아담한|uncluttered:어수선하지 않은|storage:수납|pile:쌓이다|scenery:풍경|transit:대중교통|unfamiliar:낯선|grocery:식료품|explore:탐색하다|unwind:긴장을 풀다|documentary:다큐멘터리|cleverly:영리하게|usability:사용성|energized:활력이 넘치는|weirdly:이상하게도|flexible:유연한|pocket:(짧게 비는) 틈|intuitive:직관적인|hunt:찾아 헤매다|notification:알림|alert:알림|unnecessary:불필요한|glitch:오류|brightness:밝기|intentional:의도적인|drain:갉아먹다|urgent:긴급한|impulse:충동|whim:충동적 변덕|hype:과대 선전|underwhelming:기대에 못 미치는|consistent:일관된|sway:휘두르다|hearty:푸짐한|durability:내구성|spontaneous:즉흥적인|pace:속도|mild:온화한|refreshed:상쾌한|pivot:방향을 바꾸다|frustrating:답답한|force:억지로 하다|stretch:스트레칭하다|jogger:조깅하는 사람|trail:산책로|conditioning:체력 단련|tricky:까다로운|constraint:제약|logistics:실무 준비|workable:실행 가능한|flustered:당황한|buffer:여유 시간|availability:이용 가능 여부|price:가격|fee:요금|flexibility:융통성|reschedule:일정을 변경하다|upfront:미리|misunderstanding:오해|snag:문제|count:기대하다|refund:환불|comparable:비슷한|slot:시간대|sort:해결하다|recharge:재충전하다|laid:느긋한|startup:스타트업|collaborate:협업하다|cozy:아늑한|neighborhood:동네|underwhelmed:실망한|binge:몰아서 보다|glance:힐끗 봄|assistant:비서|durable:튼튼한|disappointed:실망한|rushed:서두른|occasional:가끔의|overseas:해외의|wander:거닐다|atmosphere:분위기|delay:지연|alternative:대안|issue:문제|booking:예약|order:주문|curious:궁금한|rough:거친|draft:초안|honest:솔직한|step:단계|improve:개선하다|quality:품질|detail:세부 사항|waiting:기다림|slow:느리게 하다|environment:환경|engineer:엔지니어|background:배경|whole:전체의`
+    .split('|').reduce((o, p) => { const i = p.indexOf(':'); o[p.slice(0, i)] = p.slice(i + 1); return o; }, {});
+  const look = w => {
+    w = w.toLowerCase().split(/[’']/)[0];
+    const c = [w, w.replace(/ies$/, 'y'), w.replace(/s$/, ''), w.replace(/es$/, ''), w.replace(/ed$/, ''), w.replace(/d$/, ''), w.replace(/ied$/, 'y'), w.replace(/ing$/, ''), w.replace(/ing$/, 'e'), w.replace(/ly$/, ''), w.replace(/ment$/, '')];
+    for (const k of c) if (G[k]) return G[k];
+    return '';
+  };
+  const pop = document.getElementById('dictPop');
+  document.addEventListener('click', e => {
+    const w = e.target.closest('.w');
+    pop.style.display = 'none';
+    if (!w) return;
+    const word = w.textContent, m = look(word);
+    pop.innerHTML = '';
+    const b = document.createElement('b'); b.textContent = word;
+    const s = document.createElement('div'); s.textContent = m || '내장 사전에 없는 단어예요.';
+    const a = document.createElement('a');
+    a.href = 'https://en.dict.naver.com/#/search?query=' + encodeURIComponent(word.split(/[’']/)[0]);
+    a.target = '_blank'; a.rel = 'noopener'; a.textContent = '네이버 사전 ↗';
+    pop.append(b, s, a);
+    const r = w.getBoundingClientRect();
+    pop.style.left = Math.max(8, Math.min(r.left, innerWidth - 250)) + 'px';
+    pop.style.top = (r.bottom + 6) + 'px';
+    pop.style.display = 'block';
+  });
+  window.addEventListener('scroll', () => { pop.style.display = 'none'; }, { passive: true });
+
+  /* ---------- 4. TTS: 문장 단위 재생(끊김 방지) + 하이라이트 ---------- */
+  const sp = t => t.match(/[^.!?]+[.!?]*\s*/g) || [t];
+  let tok = 0;
+  const origStop = window.stopTts;
+  const hl = txt => {
+    document.querySelectorAll('.snt.on').forEach(e => e.classList.remove('on'));
+    if (!txt) return;
+    const n = txt.trim();
+    const el = [...document.querySelectorAll('.snt')].find(e => e.dataset.s === n);
+    if (el) el.classList.add('on');
+  };
+  window.stopTts = function () { tok++; origStop(); hl(); };
+  window.speakText = function (text, label = '음성 재생 중') {
+    if (!text || !text.trim()) return showToast('재생할 텍스트가 없습니다.', 'warn');
+    if (!('speechSynthesis' in window)) return showToast('이 브라우저는 TTS를 지원하지 않습니다.', 'warn');
+    stopTts();
+    const my = tok;
+    const rate = parseFloat(document.getElementById('ttsRateSelect').value) || 1;
+    const st = document.getElementById('ttsStatusText');
+    st.textContent = `🔊 ${label} (${rate}x)`; st.classList.remove('hidden');
+    const parts = sp(text).map(s => s.trim()).filter(Boolean), v = pickEnglishVoice();
+    const next = i => {
+      if (my !== tok) return;
+      if (i >= parts.length) { st.classList.add('hidden'); hl(); return; }
+      hl(parts[i]);
+      const u = new SpeechSynthesisUtterance(parts[i]);
+      u.lang = 'en-US'; u.rate = rate; if (v) u.voice = v;
+      u.onend = () => next(i + 1);
+      u.onerror = () => { if (my === tok) { st.classList.add('hidden'); hl(); } };
+      speechSynthesis.speak(u);
+    };
+    next(0);
+  };
+  const say = t => new Promise(r => {
+    stopTts();
+    const u = new SpeechSynthesisUtterance(t), v = pickEnglishVoice();
+    u.lang = 'en-US'; if (v) u.voice = v;
+    u.onend = u.onerror = () => r();
+    speechSynthesis.speak(u);
+  });
+
+  /* ---------- 5. 자동 검토 오탐/구두점 보정 ---------- */
+  const rv = window.runBuiltInAutoReview;
+  window.runBuiltInAutoReview = function (raw) {
+    const r = rv(raw.replace(/\?/g, ' ⟦Q⟧.').replace(/!/g, ' ⟦E⟧.'));
+    r.correctedText = r.correctedText.replace(/\s*⟦Q⟧\.?/g, '?').replace(/\s*⟦E⟧\.?/g, '!');
+    const strong = /yesterday|last (week|month|year)|\bago\b|when i was/i.test(raw);
+    r.feedback = r.feedback.filter(f => strong || !f.startsWith('과거 경험 맥락'));
+    return r;
+  };
+
+  /* ---------- 6. 주제 화면 꾸미기: 번역 버튼 · 문장/단어 클릭 · 모의 버튼 ---------- */
+  function decorate(T) {
+    const ko = KO[T.id] || [];
+    [...document.getElementById('comboItemsContainer').children].forEach((card, i) => {
+      const c = T.combos[i]; if (!c) return;
+      const ps = card.querySelectorAll('p'), qp = ps[0], ap = ps[1];
+      ap.textContent = '';
+      sp(c.answer).forEach(s => {
+        const sn = document.createElement('span'); sn.className = 'snt'; sn.dataset.s = s.trim();
+        const b = document.createElement('span'); b.className = 'sbtn'; b.textContent = '▶'; b.title = '이 문장 듣기(쉐도잉)';
+        b.onclick = e => { e.stopPropagation(); speakText(s.trim(), '문장 쉐도잉'); };
+        sn.append(b);
+        s.split(/([A-Za-z]+(?:[’'][A-Za-z]+)?)/).forEach(x => {
+          if (/^[A-Za-z]/.test(x)) { const w = document.createElement('span'); w.className = 'w'; w.textContent = x; sn.append(w); }
+          else sn.append(x);
+        });
+        ap.append(sn);
+      });
+      const mk = (p, txt, k, label) => {
+        const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'kobtn'; btn.textContent = `한글 보기 (${label})`;
+        const box = document.createElement('div'); box.className = 'kobox'; box.style.display = 'none';
+        if (k) box.textContent = k;
+        else {
+          const a = document.createElement('a');
+          a.href = 'https://papago.naver.com/?sk=en&tk=ko&st=' + encodeURIComponent(txt);
+          a.target = '_blank'; a.rel = 'noopener'; a.style.textDecoration = 'underline';
+          a.textContent = '번역 준비 중 — 파파고에서 바로 번역 보기 ↗';
+          box.append(a);
+        }
+        btn.onclick = () => {
+          const open = box.style.display === 'none';
+          box.style.display = open ? 'block' : 'none';
+          btn.textContent = `${open ? '한글 숨기기' : '한글 보기'} (${label})`;
+        };
+        p.after(btn, box);
+      };
+      mk(qp, c.question, ko[0] && ko[0][i], '질문');
+      mk(ap, c.answer, ko[1] && ko[1][i], '답변');
+    });
+    const mb = document.createElement('button');
+    mb.type = 'button';
+    mb.className = 'px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold cursor-pointer';
+    mb.textContent = '🎯 실전 모의 시작 (질문 3개 연속)';
+    mb.onclick = () => mock(T);
+    document.getElementById('topicBannerCard').append(mb);
+  }
+  const rt = window.renderTopicDetailView;
+  window.renderTopicDetailView = function (ch, t) { rt(ch, t); decorate(t); };
+
+  /* ---------- 7. 실전 모의 모드: 질문 듣기 → 준비 15초 → 녹음 최대 90초 ---------- */
+  let M = null;
+  async function mock(t) {
+    if (M) return;
+    stopAllAudioActivities();
+    const ov = document.createElement('div');
+    ov.className = 'fixed inset-0 z-50 bg-slate-950/80 flex items-center justify-center p-4';
+    ov.innerHTML = '<div class="bg-white rounded-2xl p-6 max-w-lg w-full space-y-3 text-center"><div id="mHead" class="text-xs font-bold text-indigo-600"></div><p id="mQ" class="text-base font-bold text-slate-900"></p><div id="mT" class="text-4xl font-mono font-bold"></div><div id="mPh" class="text-sm text-slate-600"></div><div class="flex gap-2 justify-center"><button id="mNext" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold">다음 ▶</button><button id="mStop" class="px-4 py-2 rounded-xl bg-slate-200 text-sm font-bold">중단</button></div><div id="mRes" class="text-left text-sm space-y-2 max-h-64 overflow-y-auto"></div></div>';
+    document.body.append(ov);
+    const $ = id => ov.querySelector('#' + id), m = M = { cancel: false, skip: null };
+    const close = () => { m.cancel = true; stopTts(); if (state.isRecording) stopRecordingSession(); ov.remove(); M = null; };
+    $('mStop').onclick = close; $('mNext').onclick = () => m.skip && m.skip();
+    const wait = (sec, label) => new Promise(r => {
+      let s = sec; $('mPh').textContent = label; $('mT').textContent = s;
+      const fin = () => { clearInterval(iv); m.skip = null; r(); };
+      const iv = setInterval(() => { s--; $('mT').textContent = Math.max(s, 0); if (s <= 0 || m.cancel) fin(); }, 1000);
+      m.skip = fin;
+    });
+    const ta = document.getElementById('transcriptTextarea'), res = [];
+    for (let i = 0; i < t.combos.length; i++) {
+      const c = t.combos[i];
+      $('mHead').textContent = `Question ${i + 1} / ${t.combos.length}`; $('mQ').textContent = ''; $('mT').textContent = '';
+      $('mPh').textContent = '🔊 질문을 듣는 중...'; $('mNext').style.display = 'none';
+      await say(`Question ${i + 1}. ${c.question}`); if (m.cancel) return;
+      $('mQ').textContent = c.question; $('mNext').style.display = ''; $('mNext').textContent = '바로 녹음 ▶';
+      await wait(15, '⏳ 준비 시간'); if (m.cancel) return;
+      ta.value = ''; state.finalTranscript = '';
+      await startRecordingSession();
+      if (!state.isRecording) { close(); return; }
+      $('mNext').textContent = '답변 끝 ■';
+      await wait(90, '🔴 녹음 중 (최대 90초)'); if (m.cancel) return;
+      stopRecordingSession();
+      await new Promise(r => setTimeout(r, 900));
+      res.push({ q: c.question, a: ta.value.trim() });
+    }
+    if (m.cancel) return;
+    $('mHead').textContent = '모의 종료'; $('mQ').textContent = ''; $('mT').textContent = '';
+    $('mPh').textContent = '내 답변(STT) — 전체가 발화 텍스트 칸에도 들어갔어요'; $('mNext').style.display = 'none'; $('mStop').textContent = '닫기';
+    res.forEach((r, i) => {
+      const d = document.createElement('div'); d.className = 'p-3 rounded-xl bg-slate-50 border border-slate-200';
+      const q = document.createElement('b'); q.textContent = `Q${i + 1}. ${r.q}`;
+      const a = document.createElement('p'); a.textContent = r.a || '(인식된 텍스트 없음)';
+      d.append(q, a); $('mRes').append(d);
+    });
+    ta.value = res.map((r, i) => `[Q${i + 1}] ${r.a}`).join('\n\n');
+  }
+})();
+</script>
 </body>
 </html>
