@@ -1,0 +1,47 @@
+{
+  "id": "t10_rp_ask",
+  "chapterId": "ch04",
+  "title": "RP 1단계: 예약·구매·이용 정보 문의하기",
+  "strategy": "11번 롤플레이는 상대방에게 질문 3~4개를 자연스럽게 던지는 것이 핵심입니다. [영업시간/일정 → 비용/할인 → 예약/준비물] 만능 질문 세트를 입에 붙여두세요.",
+  "universalPhrases": [
+    "Hi, I'm calling to ask a few quick questions about...",
+    "First, could you tell me what your operating hours are?",
+    "Second, how much does it cost, and are there any discounts available?",
+    "Lastly, do I need to make a reservation in advance?"
+  ],
+  "combos": [
+    {
+      "step": "Q1. 상점/시설/서비스 이용 문의 롤플레이",
+      "question": "I'd like to give you a situation and ask you to act it out. You want to visit a local fitness center or studio for the first time. Call the front desk and ask three or four questions to get the information you need.",
+      "blocks": [
+        {
+          "label": "① 도입 (인사 및 전화 목적)",
+          "keywords": [
+            "calling to get some information",
+            "first-time visitor"
+          ],
+          "text": "Hello! I'm calling to get some information because I'm interested in visiting your place for the first time this week. Do you have a quick moment to answer a few questions?"
+        },
+        {
+          "label": "② 핵심 디테일 (만능 질문 3종: 시간 · 가격 · 예약/준비물)",
+          "keywords": [
+            "operating hours",
+            "membership fee",
+            "free trial",
+            "reservation in advance"
+          ],
+          "text": "First, could you tell me what your operating hours are on weekdays and weekends? Second, how much does a one-month pass cost, and do you offer a free trial session for beginners? Finally, do I need to make a reservation in advance, and is there anything specific I should bring with me?"
+        },
+        {
+          "label": "③ 마무리 (감사 인사)",
+          "keywords": [
+            "sounds great",
+            "visit soon",
+            "thank you"
+          ],
+          "text": "That sounds great. Thank you so much for your help, and I'll probably stop by later this week!"
+        }
+      ]
+    }
+  ]
+}

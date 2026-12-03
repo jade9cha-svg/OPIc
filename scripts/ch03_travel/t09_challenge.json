@@ -1,0 +1,79 @@
+{
+  "id": "t09_challenge",
+  "chapterId": "ch03",
+  "title": "예상치 못한 돌발 문제 해결 경험",
+  "strategy": "일정 지연, 의사소통 오해, 마감 압박 등 어떤 돌발 질문이 나와도 '상황 발생 → 침착하게 원인 파악 → 대안 실행 및 소통 → 성공적 마무리' 공식으로 대응합니다.",
+  "universalPhrases": [
+    "At first, it was a stressful situation, so I took a deep breath to stay calm.",
+    "Instead of panicking, I broke the problem down step by step.",
+    "I quickly communicated with everyone involved to adjust the schedule.",
+    "In the end, everything worked out smoothly, and I learned a valuable lesson."
+  ],
+  "combos": [
+    {
+      "step": "Q1. 촉박한 마감/일정 변경 위기 극복 경험",
+      "question": "Tell me about a difficult situation or unexpected challenge you faced recently and how you overcame it.",
+      "blocks": [
+        {
+          "label": "① 도입 (상황: 갑작스러운 일정 앞당김)",
+          "keywords": [
+            "unexpected challenge",
+            "moved up by two days",
+            "review sample"
+          ],
+          "text": "A memorable challenge happened when a project schedule was suddenly moved up by two days, leaving us with very little time to prepare a physical review sample."
+        },
+        {
+          "label": "② 핵심 디테일 (해결: 우선순위 정리 & 빠른 협업)",
+          "keywords": [
+            "prioritized key features",
+            "coordinated with teammates",
+            "focused on essentials"
+          ],
+          "text": "At first, everyone felt pressured because we couldn't finish every minor detail in time. Instead of panicking, I talked with my teammates to prioritize the most essential functions and simplified a few decorative parts so we could finish on schedule."
+        },
+        {
+          "label": "③ 마무리 (결과와 교훈)",
+          "keywords": [
+            "delivered on time",
+            "clear communication",
+            "prioritization"
+          ],
+          "text": "Thanks to quick teamwork and clear communication, we delivered the sample right on time, and it taught me how important prioritization is under pressure."
+        }
+      ]
+    },
+    {
+      "step": "Q2. 소통 오해나 계획 차질 해결 경험 (일상 겸용)",
+      "question": "Have you ever experienced a misunderstanding or a sudden change of plans? Tell me what happened.",
+      "blocks": [
+        {
+          "label": "① 도입 (상황: 약속 시간/장소 혼선)",
+          "keywords": [
+            "mix-up in schedule",
+            "different locations",
+            "weekend meetup"
+          ],
+          "text": "A few months ago, a friend and I had a funny mix-up about where we were supposed to meet on a Saturday afternoon."
+        },
+        {
+          "label": "② 핵심 디테일 (해결: 빠른 확인과 중간 지점 이동)",
+          "keywords": [
+            "called right away",
+            "halfway point",
+            "adjusted our plan"
+          ],
+          "text": "I arrived at a cafe near the station, only to find out he was waiting at another branch twenty minutes away. Instead of wasting time arguing over who misread the message, I called him right away, checked the map, and suggested meeting at a restaurant halfway between us."
+        },
+        {
+          "label": "③ 마무리 (교훈)",
+          "keywords": [
+            "double-check details",
+            "flexible attitude"
+          ],
+          "text": "We ended up having a great dinner together, and since then, I always double-check exact addresses before heading out."
+        }
+      ]
+    }
+  ]
+}

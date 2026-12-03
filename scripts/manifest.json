@@ -1,0 +1,119 @@
+{
+  "version": "2.0.0",
+  "updatedAt": "2026-12-03",
+  "targetLevel": "IM2+",
+  "chapters": [
+    {
+      "id": "ch01",
+      "folder": "ch01_background",
+      "badge": "CHAPTER 01",
+      "title": "기본 & 백그라운드",
+      "subtitle": "자기소개 · 직무/프로젝트 · 거주지",
+      "description": "디자인공학 전공과 제품 디자인·초기 스타트업 경험을 담백하게 녹여내어 어떤 업무/과제 질문에도 돌려쓰는 핵심 뼈대입니다.",
+      "topics": [
+        {
+          "id": "t01_intro",
+          "file": "scripts/ch01_background/t01_intro.json",
+          "title": "자기소개 & 전공/커리어 한눈에 말하기",
+          "tag": "필수 1번 문항 · 커리어 요약"
+        },
+        {
+          "id": "t02_work",
+          "file": "scripts/ch01_background/t02_work.json",
+          "title": "직장 업무 & 제품 디자인 프로젝트 흐름",
+          "tag": "직무 묘사 · 팀 협업"
+        },
+        {
+          "id": "t03_home",
+          "file": "scripts/ch01_background/t03_home.json",
+          "title": "거주지 & 동네 환경 묘사하기",
+          "tag": "집/동네 · 생활 루틴"
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "folder": "ch02_lifestyle",
+      "badge": "CHAPTER 02",
+      "title": "여가 & 라이프스타일",
+      "subtitle": "OTT/영상 시청 · 스마트폰/앱 · 카페/쇼핑",
+      "description": "최신 일상 트렌드(유튜브/OTT, 스마트폰 앱, 카페 휴식)를 기반으로 스트레스 해소와 재충전 결론으로 이어지는 범용 생활 템플릿입니다.",
+      "topics": [
+        {
+          "id": "t04_ott",
+          "file": "scripts/ch02_lifestyle/t04_ott.json",
+          "title": "집에서 OTT & 유튜브 영상 시청하기",
+          "tag": "여가 1순위 · 트렌드"
+        },
+        {
+          "id": "t05_tech",
+          "file": "scripts/ch02_lifestyle/t05_tech.json",
+          "title": "스마트폰 & 유용한 앱 일상 활용",
+          "tag": "기술/기기 · 비교 유형"
+        },
+        {
+          "id": "t06_cafe",
+          "file": "scripts/ch02_lifestyle/t06_cafe.json",
+          "title": "단골 카페 방문 & 가벼운 쇼핑 루틴",
+          "tag": "장소 묘사 · 휴식 루틴"
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "folder": "ch03_travel",
+      "badge": "CHAPTER 03",
+      "title": "여행 & 야외 활동",
+      "subtitle": "국내/해외 여행 · 공원 산책 · 돌발 상황 해결",
+      "description": "장소 묘사, 과거/현재 비교, 예기치 못한 돌발 문제(날씨·일정 차질·기기 트러블) 해결 공식을 묶어 실전 대응력을 높입니다.",
+      "topics": [
+        {
+          "id": "t07_travel",
+          "file": "scripts/ch03_travel/t07_travel.json",
+          "title": "기억에 남는 여행지 & 준비 과정",
+          "tag": "여행 묘사 · 과거 경험"
+        },
+        {
+          "id": "t08_park",
+          "file": "scripts/ch03_travel/t08_park.json",
+          "title": "동네 공원 산책 & 가벼운 야외 운동",
+          "tag": "건강/산책 · 과거-현재 비교"
+        },
+        {
+          "id": "t09_challenge",
+          "file": "scripts/ch03_travel/t09_challenge.json",
+          "title": "예상치 못한 돌발 문제 해결 경험",
+          "tag": "돌발/위기대처 · 프로젝트/일상 겸용"
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "folder": "ch04_roleplay",
+      "badge": "CHAPTER 04",
+      "title": "실전 롤플레이 (11~13번)",
+      "subtitle": "정보 문의 · 문제 발생 & 대안 제시 · 유사 경험",
+      "description": "질문 3~4개 던지기, 상황 설명 후 대안 2가지 제시하기, 과거 유사 경험 연결하기를 공식화하여 막힘없이 1분을 채웁니다.",
+      "topics": [
+        {
+          "id": "t10_rp_ask",
+          "file": "scripts/ch04_roleplay/t10_rp_ask.json",
+          "title": "RP 1단계: 예약·구매·이용 정보 문의하기",
+          "tag": "11번 유형 · 만능 질문 3종"
+        },
+        {
+          "id": "t11_rp_alt",
+          "file": "scripts/ch04_roleplay/t11_rp_alt.json",
+          "title": "RP 2단계: 일정 차질·제품 문제 대안 제시하기",
+          "tag": "12번 유형 · 사과+대안 2개"
+        },
+        {
+          "id": "t12_rp_exp",
+          "file": "scripts/ch04_roleplay/t12_rp_exp.json",
+          "title": "RP 3단계: 비슷한 문제 겪었던 과거 경험 말하기",
+          "tag": "13번 유형 · 경험 연결"
+        }
+      ]
+    }
+  ]
+}

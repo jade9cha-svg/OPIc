@@ -1,0 +1,112 @@
+{
+  "id": "t05_tech",
+  "chapterId": "ch02",
+  "title": "스마트폰 & 유용한 앱 일상 활용",
+  "strategy": "IT 기기, 인터넷, 최신 기술, 과거와 현재 비교 문제에 모두 대응하는 효자 주제입니다. '지도/메모/AI 번역 앱' 같은 구체적인 기능을 예로 들면 자연스럽게 길어집니다.",
+  "universalPhrases": [
+    "My smartphone is practically an essential tool for my daily routine.",
+    "Compared to ten years ago, everything has become much faster and smarter.",
+    "I rely heavily on note-taking and navigation apps.",
+    "Technology saves me a tremendous amount of time every day."
+  ],
+  "combos": [
+    {
+      "step": "Q1. 평소 자주 쓰는 기기와 앱 묘사",
+      "question": "What kind of technology or devices do you use most often in your daily life?",
+      "blocks": [
+        {
+          "label": "① 도입 (스마트폰과 노트북 중심)",
+          "keywords": [
+            "smartphone and laptop",
+            "essential tools",
+            "stay organized"
+          ],
+          "text": "Out of all the devices I own, my smartphone and laptop are definitely the two tools I rely on the most every single day. They help me stay organized both at work and in my personal life."
+        },
+        {
+          "label": "② 핵심 디테일 (자주 쓰는 앱 3가지)",
+          "keywords": [
+            "cloud note apps",
+            "map navigation",
+            "translation tools"
+          ],
+          "text": "On my phone, I constantly use cloud note-taking apps to jot down sudden ideas and manage my daily to-do list. Whenever I travel somewhere new, map and transit apps guide me step by step, and language apps help me quickly check English expressions on the go."
+        },
+        {
+          "label": "③ 마무리 (의존도와 장점)",
+          "keywords": [
+            "all-in-one assistant",
+            "smooth and efficient"
+          ],
+          "text": "Having all of these functions inside one compact device makes my daily schedule much smoother and more efficient."
+        }
+      ]
+    },
+    {
+      "step": "Q2. 과거와 현재의 기술 변화 비교",
+      "question": "How has the way people use technology changed compared to the past?",
+      "blocks": [
+        {
+          "label": "① 도입 (과거와 현재의 큰 차이)",
+          "keywords": [
+            "ten years ago",
+            "separate devices",
+            "connected in real time"
+          ],
+          "text": "Compared to ten or fifteen years ago, the way we use technology has changed dramatically. In the past, people had to carry separate devices like cameras, MP3 players, and paper maps."
+        },
+        {
+          "label": "② 핵심 디테일 (클라우드 & AI 편의성)",
+          "keywords": [
+            "single smartphone",
+            "cloud storage",
+            "instant access"
+          ],
+          "text": "Now, a single smartphone handles all of those tasks effortlessly. Even better, with cloud storage and smart apps, I can start writing a note on my laptop at home and immediately view or edit it on my phone while riding the subway."
+        },
+        {
+          "label": "③ 마무리 (긍정적 평가)",
+          "keywords": [
+            "convenient",
+            "connected",
+            "hard to imagine"
+          ],
+          "text": "Overall, technology has made life far more connected, and it's hard to imagine going back to the old way of doing things."
+        }
+      ]
+    },
+    {
+      "step": "Q3. 기기/앱 오류 발생 및 해결 경험",
+      "question": "Tell me about a time when you had a problem with a device or an app. How did you solve it?",
+      "blocks": [
+        {
+          "label": "① 도입 (문제 발생 상황)",
+          "keywords": [
+            "a few months ago",
+            "laptop froze",
+            "important presentation"
+          ],
+          "text": "A few months ago, I ran into a frustrating issue when my laptop suddenly froze right before an online meeting."
+        },
+        {
+          "label": "② 핵심 디테일 (대처 과정: 재부팅 + 모바일 백업 활용)",
+          "keywords": [
+            "stayed calm",
+            "cloud backup",
+            "switched to my tablet"
+          ],
+          "text": "At first, I panicked for a second because the screen wouldn't respond at all. Fortunately, I stayed calm and remembered that my files were automatically backed up in the cloud. While my laptop was restarting, I quickly logged into the meeting using my tablet and opened the presentation without any delay."
+        },
+        {
+          "label": "③ 마무리 (교훈)",
+          "keywords": [
+            "backup device",
+            "cloud sync",
+            "huge relief"
+          ],
+          "text": "It was a huge relief, and since then, I always make sure my important files are synced across multiple devices."
+        }
+      ]
+    }
+  ]
+}

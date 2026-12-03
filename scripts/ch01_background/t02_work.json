@@ -1,0 +1,114 @@
+{
+  "id": "t02_work",
+  "chapterId": "ch01",
+  "title": "직장 업무 & 제품 디자인 프로젝트 흐름",
+  "strategy": "전문 공학 용어를 쓰면 말이 꼬이기 쉽습니다. '아이디어 구상 → 3D 형태 작업 → 엔지니어와 소통 → 테스트'라는 쉬운 동사 중심 흐름으로 어떤 업무 질문에도 그대로 활용하세요.",
+  "universalPhrases": [
+    "My main responsibility is to...",
+    "I work closely with the engineering team to...",
+    "We go through several rounds of prototypes and feedback.",
+    "Seeing a rough idea turn into a real product is the best part."
+  ],
+  "combos": [
+    {
+      "step": "Q1. 현재/최근 직무와 하루 일과 묘사",
+      "question": "Tell me about your work experience and what your typical workday looks like.",
+      "blocks": [
+        {
+          "label": "① 도입 (역할 정의)",
+          "keywords": [
+            "product designer",
+            "visual appearance",
+            "usability"
+          ],
+          "text": "As a product designer, my main job is to design the exterior shape and overall user experience of various devices. Rather than handling complex internal circuitry, I focus on how a product looks, feels in the hand, and works smoothly for the user."
+        },
+        {
+          "label": "② 핵심 디테일 (하루 일과 & 협업 흐름)",
+          "keywords": [
+            "check emails",
+            "3D modeling",
+            "engineering team",
+            "review prototypes"
+          ],
+          "text": "On a typical workday, I usually start my morning by checking messages and reviewing the project schedule with my teammates. Most of my afternoon is spent creating 3D models on my computer and testing different design options. Since every product needs to be manufactured properly, I spend a lot of time talking directly with mechanical engineers to adjust sizes and details."
+        },
+        {
+          "label": "③ 마무리 (보람 및 요약)",
+          "keywords": [
+            "hectic at times",
+            "final product",
+            "rewarding"
+          ],
+          "text": "Even though deadlines can get a bit hectic at times, seeing an initial sketch turn into a real, working product always makes the effort worthwhile."
+        }
+      ]
+    },
+    {
+      "step": "Q2. 협업 및 프로젝트 진행 방식",
+      "question": "How do you usually collaborate with your coworkers when starting a new project?",
+      "blocks": [
+        {
+          "label": "① 도입 (초기 아이디어 공유)",
+          "keywords": [
+            "brainstorming session",
+            "target users",
+            "clear direction"
+          ],
+          "text": "Whenever we kick off a new project, we always begin with a quick brainstorming session to align on our goals. We talk about who the target users are and what inconveniences we want to fix."
+        },
+        {
+          "label": "② 핵심 디테일 (프로토타입 & 피드백 반복)",
+          "keywords": [
+            "simple sketches",
+            "3D-printed samples",
+            "spot issues early"
+          ],
+          "text": "After that, I prepare a few simple visual concepts and 3D-printed samples so everyone can actually hold and look at the shape. Having a physical sample makes communication much faster because teammates from different backgrounds can easily share honest feedback and spot small issues early."
+        },
+        {
+          "label": "③ 마무리 (장점 정리)",
+          "keywords": [
+            "step-by-step",
+            "save time",
+            "smooth teamwork"
+          ],
+          "text": "By repeating this step-by-step review process, we avoid major mistakes later on and keep the teamwork running smoothly."
+        }
+      ]
+    },
+    {
+      "step": "Q3. 기억에 남는 프로젝트 / 성취 경험",
+      "question": "Tell me about a memorable project you worked on and why it stood out to you.",
+      "blocks": [
+        {
+          "label": "① 도입 (프로젝트 배경)",
+          "keywords": [
+            "startup days",
+            "tight deadline",
+            "compact device"
+          ],
+          "text": "One project that really stands out happened back when I was working with a small startup team. We had to prepare a compact, user-friendly device under a very tight schedule."
+        },
+        {
+          "label": "② 핵심 디테일 (문제 발생 및 해결 과정)",
+          "keywords": [
+            "too bulky",
+            "redesigned the grip",
+            "user testing"
+          ],
+          "text": "At first, our early sample felt a bit too bulky and uncomfortable to hold for a long time. Instead of giving up on the schedule, I quickly redesigned the curved grip and tested three different versions with colleagues over two days. That small adjustment made a huge difference in comfort and balance."
+        },
+        {
+          "label": "③ 마무리 (배운 점)",
+          "keywords": [
+            "small details",
+            "user feedback",
+            "valuable lesson"
+          ],
+          "text": "That experience taught me that paying attention to small details and listening to real user feedback can completely transform a product."
+        }
+      ]
+    }
+  ]
+}

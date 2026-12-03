@@ -1,0 +1,111 @@
+{
+  "id": "t07_travel",
+  "chapterId": "ch03",
+  "title": "기억에 남는 여행지 & 준비 과정",
+  "strategy": "국내여행·해외여행·휴가·출장 질문까지 하나로 묶어 쓰는 핵심 스토리입니다. '바다/자연 풍경 + 현지 음식 + 일정 조율' 3박자를 활용하세요.",
+  "universalPhrases": [
+    "One of the most memorable trips I've ever taken was...",
+    "Before leaving, I always check transportation and book accommodations in advance.",
+    "The scenery was breathtaking, and the local food was unforgettable.",
+    "Traveling gives me a fresh perspective on life."
+  ],
+  "combos": [
+    {
+      "step": "Q1. 여행 준비 과정 & 선호하는 여행 스타일",
+      "question": "How do you usually prepare for a trip, and what kind of travel do you enjoy most?",
+      "blocks": [
+        {
+          "label": "① 도입 (여행 스타일)",
+          "keywords": [
+            "relaxed pace",
+            "scenic places",
+            "local food"
+          ],
+          "text": "When I go on a trip, I prefer traveling at a relaxed pace rather than rushing from one tourist spot to another. I enjoy visiting scenic coastal cities or quiet nature spots where I can walk around and try local food."
+        },
+        {
+          "label": "② 핵심 디테일 (사전 준비 단계)",
+          "keywords": [
+            "book tickets early",
+            "save spots on a map",
+            "leave free time"
+          ],
+          "text": "Before leaving, I usually book my train tickets and accommodation a couple of weeks in advance. Then, I save a few well-reviewed restaurants and cafes on my map app, while leaving plenty of open time so I can explore spontaneously."
+        },
+        {
+          "label": "③ 마무리 (준비 방식의 장점)",
+          "keywords": [
+            "stress-free",
+            "flexible",
+            "enjoy the moment"
+          ],
+          "text": "Having a loose plan like this keeps the trip stress-free and lets me truly enjoy the moment."
+        }
+      ]
+    },
+    {
+      "step": "Q2. 가장 기억에 남는 여행지 묘사",
+      "question": "Tell me about one of the most memorable trips you have ever taken. Where did you go and what did you do?",
+      "blocks": [
+        {
+          "label": "① 도입 (목적지와 동행)",
+          "keywords": [
+            "coastal trip",
+            "clear blue ocean",
+            "breathtaking view"
+          ],
+          "text": "One of the most memorable trips I took was a short getaway to a coastal town with beautiful ocean views and fresh sea air."
+        },
+        {
+          "label": "② 핵심 디테일 (보고 먹고 즐긴 경험)",
+          "keywords": [
+            "walked along the beach",
+            "seafood dinner",
+            "watched the sunset"
+          ],
+          "text": "During the day, I walked along the scenic coastal trail and took lots of photos of the cliffs and clear blue water. In the evening, I had a delicious local seafood dinner at a small harbor restaurant and watched the sunset turn the sky bright orange."
+        },
+        {
+          "label": "③ 마무리 (여행이 남긴 느낌)",
+          "keywords": [
+            "completely refreshed",
+            "unforgettable memories"
+          ],
+          "text": "Being away from the busy city noise made me feel completely refreshed, and I still look at those photos whenever I need a boost."
+        }
+      ]
+    },
+    {
+      "step": "Q3. 여행 중 예상치 못한 변수와 대처",
+      "question": "Did anything unexpected happen during one of your trips? How did you handle it?",
+      "blocks": [
+        {
+          "label": "① 도입 (돌발 상황: 갑작스러운 비)",
+          "keywords": [
+            "sudden rainstorm",
+            "outdoor tour canceled",
+            "disappointed at first"
+          ],
+          "text": "During one trip, a sudden heavy rainstorm hit on our second morning, so the outdoor boat tour we had planned was canceled."
+        },
+        {
+          "label": "② 핵심 디테일 (대안 전환: 실내 미술관 & 로컬 카페)",
+          "keywords": [
+            "checked local recommendations",
+            "art museum",
+            "cozy cafe"
+          ],
+          "text": "At first, we were a little disappointed, but we quickly searched online for indoor spots nearby. We ended up visiting a local modern art museum and spending the afternoon at a famous bakery cafe overlooking the rainy harbor."
+        },
+        {
+          "label": "③ 마무리 (긍정적 반전)",
+          "keywords": [
+            "turned out great",
+            "go with the flow"
+          ],
+          "text": "Surprisingly, that relaxed indoor afternoon became our favorite memory of the trip, teaching me to always go with the flow while traveling."
+        }
+      ]
+    }
+  ]
+}

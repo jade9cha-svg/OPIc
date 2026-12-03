@@ -1,0 +1,48 @@
+{
+  "id": "t11_rp_alt",
+  "chapterId": "ch04",
+  "title": "RP 2단계: 일정 차질·제품 문제 대안 제시하기",
+  "strategy": "12번 롤플레이는 [상황 설명 + 진심 어린 사과 + 구체적인 대안 2가지 제시] 구조만 지키면 IM2+ 점수를 안정적으로 확보할 수 있습니다.",
+  "universalPhrases": [
+    "I'm really sorry to tell you this, but something unexpected came up.",
+    "To make up for this inconvenience, I'd like to offer two options.",
+    "Option one is..., and option two is...",
+    "Please let me know whichever works best for you."
+  ],
+  "combos": [
+    {
+      "step": "Q1. 약속 취소/제품 문제 발생 및 대안 2가지 제시",
+      "question": "I'm sorry, there is a problem you need to resolve. You promised to help a friend or coworker with an important task today, but an urgent issue came up. Leave a message explaining the situation and offering two or three alternatives.",
+      "blocks": [
+        {
+          "label": "① 도입 (사과 및 불가피한 상황 설명)",
+          "keywords": [
+            "really sorry",
+            "urgent matter came up",
+            "won't be able to make it"
+          ],
+          "text": "Hi, it's me. I'm really sorry to call you at the last minute, but an urgent matter just came up at work, so I won't be able to meet you at our scheduled time today."
+        },
+        {
+          "label": "② 핵심 디테일 (대안 1 + 대안 2 제시)",
+          "keywords": [
+            "first option",
+            "meet tomorrow evening",
+            "second option",
+            "online video call"
+          ],
+          "text": "I know you were counting on my help, so I'd like to suggest two alternatives. First, we could reschedule and meet tomorrow evening around six o'clock, and I'll treat you to dinner to make up for it. Second, if you need to finish it tonight, we can jump on a quick online video call after nine o'clock and go through it together."
+        },
+        {
+          "label": "③ 마무리 (선택 요청 및 재사과)",
+          "keywords": [
+            "apologize again",
+            "let me know",
+            "works best"
+          ],
+          "text": "Again, I truly apologize for the sudden change. Please text or call me back and let me know whichever option works best for you."
+        }
+      ]
+    }
+  ]
+}

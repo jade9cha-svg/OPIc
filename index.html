@@ -43,7 +43,6 @@
       0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
       50% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
     }
-    /* Custom scrollbar for clean reading panels */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -70,7 +69,7 @@
         <button
           id="navHomeBtn"
           type="button"
-          class="flex items-center gap-2.5 text-left group focus:outline-none"
+          class="flex items-center gap-2.5 text-left group focus:outline-none cursor-pointer"
           title="메인 화면으로 이동"
         >
           <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white font-display font-extrabold text-sm flex items-center justify-center shadow-sm group-hover:bg-indigo-700 transition">
@@ -86,6 +85,11 @@
       </div>
 
       <div class="flex items-center gap-2 sm:gap-3">
+        <span id="dataSourceBadge" class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <span>📂</span>
+          <span>JSON 모듈 연동 대기</span>
+        </span>
+
         <button
           id="headerRandomBtn"
           type="button"
@@ -98,7 +102,7 @@
         <button
           id="openAiSettingsBtn"
           type="button"
-          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 rounded-xl transition cursor-pointer"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition cursor-pointer"
           title="Gemini AI 자동 교정 설정"
         >
           <span>✨</span>
@@ -109,7 +113,7 @@
     </div>
   </header>
 
-  <!-- Toast Notification Banner (Non-blocking feedback) -->
+  <!-- Toast Notification Banner -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
 
   <!-- Main Content Area -->
@@ -123,16 +127,16 @@
         <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
           <div class="space-y-2.5 max-w-2xl">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-indigo-100 text-xs font-medium">
-              <span>🎯 12월 목표 IM2+ 달성 플랜</span>
+              <span>🎯 IM2+ 실전 분량(45~60초)</span>
               <span>•</span>
-              <span>범용 템플릿 중심 실전 반복</span>
+              <span>키워드 블록 말하기 &amp; JSON 모듈 구조</span>
             </div>
             <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">
-              복잡한 전문용어 대신, 어디에나 통하는 나만의 답변 흐름 만들기
+              통암기 대신 핵심 키워드 3블록으로 자연스럽게 길게 말하기
             </h1>
             <p class="text-indigo-100/90 text-sm sm:text-base leading-relaxed">
-              디자인공학 전공과 제품 디자인·초기 스타트업 경험을 자연스럽고 가볍게 녹여낸 <strong>12개 핵심 3단 콤보 주제</strong>로 구성했습니다.
-              TTS 청취 → 실시간 녹음·STT → 자동 문법/시제 검토 → 파일 저장까지 한 화면에서 연습하세요.
+              디자인공학 전공·제품 디자인·창업 경험은 어울리는 핵심 주제에 담백하게 배치하고, 나머지는 어디에나 돌려쓰는 범용 생활 영어로 구성했습니다.
+              지문은 <code class="bg-white/10 px-1.5 py-0.5 rounded text-xs">scripts/*.json</code> 파일만 덮어쓰면 즉시 업데이트됩니다.
             </p>
           </div>
 
@@ -178,7 +182,6 @@
               </span>
             </div>
 
-            <!-- Official Schedule Links -->
             <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
               <div class="text-xs text-slate-600">
                 <span class="font-semibold text-slate-800 block">OPIC 공식 홈페이지 시험 일정</span>
@@ -204,7 +207,6 @@
               </div>
             </div>
 
-            <!-- Personal Exam & Result Date Inputs -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label for="examDateInput" class="block text-xs font-semibold text-slate-700 mb-1">목표 시험일</label>
@@ -229,7 +231,7 @@
               <input
                 id="examMemoInput"
                 type="text"
-                placeholder="예: 강남/수원 센터, 12월 중순 응시, IM2 이상 목표"
+                placeholder="예: 강남/수원 센터, 12월 말 응시, IM2 이상 목표"
                 class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
             </div>
@@ -256,14 +258,13 @@
                   <span>🗓️</span>
                   <span>나만의 시험·학습 캘린더 메모</span>
                 </h2>
-                <p class="text-xs text-slate-500 mt-0.5">접수일, 모의고사 날, 출퇴근 쉐도잉 일정 등을 날짜별로 기록하세요.</p>
+                <p class="text-xs text-slate-500 mt-0.5">접수일, 모의고사 날, 출퇴근 청취·녹음 일정을 날짜별로 기록하세요.</p>
               </div>
               <span id="scheduleCountBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
                 0개 일정
               </span>
             </div>
 
-            <!-- Add Schedule Item Form -->
             <form id="addScheduleForm" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 pt-1">
               <input
                 id="schedDateInput"
@@ -287,10 +288,7 @@
             </form>
           </div>
 
-          <!-- Schedule List -->
-          <div id="scheduleListContainer" class="max-h-52 overflow-y-auto space-y-2 pr-1">
-            <!-- Populated dynamically -->
-          </div>
+          <div id="scheduleListContainer" class="max-h-52 overflow-y-auto space-y-2 pr-1"></div>
         </div>
       </div>
 
@@ -300,17 +298,15 @@
           <div>
             <h2 class="text-xl font-bold text-slate-900">📚 액기스 4대 챕터</h2>
             <p class="text-sm text-slate-600">
-              챕터를 선택해 주제별 질문·모범답안·음성녹음·자동교정 화면으로 들어가거나, 카드 아래 주제에서 바로 선택하세요.
+              챕터를 선택해 주제별 3블록 키워드 지문·TTS 청취·실시간 녹음·자동 교정 스튜디오로 들어가세요.
             </p>
           </div>
           <div class="text-xs text-slate-500">
-            총 <strong id="totalTopicsCount" class="text-slate-800">12</strong>개 핵심 주제 · 각 주제 3단 콤보 구성
+            총 <strong id="totalTopicsCount" class="text-slate-800">12</strong>개 핵심 주제 · 각 문항 45~60초 실전 분량
           </div>
         </div>
 
-        <div id="chaptersGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- Populated dynamically -->
-        </div>
+        <div id="chaptersGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
       </div>
     </section>
 
@@ -336,13 +332,8 @@
         </button>
       </div>
 
-      <div id="chapterHeaderCard" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-        <!-- Populated dynamically -->
-      </div>
-
-      <div id="chapterTopicsList" class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <!-- Populated dynamically -->
-      </div>
+      <div id="chapterHeaderCard" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm"></div>
+      <div id="chapterTopicsList" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
     </section>
 
     <!-- ==================== VIEW 3: TOPIC DETAIL & PRACTICE STUDIO ==================== -->
@@ -394,34 +385,32 @@
       </div>
 
       <!-- Topic Title & Universal Strategy Banner -->
-      <div id="topicBannerCard" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-3">
-        <!-- Populated dynamically -->
-      </div>
+      <div id="topicBannerCard" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-3"></div>
 
       <!-- Two-Column Practice Grid -->
       <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
 
-        <!-- LEFT COLUMN (7 cols): Questions, Model Answer + TTS, Improvisation Memo -->
+        <!-- LEFT COLUMN (7 cols): Questions, Keyword-Block Model Answer + TTS, Memo -->
         <div class="xl:col-span-7 space-y-6">
 
           <!-- Questions & Model Answer Card -->
           <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
               <div>
-                <h2 class="text-lg font-bold text-slate-900">🗣️ 질문 &amp; IM2+ 범용 모범 답변</h2>
-                <p class="text-xs text-slate-500 mt-0.5">자연스러운 연결어와 시제 전환을 익힌 뒤, 내 경험 단어를 살짝 얹어 말해보세요.</p>
+                <h2 class="text-lg font-bold text-slate-900">🗣️ 질문 &amp; IM2+ 3블록 키워드 지문</h2>
+                <p class="text-xs text-slate-500 mt-0.5">각 블록의 굵은 키워드 배지만 보고 문장을 이어 말하는 연습을 해보세요.</p>
               </div>
 
-              <!-- TTS Controls -->
+              <!-- TTS Controls (Backed by extensible AudioController) -->
               <div class="flex flex-wrap items-center gap-2 bg-slate-50 p-1.5 rounded-xl border border-slate-200">
                 <label for="ttsRateSelect" class="sr-only">재생 속도</label>
                 <select
                   id="ttsRateSelect"
                   class="bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs font-semibold text-slate-700 focus:outline-none"
                 >
-                  <option value="0.8">0.8x 느리게</option>
+                  <option value="0.85">0.85x 느리게</option>
                   <option value="1.0" selected>1.0x 보통</option>
-                  <option value="1.2">1.2x 빠르게</option>
+                  <option value="1.15">1.15x 빠르게</option>
                 </select>
                 <button
                   id="ttsPlayQuestionBtn"
@@ -435,7 +424,7 @@
                   type="button"
                   class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition cursor-pointer"
                 >
-                  ▶ 답변 듣기
+                  ▶ 전체 답변 듣기
                 </button>
                 <button
                   id="ttsStopBtn"
@@ -448,12 +437,21 @@
               </div>
             </div>
 
+            <div class="flex items-center justify-between bg-amber-50/70 border border-amber-200/70 rounded-xl px-3.5 py-2 text-xs text-amber-900">
+              <span>💡 <strong>키워드 훈련 모드:</strong> 본문 영어를 가리고 핵심 키워드 배지만 보며 말해보세요.</span>
+              <button
+                id="toggleKeywordOnlyBtn"
+                type="button"
+                class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-semibold text-xs transition cursor-pointer shrink-0 ml-2"
+              >
+                본문 가리기 ON/OFF
+              </button>
+            </div>
+
             <div id="ttsStatusText" class="text-xs text-indigo-600 font-medium hidden"></div>
 
             <!-- Combo Questions & Answers List -->
-            <div id="comboItemsContainer" class="space-y-5">
-              <!-- Populated dynamically -->
-            </div>
+            <div id="comboItemsContainer" class="space-y-6"></div>
           </div>
 
           <!-- Universal Phrases & Improvisation Memo -->
@@ -461,16 +459,14 @@
             <div>
               <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
                 <span>🧩</span>
-                <span>어디에나 돌려쓰는 핵심 키워드 &amp; 즉흥 메모</span>
+                <span>어디에나 돌려쓰는 만능 연결어 &amp; 나만의 즉흥 메모</span>
               </h3>
               <p class="text-xs text-slate-500 mt-0.5">
-                길게 외우려다 막힐 때 아래 만능 표현으로 버티고, 아래 메모란에 내 실제 에피소드 키워드를 적어두세요.
+                말문이 막힐 때 아래 만능 표현으로 시간을 벌고, 메모란에 내 실제 경험 키워드를 적어두세요.
               </p>
             </div>
 
-            <div id="universalPhrasesBox" class="flex flex-wrap gap-2">
-              <!-- Populated dynamically -->
-            </div>
+            <div id="universalPhrasesBox" class="flex flex-wrap gap-2"></div>
 
             <div>
               <label for="topicMemoTextarea" class="block text-xs font-semibold text-slate-700 mb-1.5">
@@ -479,7 +475,7 @@
               <textarea
                 id="topicMemoTextarea"
                 rows="3"
-                placeholder="예: 최근 참여한 하드웨어/앱 피드백 이야기, 팀원들과 빠르게 프로토타입 테스트했던 경험 등"
+                placeholder="예: 최근 제품 프로토타입 테스트 피드백, 주말 산책 코스 등 나만의 키워드 추가"
                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
               ></textarea>
             </div>
@@ -497,14 +493,18 @@
                   <span>🎙️</span>
                   <span>실시간 녹음 &amp; 음성 텍스트 변환</span>
                 </h2>
-                <p class="text-xs text-slate-500 mt-0.5">녹음 버튼을 누르고 영어로 말해보세요. 텍스트로 실시간 변환됩니다.</p>
+                <p class="text-xs text-slate-500 mt-0.5">목표 발화 시간: 45초 ~ 60초 (단어 수 함께 체크)</p>
               </div>
-              <span id="recTimerBadge" class="font-mono text-sm font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">
-                00:00
-              </span>
+              <div class="flex items-center gap-1.5">
+                <span id="wordCountBadge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700">
+                  0 words
+                </span>
+                <span id="recTimerBadge" class="font-mono text-sm font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">
+                  00:00
+                </span>
+              </div>
             </div>
 
-            <!-- Record Control Buttons -->
             <div class="flex flex-wrap items-center gap-2.5">
               <button
                 id="startRecBtn"
@@ -534,10 +534,9 @@
             </div>
 
             <div id="sttSupportNotice" class="text-xs text-slate-500 bg-slate-50 border border-slate-200/80 rounded-xl p-2.5">
-              실시간 음성인식(STT)은 Chrome/Edge 등 Web Speech API 지원 브라우저에서 가장 잘 작동합니다. 미지원 환경에서는 직접 입력·붙여넣기로도 검토할 수 있습니다.
+              실시간 음성인식(STT)은 Chrome/Edge 브라우저에서 가장 정확합니다. 미지원 환경에서는 직접 입력·붙여넣기로도 검토할 수 있습니다.
             </div>
 
-            <!-- Audio Playback Preview when recorded -->
             <div id="audioPreviewBox" class="hidden p-3 rounded-xl bg-indigo-50/70 border border-indigo-100 space-y-2">
               <div class="flex items-center justify-between text-xs font-semibold text-indigo-900">
                 <span>🎧 녹음된 음성 확인</span>
@@ -552,7 +551,6 @@
               <audio id="recordedAudioPlayer" controls class="w-full h-9"></audio>
             </div>
 
-            <!-- Live / Editable Transcript -->
             <div>
               <div class="flex items-center justify-between mb-1.5">
                 <label for="transcriptTextarea" class="text-xs font-semibold text-slate-700">
@@ -573,16 +571,14 @@
 
           <!-- Automatic Review & Correction Card -->
           <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-                  <span>🩺</span>
-                  <span>자동 검토 및 수정</span>
-                </h2>
-                <p class="text-xs text-slate-500 mt-0.5">
-                  시제 일관성, 필러(um/like), 관사·전치사·문장 길이를 자동 점검하고 IM2+ 자연스러운 문장으로 다듬습니다.
-                </p>
-              </div>
+            <div>
+              <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                <span>🩺</span>
+                <span>자동 검토 및 수정</span>
+              </h2>
+              <p class="text-xs text-slate-500 mt-0.5">
+                시제 일관성, 필러(um/like), 발화량(IM2+ 기준 90단어 이상 권장)을 점검하고 자연스러운 문장으로 교정합니다.
+              </p>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
@@ -602,7 +598,6 @@
               </button>
             </div>
 
-            <!-- Review Output Area -->
             <div id="reviewResultBox" class="hidden space-y-4 pt-2 border-t border-slate-100">
               <div class="flex items-center justify-between">
                 <span id="reviewEngineBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -617,15 +612,11 @@
                 </button>
               </div>
 
-              <!-- Feedback Points -->
               <div>
                 <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">점검 피드백</h3>
-                <ul id="feedbackList" class="space-y-1.5 text-xs sm:text-sm text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200/80">
-                  <!-- Populated dynamically -->
-                </ul>
+                <ul id="feedbackList" class="space-y-1.5 text-xs sm:text-sm text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200/80"></ul>
               </div>
 
-              <!-- Corrected Text -->
               <div>
                 <div class="flex items-center justify-between mb-1.5">
                   <label for="correctedTextarea" class="text-xs font-bold text-slate-700">자동 수정된 답변 (다운로드 포함)</label>
@@ -645,7 +636,6 @@
               </div>
             </div>
 
-            <!-- Download Text File Button -->
             <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
               <span class="text-xs text-slate-500">발화 텍스트·수정본·메모를 한 번에 저장</span>
               <button
@@ -672,8 +662,8 @@
         <button id="closeAiModalBtn" type="button" class="text-slate-400 hover:text-slate-700 text-xl leading-none cursor-pointer">&times;</button>
       </div>
       <p class="text-xs text-slate-600 leading-relaxed">
-        API 키를 입력하지 않아도 <strong>기본 자동 검토</strong>가 오프라인/단독으로 동작합니다.
-        Gemini API 키를 넣으면 오픽 IM2+ 기준의 자연스러운 문장 다듬기와 시제·뉘앙스 코칭을 받을 수 있습니다(브라우저 `localStorage`에만 저장).
+        API 키를 입력하지 않아도 <strong>기본 자동 검토</strong>가 무료/단독으로 동작합니다.
+        Google AI Studio에서 발급받은 Gemini API 키를 넣으면 오픽 IM2+ 기준의 자연스러운 문장 다듬기와 시제·뉘앙스 코칭을 받을 수 있습니다(브라우저 <code class="bg-slate-100 px-1 rounded">localStorage</code>에만 저장).
       </p>
       <div>
         <label for="geminiApiKeyInput" class="block text-xs font-semibold text-slate-700 mb-1">Gemini API Key</label>
@@ -705,1957 +695,1076 @@
             type="button"
             class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition cursor-pointer"
           >
-            저장
+            저장하기
           </button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Footer -->
-  <footer class="border-t border-slate-200 bg-white py-5 mt-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <span>OPIc IM2+ Master Studio · 제품 디자이너 &amp; 창업 멤버 실전 대비용</span>
-      <span>브라우저 로컬 저장소(localStorage) 기반 단일 HTML 앱</span>
-    </div>
-  </footer>
+  <!-- Embedded Fallback Data (ensures standalone file:// execution works even without HTTP server) -->
+  <script id="fallbackManifestData" type="application/json">
+{"version": "2.0.0", "updatedAt": "2026-12-03", "targetLevel": "IM2+", "chapters": [{"id": "ch01", "folder": "ch01_background", "badge": "CHAPTER 01", "title": "기본 & 백그라운드", "subtitle": "자기소개 · 직무/프로젝트 · 거주지", "description": "디자인공학 전공과 제품 디자인·초기 스타트업 경험을 담백하게 녹여내어 어떤 업무/과제 질문에도 돌려쓰는 핵심 뼈대입니다.", "topics": [{"id": "t01_intro", "file": "scripts/ch01_background/t01_intro.json", "title": "자기소개 & 전공/커리어 한눈에 말하기", "tag": "필수 1번 문항 · 커리어 요약"}, {"id": "t02_work", "file": "scripts/ch01_background/t02_work.json", "title": "직장 업무 & 제품 디자인 프로젝트 흐름", "tag": "직무 묘사 · 팀 협업"}, {"id": "t03_home", "file": "scripts/ch01_background/t03_home.json", "title": "거주지 & 동네 환경 묘사하기", "tag": "집/동네 · 생활 루틴"}]}, {"id": "ch02", "folder": "ch02_lifestyle", "badge": "CHAPTER 02", "title": "여가 & 라이프스타일", "subtitle": "OTT/영상 시청 · 스마트폰/앱 · 카페/쇼핑", "description": "최신 일상 트렌드(유튜브/OTT, 스마트폰 앱, 카페 휴식)를 기반으로 스트레스 해소와 재충전 결론으로 이어지는 범용 생활 템플릿입니다.", "topics": [{"id": "t04_ott", "file": "scripts/ch02_lifestyle/t04_ott.json", "title": "집에서 OTT & 유튜브 영상 시청하기", "tag": "여가 1순위 · 트렌드"}, {"id": "t05_tech", "file": "scripts/ch02_lifestyle/t05_tech.json", "title": "스마트폰 & 유용한 앱 일상 활용", "tag": "기술/기기 · 비교 유형"}, {"id": "t06_cafe", "file": "scripts/ch02_lifestyle/t06_cafe.json", "title": "단골 카페 방문 & 가벼운 쇼핑 루틴", "tag": "장소 묘사 · 휴식 루틴"}]}, {"id": "ch03", "folder": "ch03_travel", "badge": "CHAPTER 03", "title": "여행 & 야외 활동", "subtitle": "국내/해외 여행 · 공원 산책 · 돌발 상황 해결", "description": "장소 묘사, 과거/현재 비교, 예기치 못한 돌발 문제(날씨·일정 차질·기기 트러블) 해결 공식을 묶어 실전 대응력을 높입니다.", "topics": [{"id": "t07_travel", "file": "scripts/ch03_travel/t07_travel.json", "title": "기억에 남는 여행지 & 준비 과정", "tag": "여행 묘사 · 과거 경험"}, {"id": "t08_park", "file": "scripts/ch03_travel/t08_park.json", "title": "동네 공원 산책 & 가벼운 야외 운동", "tag": "건강/산책 · 과거-현재 비교"}, {"id": "t09_challenge", "file": "scripts/ch03_travel/t09_challenge.json", "title": "예상치 못한 돌발 문제 해결 경험", "tag": "돌발/위기대처 · 프로젝트/일상 겸용"}]}, {"id": "ch04", "folder": "ch04_roleplay", "badge": "CHAPTER 04", "title": "실전 롤플레이 (11~13번)", "subtitle": "정보 문의 · 문제 발생 & 대안 제시 · 유사 경험", "description": "질문 3~4개 던지기, 상황 설명 후 대안 2가지 제시하기, 과거 유사 경험 연결하기를 공식화하여 막힘없이 1분을 채웁니다.", "topics": [{"id": "t10_rp_ask", "file": "scripts/ch04_roleplay/t10_rp_ask.json", "title": "RP 1단계: 예약·구매·이용 정보 문의하기", "tag": "11번 유형 · 만능 질문 3종"}, {"id": "t11_rp_alt", "file": "scripts/ch04_roleplay/t11_rp_alt.json", "title": "RP 2단계: 일정 차질·제품 문제 대안 제시하기", "tag": "12번 유형 · 사과+대안 2개"}, {"id": "t12_rp_exp", "file": "scripts/ch04_roleplay/t12_rp_exp.json", "title": "RP 3단계: 비슷한 문제 겪었던 과거 경험 말하기", "tag": "13번 유형 · 경험 연결"}]}]}
+  </script>
+  <script id="fallbackTopicsData" type="application/json">
+{"t01_intro": {"id": "t01_intro", "chapterId": "ch01", "title": "자기소개 & 전공/커리어 한눈에 말하기", "strategy": "1번 자기소개는 채점 비중이 낮지만 긴장을 풀고 전체 말하기 톤을 잡는 핵심 문항입니다. 전공(디자인공학) → 직무(제품 디자이너 & 초기 스타트업 경험) → 여가 순으로 담백하게 45~55초 분량을 채우세요.", "universalPhrases": ["To give you a quick overview of myself,", "I majored in Design Engineering in college and graduate school.", "I have worked as a product designer and also joined an early-stage startup.", "When I'm off work, I try to recharge my energy by..."], "combos": [{"step": "Q1. 자기소개 (Self-Introduction)", "question": "Let's start the interview now. Tell me a little bit about yourself, such as your background, work, and what you like to do in your free time.", "blocks": [{"label": "① 도입 (인사 + 거주지/전공)", "keywords": ["live in Gunpo", "Design Engineering", "bachelor's and master's"], "text": "Hi! I'm glad to be here today. To give you a quick overview of myself, I currently live in Gunpo, a quiet city right next to Seoul. In college and graduate school, I majored in Design Engineering, where I learned how to combine user-friendly design with practical technology."}, {"label": "② 핵심 디테일 (제품 디자이너 + 초기 스타트업 경험)", "keywords": ["product designer", "early-stage startup", "collaborate with engineers", "user experience"], "text": "After finishing my studies, I built my career as a product designer. I have worked on shaping physical products and user interfaces so that everyday devices are easier and more comfortable to use. Along the way, I also had the chance to join an early-stage startup as a founding team member, which taught me how to communicate closely with engineers and solve problems quickly."}, {"label": "③ 마무리 (여가 루틴 연결)", "keywords": ["walk in the park", "watch videos", "recharge my batteries"], "text": "Outside of work, I enjoy keeping my routine simple. I usually take a walk in a nearby park or watch interesting videos on YouTube to unwind. That's pretty much who I am, and I'm ready for your questions."}]}]}, "t02_work": {"id": "t02_work", "chapterId": "ch01", "title": "직장 업무 & 제품 디자인 프로젝트 흐름", "strategy": "전문 공학 용어를 쓰면 말이 꼬이기 쉽습니다. '아이디어 구상 → 3D 형태 작업 → 엔지니어와 소통 → 테스트'라는 쉬운 동사 중심 흐름으로 어떤 업무 질문에도 그대로 활용하세요.", "universalPhrases": ["My main responsibility is to...", "I work closely with the engineering team to...", "We go through several rounds of prototypes and feedback.", "Seeing a rough idea turn into a real product is the best part."], "combos": [{"step": "Q1. 현재/최근 직무와 하루 일과 묘사", "question": "Tell me about your work experience and what your typical workday looks like.", "blocks": [{"label": "① 도입 (역할 정의)", "keywords": ["product designer", "visual appearance", "usability"], "text": "As a product designer, my main job is to design the exterior shape and overall user experience of various devices. Rather than handling complex internal circuitry, I focus on how a product looks, feels in the hand, and works smoothly for the user."}, {"label": "② 핵심 디테일 (하루 일과 & 협업 흐름)", "keywords": ["check emails", "3D modeling", "engineering team", "review prototypes"], "text": "On a typical workday, I usually start my morning by checking messages and reviewing the project schedule with my teammates. Most of my afternoon is spent creating 3D models on my computer and testing different design options. Since every product needs to be manufactured properly, I spend a lot of time talking directly with mechanical engineers to adjust sizes and details."}, {"label": "③ 마무리 (보람 및 요약)", "keywords": ["hectic at times", "final product", "rewarding"], "text": "Even though deadlines can get a bit hectic at times, seeing an initial sketch turn into a real, working product always makes the effort worthwhile."}]}, {"step": "Q2. 협업 및 프로젝트 진행 방식", "question": "How do you usually collaborate with your coworkers when starting a new project?", "blocks": [{"label": "① 도입 (초기 아이디어 공유)", "keywords": ["brainstorming session", "target users", "clear direction"], "text": "Whenever we kick off a new project, we always begin with a quick brainstorming session to align on our goals. We talk about who the target users are and what inconveniences we want to fix."}, {"label": "② 핵심 디테일 (프로토타입 & 피드백 반복)", "keywords": ["simple sketches", "3D-printed samples", "spot issues early"], "text": "After that, I prepare a few simple visual concepts and 3D-printed samples so everyone can actually hold and look at the shape. Having a physical sample makes communication much faster because teammates from different backgrounds can easily share honest feedback and spot small issues early."}, {"label": "③ 마무리 (장점 정리)", "keywords": ["step-by-step", "save time", "smooth teamwork"], "text": "By repeating this step-by-step review process, we avoid major mistakes later on and keep the teamwork running smoothly."}]}, {"step": "Q3. 기억에 남는 프로젝트 / 성취 경험", "question": "Tell me about a memorable project you worked on and why it stood out to you.", "blocks": [{"label": "① 도입 (프로젝트 배경)", "keywords": ["startup days", "tight deadline", "compact device"], "text": "One project that really stands out happened back when I was working with a small startup team. We had to prepare a compact, user-friendly device under a very tight schedule."}, {"label": "② 핵심 디테일 (문제 발생 및 해결 과정)", "keywords": ["too bulky", "redesigned the grip", "user testing"], "text": "At first, our early sample felt a bit too bulky and uncomfortable to hold for a long time. Instead of giving up on the schedule, I quickly redesigned the curved grip and tested three different versions with colleagues over two days. That small adjustment made a huge difference in comfort and balance."}, {"label": "③ 마무리 (배운 점)", "keywords": ["small details", "user feedback", "valuable lesson"], "text": "That experience taught me that paying attention to small details and listening to real user feedback can completely transform a product."}]}]}, "t03_home": {"id": "t03_home", "chapterId": "ch01", "title": "거주지 & 동네 환경 묘사하기", "strategy": "집 구조와 동네 편의시설 묘사는 오픽 최다 빈출 세트입니다. '아늑한 아파트 + 도보 10분 내 공원·카페·지하철' 공식을 외워두면 어떤 집/동네 질문에도 막힘이 없습니다.", "universalPhrases": ["I live in a cozy apartment in a quiet residential area.", "Everything I need is within walking distance.", "My favorite spot at home is the living room by the window.", "It's a very safe and convenient neighborhood to live in."], "combos": [{"step": "Q1. 살고 있는 집 묘사하기", "question": "Please describe the place where you live. What does it look like and what is your favorite area?", "blocks": [{"label": "① 도입 (집 유형과 분위기)", "keywords": ["cozy apartment", "quiet neighborhood", "for several years"], "text": "I currently live in a cozy apartment located in a quiet residential area. I've been living there for several years, and it suits my lifestyle really well because it's clean, bright, and easy to maintain."}, {"label": "② 핵심 디테일 (방 구조 & 가장 좋아하는 공간)", "keywords": ["living room", "large window", "comfortable desk", "natural sunlight"], "text": "When you walk through the front door, there is a small kitchen on the side and a bright living room straight ahead. My favorite spot in the whole place is the desk area right next to the large living room window. During the day, plenty of natural sunlight comes in, which makes it great for reading or working on my laptop."}, {"label": "③ 마무리 (집에 대한 애정)", "keywords": ["peaceful sanctuary", "busy day", "relax completely"], "text": "It isn't a huge place, but it feels like a peaceful sanctuary where I can completely relax after a busy day."}]}, {"step": "Q2. 집에서 주로 하는 활동 & 주말 루틴", "question": "What do you usually do when you spend time at home?", "blocks": [{"label": "① 도입 (평일 vs 주말 구분)", "keywords": ["unwind", "catch up on rest", "simple routine"], "text": "When I spend time at home, my main goal is to unwind and catch up on rest. On weekday evenings, I usually keep things very simple."}, {"label": "② 핵심 디테일 (구체적 행동 2~3가지)", "keywords": ["light dinner", "watch YouTube", "tidy up", "brew coffee"], "text": "After having a light dinner, I like to sit on the sofa and watch videos or catch up on shows on my tablet. On weekends, I spend a bit more time tidying up my room, doing laundry, and brewing a fresh cup of coffee while listening to calm music."}, {"label": "③ 마무리 (기분 전환)", "keywords": ["recharge my energy", "ready for the week"], "text": "Staying in and following this quiet routine really helps me recharge my energy for the upcoming week."}]}, {"step": "Q3. 동네 환경 & 주변 시설 묘사", "question": "Tell me about your neighborhood. What kind of facilities are nearby and what do you like about it?", "blocks": [{"label": "① 도입 (동네 전반적 인상)", "keywords": ["well-organized", "convenient", "walking distance"], "text": "My neighborhood is very well-organized and convenient, so almost everything I need is within a ten-minute walk from my apartment."}, {"label": "② 핵심 디테일 (공원, 카페, 교통)", "keywords": ["green park", "local cafes", "subway station", "grocery stores"], "text": "Right down the street, there is a long green park with walking trails where local residents exercise every evening. There are also plenty of cozy cafes, bakeries, and grocery stores nearby, plus a subway station that connects directly to Seoul."}, {"label": "③ 마무리 (추천/만족 이유)", "keywords": ["safe at night", "friendly vibe", "happy living here"], "text": "Because the streets are well-lit and safe even at night, I really enjoy living here and don't plan on moving anytime soon."}]}]}, "t04_ott": {"id": "t04_ott", "chapterId": "ch02", "title": "집에서 OTT & 유튜브 영상 시청하기", "strategy": "영화 보기, TV 시청, 집에서 휴식하기 등 수많은 서베이 주제를 한 번에 방어하는 만능 주제입니다. '거실 소파 + 태블릿/TV + 다큐/리뷰 영상' 패턴을 활용하세요.", "universalPhrases": ["Instead of going to a crowded theater, I prefer watching content at home.", "I usually browse YouTube or streaming platforms before going to bed.", "It helps me take my mind off work and relieve stress.", "I recently watched a really engaging series that kept me hooked."], "combos": [{"step": "Q1. 평소 즐겨 보는 영상 콘텐츠 & 시청 습관", "question": "What kind of movies or videos do you like to watch, and how do you usually watch them?", "blocks": [{"label": "① 도입 (선호 방식과 장르)", "keywords": ["streaming platforms", "YouTube", "documentaries and tech reviews"], "text": "These days, I mostly enjoy watching videos on YouTube and popular streaming platforms rather than regular TV channels. I'm especially drawn to short documentaries, travel vlogs, and product review videos."}, {"label": "② 핵심 디테일 (시청 환경과 이유)", "keywords": ["tablet or laptop", "pause anytime", "learn something new"], "text": "I usually watch them on my tablet or laptop while sitting comfortably on my sofa at night. What I love about online streaming is that I can pause anytime and pick up right where I left off, and I often pick up interesting ideas or useful tips from the videos."}, {"label": "③ 마무리 (스트레스 해소)", "keywords": ["relieve stress", "entertaining", "daily habit"], "text": "It has become a really relaxing daily habit that helps me relieve stress before going to sleep."}]}, {"step": "Q2. 영화관 관람 vs 집에서 스트리밍 비교", "question": "Do you prefer going to a movie theater or watching movies at home? Explain why.", "blocks": [{"label": "① 도입 (명확한 선호 선택)", "keywords": ["definitely prefer", "comfort of my home", "save time and money"], "text": "While movie theaters have great sound systems, I definitely prefer watching movies in the comfort of my own home."}, {"label": "② 핵심 디테일 (집 시청의 장점 2가지)", "keywords": ["no crowds", "flexible schedule", "favorite snacks"], "text": "First of all, I don't have to deal with noisy crowds, parking hassles, or fixed showtimes. At home, I can wear comfortable clothes, grab my favorite snacks, and adjust the volume or subtitles whenever I want."}, {"label": "③ 마무리 (예외 인정으로 자연스러움 추가)", "keywords": ["blockbuster action", "special occasions", "overall convenience"], "text": "Of course, I still visit the theater once in a while for big action movies, but for everyday enjoyment, staying home is much more convenient."}]}, {"step": "Q3. 최근 기억에 남는 영상/영화 경험", "question": "Tell me about a memorable movie or video you watched recently. What was it about and why did you like it?", "blocks": [{"label": "① 도입 (시청 시점과 제목/주제)", "keywords": ["last weekend", "documentary series", "creative design"], "text": "Last weekend, I came across a fascinating documentary series on a streaming platform about how everyday objects are created and improved over time."}, {"label": "② 핵심 디테일 (인상 깊었던 내용)", "keywords": ["behind-the-scenes", "trial and error", "kept me hooked"], "text": "The episode showed behind-the-scenes interviews with creators who went through dozens of failures before finding a simple solution. Watching their trial-and-error process kept me hooked from start to finish because I could relate to their persistence."}, {"label": "③ 마무리 (감상 및 여운)", "keywords": ["fresh inspiration", "recommended it", "worth watching"], "text": "I ended up finishing the whole season in two days, and it gave me a lot of fresh inspiration for my own daily life."}]}]}, "t05_tech": {"id": "t05_tech", "chapterId": "ch02", "title": "스마트폰 & 유용한 앱 일상 활용", "strategy": "IT 기기, 인터넷, 최신 기술, 과거와 현재 비교 문제에 모두 대응하는 효자 주제입니다. '지도/메모/AI 번역 앱' 같은 구체적인 기능을 예로 들면 자연스럽게 길어집니다.", "universalPhrases": ["My smartphone is practically an essential tool for my daily routine.", "Compared to ten years ago, everything has become much faster and smarter.", "I rely heavily on note-taking and navigation apps.", "Technology saves me a tremendous amount of time every day."], "combos": [{"step": "Q1. 평소 자주 쓰는 기기와 앱 묘사", "question": "What kind of technology or devices do you use most often in your daily life?", "blocks": [{"label": "① 도입 (스마트폰과 노트북 중심)", "keywords": ["smartphone and laptop", "essential tools", "stay organized"], "text": "Out of all the devices I own, my smartphone and laptop are definitely the two tools I rely on the most every single day. They help me stay organized both at work and in my personal life."}, {"label": "② 핵심 디테일 (자주 쓰는 앱 3가지)", "keywords": ["cloud note apps", "map navigation", "translation tools"], "text": "On my phone, I constantly use cloud note-taking apps to jot down sudden ideas and manage my daily to-do list. Whenever I travel somewhere new, map and transit apps guide me step by step, and language apps help me quickly check English expressions on the go."}, {"label": "③ 마무리 (의존도와 장점)", "keywords": ["all-in-one assistant", "smooth and efficient"], "text": "Having all of these functions inside one compact device makes my daily schedule much smoother and more efficient."}]}, {"step": "Q2. 과거와 현재의 기술 변화 비교", "question": "How has the way people use technology changed compared to the past?", "blocks": [{"label": "① 도입 (과거와 현재의 큰 차이)", "keywords": ["ten years ago", "separate devices", "connected in real time"], "text": "Compared to ten or fifteen years ago, the way we use technology has changed dramatically. In the past, people had to carry separate devices like cameras, MP3 players, and paper maps."}, {"label": "② 핵심 디테일 (클라우드 & AI 편의성)", "keywords": ["single smartphone", "cloud storage", "instant access"], "text": "Now, a single smartphone handles all of those tasks effortlessly. Even better, with cloud storage and smart apps, I can start writing a note on my laptop at home and immediately view or edit it on my phone while riding the subway."}, {"label": "③ 마무리 (긍정적 평가)", "keywords": ["convenient", "connected", "hard to imagine"], "text": "Overall, technology has made life far more connected, and it's hard to imagine going back to the old way of doing things."}]}, {"step": "Q3. 기기/앱 오류 발생 및 해결 경험", "question": "Tell me about a time when you had a problem with a device or an app. How did you solve it?", "blocks": [{"label": "① 도입 (문제 발생 상황)", "keywords": ["a few months ago", "laptop froze", "important presentation"], "text": "A few months ago, I ran into a frustrating issue when my laptop suddenly froze right before an online meeting."}, {"label": "② 핵심 디테일 (대처 과정: 재부팅 + 모바일 백업 활용)", "keywords": ["stayed calm", "cloud backup", "switched to my tablet"], "text": "At first, I panicked for a second because the screen wouldn't respond at all. Fortunately, I stayed calm and remembered that my files were automatically backed up in the cloud. While my laptop was restarting, I quickly logged into the meeting using my tablet and opened the presentation without any delay."}, {"label": "③ 마무리 (교훈)", "keywords": ["backup device", "cloud sync", "huge relief"], "text": "It was a huge relief, and since then, I always make sure my important files are synced across multiple devices."}]}]}, "t06_cafe": {"id": "t06_cafe", "chapterId": "ch02", "title": "단골 카페 방문 & 가벼운 쇼핑 루틴", "strategy": "카페, 외식, 쇼핑, 주말 여가 주제를 한 번에 커버하는 실용 템플릿입니다. '조용한 동네 카페에서 아이스 아메리카노 마시며 생각 정리' 스토리는 어디에나 잘 붙습니다.", "universalPhrases": ["There is a cozy local cafe near my place that I visit regularly.", "I love the calm atmosphere and the aroma of freshly brewed coffee.", "I usually order an iced Americano and sit by the window.", "It gives me a nice change of scenery from staying indoors all day."], "combos": [{"step": "Q1. 자주 가는 카페 묘사하기", "question": "Tell me about a cafe or restaurant you like to visit. Where is it and what does it look like?", "blocks": [{"label": "① 도입 (위치와 첫인상)", "keywords": ["five-minute walk", "warm wooden interior", "calm music"], "text": "There is a cozy neighborhood cafe just a five-minute walk from my apartment that I visit almost every weekend. As soon as you step inside, you notice the warm wooden interior, soft lighting, and calm background music."}, {"label": "② 핵심 디테일 (메뉴와 좌석 분위기)", "keywords": ["iced Americano", "fresh pastries", "window seats", "not too noisy"], "text": "It's not a huge franchise store, so it never feels overly crowded or noisy. I usually order an iced Americano along with a simple pastry and grab a seat near the window where I can watch people walking by."}, {"label": "③ 마무리 (단골이 된 이유)", "keywords": ["friendly staff", "change of scenery", "clear my head"], "text": "The staff are always friendly, and spending an hour there gives me a wonderful change of scenery to clear my head."}]}, {"step": "Q2. 카페/상점에서 주로 하는 일 & 쇼핑 습관", "question": "What do you usually do when you go out to cafes or shopping areas on weekends?", "blocks": [{"label": "① 도입 (가벼운 외출 루틴)", "keywords": ["weekend afternoon", "grab a coffee", "browse around"], "text": "On weekend afternoons, I like to step out for a couple of hours to grab a coffee and do some light shopping nearby."}, {"label": "② 핵심 디테일 (카페 활동 + 생필품 쇼핑)", "keywords": ["read articles", "plan my week", "grocery store", "practical items"], "text": "First, I sit at the cafe for about an hour to read articles or organize my notes for the upcoming week. On my way back home, I usually stop by a local grocery store or lifestyle shop to pick up fresh fruit, snacks, and practical household items."}, {"label": "③ 마무리 (균형 잡힌 주말)", "keywords": ["productive yet relaxing", "step outside"], "text": "This simple routine makes my weekend feel both productive and relaxing without having to travel far."}]}, {"step": "Q3. 최근 방문에서 기억에 남는 일", "question": "Tell me about a memorable experience you had at a cafe or store recently.", "blocks": [{"label": "① 도입 (방문 계기)", "keywords": ["rainy afternoon", "new seasonal menu", "quiet corner"], "text": "A couple of weeks ago, I stopped by my favorite cafe on a rainy afternoon to get out of the house for a bit."}, {"label": "② 핵심 디테일 (특별했던 에피소드)", "keywords": ["barista recommended", "hand-drip coffee", "rain against the window"], "text": "Since it was quieter than usual because of the rain, the barista kindly recommended a new single-origin hand-drip coffee and let me sample a small cup first. Listening to the sound of rain against the window while enjoying that rich aroma was surprisingly peaceful."}, {"label": "③ 마무리 (여운)", "keywords": ["small moments", "memorable afternoon"], "text": "Nothing dramatic happened, but it reminded me how much joy those small, quiet moments can bring."}]}]}, "t07_travel": {"id": "t07_travel", "chapterId": "ch03", "title": "기억에 남는 여행지 & 준비 과정", "strategy": "국내여행·해외여행·휴가·출장 질문까지 하나로 묶어 쓰는 핵심 스토리입니다. '바다/자연 풍경 + 현지 음식 + 일정 조율' 3박자를 활용하세요.", "universalPhrases": ["One of the most memorable trips I've ever taken was...", "Before leaving, I always check transportation and book accommodations in advance.", "The scenery was breathtaking, and the local food was unforgettable.", "Traveling gives me a fresh perspective on life."], "combos": [{"step": "Q1. 여행 준비 과정 & 선호하는 여행 스타일", "question": "How do you usually prepare for a trip, and what kind of travel do you enjoy most?", "blocks": [{"label": "① 도입 (여행 스타일)", "keywords": ["relaxed pace", "scenic places", "local food"], "text": "When I go on a trip, I prefer traveling at a relaxed pace rather than rushing from one tourist spot to another. I enjoy visiting scenic coastal cities or quiet nature spots where I can walk around and try local food."}, {"label": "② 핵심 디테일 (사전 준비 단계)", "keywords": ["book tickets early", "save spots on a map", "leave free time"], "text": "Before leaving, I usually book my train tickets and accommodation a couple of weeks in advance. Then, I save a few well-reviewed restaurants and cafes on my map app, while leaving plenty of open time so I can explore spontaneously."}, {"label": "③ 마무리 (준비 방식의 장점)", "keywords": ["stress-free", "flexible", "enjoy the moment"], "text": "Having a loose plan like this keeps the trip stress-free and lets me truly enjoy the moment."}]}, {"step": "Q2. 가장 기억에 남는 여행지 묘사", "question": "Tell me about one of the most memorable trips you have ever taken. Where did you go and what did you do?", "blocks": [{"label": "① 도입 (목적지와 동행)", "keywords": ["coastal trip", "clear blue ocean", "breathtaking view"], "text": "One of the most memorable trips I took was a short getaway to a coastal town with beautiful ocean views and fresh sea air."}, {"label": "② 핵심 디테일 (보고 먹고 즐긴 경험)", "keywords": ["walked along the beach", "seafood dinner", "watched the sunset"], "text": "During the day, I walked along the scenic coastal trail and took lots of photos of the cliffs and clear blue water. In the evening, I had a delicious local seafood dinner at a small harbor restaurant and watched the sunset turn the sky bright orange."}, {"label": "③ 마무리 (여행이 남긴 느낌)", "keywords": ["completely refreshed", "unforgettable memories"], "text": "Being away from the busy city noise made me feel completely refreshed, and I still look at those photos whenever I need a boost."}]}, {"step": "Q3. 여행 중 예상치 못한 변수와 대처", "question": "Did anything unexpected happen during one of your trips? How did you handle it?", "blocks": [{"label": "① 도입 (돌발 상황: 갑작스러운 비)", "keywords": ["sudden rainstorm", "outdoor tour canceled", "disappointed at first"], "text": "During one trip, a sudden heavy rainstorm hit on our second morning, so the outdoor boat tour we had planned was canceled."}, {"label": "② 핵심 디테일 (대안 전환: 실내 미술관 & 로컬 카페)", "keywords": ["checked local recommendations", "art museum", "cozy cafe"], "text": "At first, we were a little disappointed, but we quickly searched online for indoor spots nearby. We ended up visiting a local modern art museum and spending the afternoon at a famous bakery cafe overlooking the rainy harbor."}, {"label": "③ 마무리 (긍정적 반전)", "keywords": ["turned out great", "go with the flow"], "text": "Surprisingly, that relaxed indoor afternoon became our favorite memory of the trip, teaching me to always go with the flow while traveling."}]}]}, "t08_park": {"id": "t08_park", "chapterId": "ch03", "title": "동네 공원 산책 & 가벼운 야외 운동", "strategy": "공원 가기, 걷기/조깅, 건강 관리, 과거와 현재의 운동 습관 비교까지 한 번에 해결되는 만능 야외 활동 세트입니다.", "universalPhrases": ["Walking in the park is the easiest way for me to stay active.", "I usually go there in the early evening when the air is cool.", "In the past, I barely exercised, but now I make it a regular habit.", "Fresh air and light exercise clear my mind right away."], "combos": [{"step": "Q1. 자주 가는 공원 묘사 & 하는 활동", "question": "Tell me about a park you like to visit. What does it look like and what do you usually do there?", "blocks": [{"label": "① 도입 (공원 위치와 풍경)", "keywords": ["ten minutes away", "tall trees", "paved walking track"], "text": "There is a lovely public park about ten minutes on foot from my house that I visit several times a week. It has a wide paved walking track lined with tall trees, green lawns, and a small stream running through the middle."}, {"label": "② 핵심 디테일 (산책 루틴과 주변 풍경)", "keywords": ["brisk walk", "40 minutes", "listen to music", "families and joggers"], "text": "I usually go there around sunset when the weather cools down. I put on my earphones, listen to calm music or a podcast, and take a brisk walk for about forty minutes while seeing families walking their dogs and neighbors jogging."}, {"label": "③ 마무리 (건강·기분 효과)", "keywords": ["stretch my legs", "clear my mind", "sleep better"], "text": "After sitting in front of a computer all day, stretching my legs outdoors helps me clear my mind and sleep much better at night."}]}, {"step": "Q2. 과거와 현재의 운동/야외활동 습관 비교", "question": "How have your exercise or outdoor habits changed compared to when you were younger?", "blocks": [{"label": "① 도입 (과거: 불규칙하고 실내 위주)", "keywords": ["in college", "stayed up late", "rarely exercised"], "text": "My habits have changed quite a bit compared to my college and graduate school days. Back then, I often stayed up late working on assignments and rarely made time for regular exercise."}, {"label": "② 핵심 디테일 (현재: 꾸준한 걷기와 컨디션 관리)", "keywords": ["healthier routine", "consistent walking", "energy levels"], "text": "Over the past few years, I realized how important steady physical activity is for maintaining energy and focus. Instead of doing intense workouts that are hard to keep up, I switched to consistent daily walking and light stretching."}, {"label": "③ 마무리 (변화 체감)", "keywords": ["stamina improved", "feel much lighter"], "text": "Even though it's a simple change, my stamina has noticeably improved and I feel much healthier overall."}]}, {"step": "Q3. 야외 활동 중 기억에 남는 에피소드", "question": "Tell me about a memorable experience you had while exercising or spending time outdoors.", "blocks": [{"label": "① 도입 (계절 변화와 산책)", "keywords": ["last autumn", "colorful leaves", "crisp weather"], "text": "Last autumn, I went for my usual evening walk in the park on a crisp, clear weekend afternoon."}, {"label": "② 핵심 디테일 (인상 깊었던 순간)", "keywords": ["red and yellow foliage", "small outdoor concert", "peaceful vibe"], "text": "The trees had just turned bright red and yellow, making the whole trail look like a painting. Near the central plaza, a local acoustic band was playing soft music, so I sat on a bench for twenty minutes just enjoying the breeze and the live performance."}, {"label": "③ 마무리 (감상)", "keywords": ["unexpected treat", "appreciate nature"], "text": "It was a wonderful, unexpected treat right in my own neighborhood and reminded me to enjoy simple outdoor moments."}]}]}, "t09_challenge": {"id": "t09_challenge", "chapterId": "ch03", "title": "예상치 못한 돌발 문제 해결 경험", "strategy": "일정 지연, 의사소통 오해, 마감 압박 등 어떤 돌발 질문이 나와도 '상황 발생 → 침착하게 원인 파악 → 대안 실행 및 소통 → 성공적 마무리' 공식으로 대응합니다.", "universalPhrases": ["At first, it was a stressful situation, so I took a deep breath to stay calm.", "Instead of panicking, I broke the problem down step by step.", "I quickly communicated with everyone involved to adjust the schedule.", "In the end, everything worked out smoothly, and I learned a valuable lesson."], "combos": [{"step": "Q1. 촉박한 마감/일정 변경 위기 극복 경험", "question": "Tell me about a difficult situation or unexpected challenge you faced recently and how you overcame it.", "blocks": [{"label": "① 도입 (상황: 갑작스러운 일정 앞당김)", "keywords": ["unexpected challenge", "moved up by two days", "review sample"], "text": "A memorable challenge happened when a project schedule was suddenly moved up by two days, leaving us with very little time to prepare a physical review sample."}, {"label": "② 핵심 디테일 (해결: 우선순위 정리 & 빠른 협업)", "keywords": ["prioritized key features", "coordinated with teammates", "focused on essentials"], "text": "At first, everyone felt pressured because we couldn't finish every minor detail in time. Instead of panicking, I talked with my teammates to prioritize the most essential functions and simplified a few decorative parts so we could finish on schedule."}, {"label": "③ 마무리 (결과와 교훈)", "keywords": ["delivered on time", "clear communication", "prioritization"], "text": "Thanks to quick teamwork and clear communication, we delivered the sample right on time, and it taught me how important prioritization is under pressure."}]}, {"step": "Q2. 소통 오해나 계획 차질 해결 경험 (일상 겸용)", "question": "Have you ever experienced a misunderstanding or a sudden change of plans? Tell me what happened.", "blocks": [{"label": "① 도입 (상황: 약속 시간/장소 혼선)", "keywords": ["mix-up in schedule", "different locations", "weekend meetup"], "text": "A few months ago, a friend and I had a funny mix-up about where we were supposed to meet on a Saturday afternoon."}, {"label": "② 핵심 디테일 (해결: 빠른 확인과 중간 지점 이동)", "keywords": ["called right away", "halfway point", "adjusted our plan"], "text": "I arrived at a cafe near the station, only to find out he was waiting at another branch twenty minutes away. Instead of wasting time arguing over who misread the message, I called him right away, checked the map, and suggested meeting at a restaurant halfway between us."}, {"label": "③ 마무리 (교훈)", "keywords": ["double-check details", "flexible attitude"], "text": "We ended up having a great dinner together, and since then, I always double-check exact addresses before heading out."}]}]}, "t10_rp_ask": {"id": "t10_rp_ask", "chapterId": "ch04", "title": "RP 1단계: 예약·구매·이용 정보 문의하기", "strategy": "11번 롤플레이는 상대방에게 질문 3~4개를 자연스럽게 던지는 것이 핵심입니다. [영업시간/일정 → 비용/할인 → 예약/준비물] 만능 질문 세트를 입에 붙여두세요.", "universalPhrases": ["Hi, I'm calling to ask a few quick questions about...", "First, could you tell me what your operating hours are?", "Second, how much does it cost, and are there any discounts available?", "Lastly, do I need to make a reservation in advance?"], "combos": [{"step": "Q1. 상점/시설/서비스 이용 문의 롤플레이", "question": "I'd like to give you a situation and ask you to act it out. You want to visit a local fitness center or studio for the first time. Call the front desk and ask three or four questions to get the information you need.", "blocks": [{"label": "① 도입 (인사 및 전화 목적)", "keywords": ["calling to get some information", "first-time visitor"], "text": "Hello! I'm calling to get some information because I'm interested in visiting your place for the first time this week. Do you have a quick moment to answer a few questions?"}, {"label": "② 핵심 디테일 (만능 질문 3종: 시간 · 가격 · 예약/준비물)", "keywords": ["operating hours", "membership fee", "free trial", "reservation in advance"], "text": "First, could you tell me what your operating hours are on weekdays and weekends? Second, how much does a one-month pass cost, and do you offer a free trial session for beginners? Finally, do I need to make a reservation in advance, and is there anything specific I should bring with me?"}, {"label": "③ 마무리 (감사 인사)", "keywords": ["sounds great", "visit soon", "thank you"], "text": "That sounds great. Thank you so much for your help, and I'll probably stop by later this week!"}]}]}, "t11_rp_alt": {"id": "t11_rp_alt", "chapterId": "ch04", "title": "RP 2단계: 일정 차질·제품 문제 대안 제시하기", "strategy": "12번 롤플레이는 [상황 설명 + 진심 어린 사과 + 구체적인 대안 2가지 제시] 구조만 지키면 IM2+ 점수를 안정적으로 확보할 수 있습니다.", "universalPhrases": ["I'm really sorry to tell you this, but something unexpected came up.", "To make up for this inconvenience, I'd like to offer two options.", "Option one is..., and option two is...", "Please let me know whichever works best for you."], "combos": [{"step": "Q1. 약속 취소/제품 문제 발생 및 대안 2가지 제시", "question": "I'm sorry, there is a problem you need to resolve. You promised to help a friend or coworker with an important task today, but an urgent issue came up. Leave a message explaining the situation and offering two or three alternatives.", "blocks": [{"label": "① 도입 (사과 및 불가피한 상황 설명)", "keywords": ["really sorry", "urgent matter came up", "won't be able to make it"], "text": "Hi, it's me. I'm really sorry to call you at the last minute, but an urgent matter just came up at work, so I won't be able to meet you at our scheduled time today."}, {"label": "② 핵심 디테일 (대안 1 + 대안 2 제시)", "keywords": ["first option", "meet tomorrow evening", "second option", "online video call"], "text": "I know you were counting on my help, so I'd like to suggest two alternatives. First, we could reschedule and meet tomorrow evening around six o'clock, and I'll treat you to dinner to make up for it. Second, if you need to finish it tonight, we can jump on a quick online video call after nine o'clock and go through it together."}, {"label": "③ 마무리 (선택 요청 및 재사과)", "keywords": ["apologize again", "let me know", "works best"], "text": "Again, I truly apologize for the sudden change. Please text or call me back and let me know whichever option works best for you."}]}]}, "t12_rp_exp": {"id": "t12_rp_exp", "chapterId": "ch04", "title": "RP 3단계: 비슷한 문제 겪었던 과거 경험 말하기", "strategy": "13번 문항은 방금 12번에서 다룬 상황(예약 착오, 약속 변경, 물건 문제)과 연결된 과거 경험을 묻습니다. Ch3의 문제해결 스토리와 뼈대를 공유해 부담을 절반으로 줄이세요.", "universalPhrases": ["Actually, that reminds me of a similar situation I experienced last year.", "There was a mix-up with my reservation / schedule.", "I contacted the staff right away to explain the issue.", "Fortunately, they offered a quick solution, and everything ended well."], "combos": [{"step": "Q1. 예약/일정/구매 문제 해결 경험", "question": "Have you ever experienced a situation where a reservation, appointment, or purchase went wrong? Tell me what happened and how it was resolved.", "blocks": [{"label": "① 도입 (과거 시점 및 문제 발생)", "keywords": ["last year", "ordered an item online", "wrong size arrived"], "text": "Actually, that reminds me of a similar situation I experienced last year when I ordered a piece of equipment online for a weekend trip."}, {"label": "② 핵심 디테일 (빠른 연락 및 해결 과정)", "keywords": ["contacted customer service", "sent photos", "same-day exchange"], "text": "When the package arrived two days before my trip, I realized they had shipped the wrong model by mistake. I immediately contacted customer service, explained my travel schedule, and sent them a quick photo of the box. Thankfully, the representative apologized and arranged a fast exchange so the right item arrived the very next afternoon."}, {"label": "③ 마무리 (교훈 및 정리)", "keywords": ["check deliveries early", "polite communication", "big help"], "text": "It worked out smoothly in the end, and it taught me to always open packages right away and communicate politely when solving problems."}]}]}}
+  </script>
 
-  <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
   <script>
     /**
-     * 1. CORE CURRICULUM DATA (4 Chapters x 3 Core Topics = 12 High-Yield Reusable Topics)
-     * Designed for IM2+ with accessible English, lightweight product design / design engineering /
-     * early-stage startup context, and reusable 3-combo structures.
+     * ============================================================================
+     * 1. EXTENSIBLE AUDIO ENGINE ABSTRACTION (AudioController)
+     * - Currently uses browser Web Speech TTS (speechSynthesis) for zero-cost,
+     *   instant playback while the screen is active.
+     * - Designed with clean interfaces (playText / stop / setRate / getEngineMode)
+     *   so future paid TTS audio streams (<audio> + MediaSession background playback)
+     *   can be plugged in without touching any UI or chapter logic.
+     * ============================================================================
      */
-    const CHAPTERS = [
-      {
-        id: 'ch1',
-        number: 'CHAPTER 01',
-        title: '기본 & 백그라운드',
-        subtitle: '자기소개 · 직장 & 프로젝트 · 거주지 & 동네',
-        badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200',
-        description:
-          '오픽 초반 서베이·자기소개 구간입니다. 디자인공학 학·석사, 제품 디자이너, 초기 스타트업 경험을 과도한 전문용어 없이 담백하게 풀어내면 어떤 후속 질문에도 자연스럽게 연결할 수 있습니다.',
-        topics: [
-          {
-            id: 'ch1-t1',
-            title: '자기소개 & 전공·경력 스토리',
-            tag: '필수 콤보 · 백그라운드',
-            summary: '디자인공학 전공, 제품 디자인 실무, 초기 스타트업에서의 빠른 실행 경험을 한 줄 뼈대로 정리',
-            universalPhrases: [
-              'I majored in design engineering and earned a master’s degree in the same field.',
-              'I work as a product designer, and I also experienced an early-stage tech startup.',
-              'What I enjoy most is turning a rough idea into something people can actually use.',
-              'In everyday life, I like keeping things simple and practical.'
-            ],
-            combos: [
-              {
-                label: '질문 1 · 기본 자기소개',
-                question: 'Tell me a little bit about yourself and what you do.',
-                answer:
-                  'Hi, I’m a product designer living in Korea. I studied design engineering in both my bachelor’s and master’s programs, so I’m comfortable bridging user needs and basic technical feasibility. Along the way, I’ve also been part of an early-stage tech startup, where everyone wore a lot of hats and moved fast. Outside of work, I’m a pretty laid-back person who enjoys coffee, walking, and watching shows to recharge.'
-              },
-              {
-                label: '질문 2 · 학창/전공 시절 변화',
-                question: 'How did your background shape the way you solve problems today?',
-                answer:
-                  'Studying design engineering taught me not to fall in love with complicated ideas too early. During my master’s years, I learned to test simple prototypes quickly and listen to real feedback. When I joined a small startup team, that habit became super helpful because we didn’t have endless time or budget. Today, whether it’s a work task or a personal plan, I usually start small, see what works, and adjust.'
-              },
-              {
-                label: '질문 3 · 요즘 일상 루틴',
-                question: 'What does a typical day look like for you lately?',
-                answer:
-                  'On weekdays, I start my morning with coffee, check my to-do list, and focus on my main design tasks. Because I’ve worked in fast-paced environments, I like blocking out quiet time in the afternoon so I don’t get scattered. In the evening, I try to step away from screens, take a walk or grab dinner, and get ready for the next day.'
-              }
-            ]
-          },
-          {
-            id: 'ch1-t2',
-            title: '직장 & 프로젝트 진행',
-            tag: '빈출 콤보 · 업무/협업',
-            summary: '업무 환경 설명, 최근 진행한 프로젝트, 협업 중 생긴 작은 이슈 해결을 만능 공식으로 구성',
-            universalPhrases: [
-              'Most of my work involves collaborating with teammates to shape a product.',
-              'One memorable project was when we had a tight schedule and had to prioritize.',
-              'Instead of overcomplicating things, we focused on the core user flow first.',
-              'Looking back, it taught me how to communicate clearly under pressure.'
-            ],
-            combos: [
-              {
-                label: '질문 1 · 직장/업무 환경 묘사',
-                question: 'Tell me about your workplace or the kind of projects you usually work on.',
-                answer:
-                  'I work on product design and development projects, often alongside engineers and teammates with different backgrounds. In a small or fast-moving team setup, communication is huge because priorities can shift quickly. We usually share ideas openly, sketch out options, and align on what matters most for the user. It keeps the work dynamic, though staying organized is definitely important.'
-              },
-              {
-                label: '질문 2 · 기억에 남는 프로젝트',
-                question: 'Tell me about a project or task you worked on recently that was meaningful to you.',
-                answer:
-                  'A few months ago, I worked on a project with a pretty tight deadline where we had to refine a product concept quickly. At first, there were too many ideas and not enough time to build everything. So I suggested focusing on the simplest, clearest version first and testing how it felt in real use. Once we narrowed it down, the whole team moved much faster and felt more confident.'
-              },
-              {
-                label: '질문 3 · 업무 스타일의 변화',
-                question: 'How has your approach to work changed compared to a few years ago?',
-                answer:
-                  'A few years ago, I used to spend way too much time polishing details before sharing anything. Working in a startup-style environment changed that because waiting too long can slow everyone down. Now I still care about quality, of course, but I prefer sharing rough drafts early, getting honest feedback, and improving step by step.'
-              }
-            ]
-          },
-          {
-            id: 'ch1-t3',
-            title: '거주지 & 동네 생활',
-            tag: '기초 콤보 · 집/동네',
-            summary: '집 구조·분위기 묘사, 동네 편의시설 이용, 이사/환경 변화 경험에 활용',
-            universalPhrases: [
-              'My place is cozy, practical, and easy to keep tidy.',
-              'The neighborhood is convenient because everything I need is nearby.',
-              'I usually go there when I want a quick break without traveling far.',
-              'Overall, it fits my lifestyle really well.'
-            ],
-            combos: [
-              {
-                label: '질문 1 · 집/거주 공간 묘사',
-                question: 'Can you describe the place where you live right now?',
-                answer:
-                  'I live in a compact, practical apartment that fits my daily routine well. Since I spend a lot of time looking at screens and thinking through ideas, I like keeping my living space calm and uncluttered. I have a simple desk area, enough storage so things don’t pile up, and good natural light during the day. It’s a comfortable place to rest after a busy day.'
-              },
-              {
-                label: '질문 2 · 동네 자주 가는 곳',
-                question: 'What are some places in your neighborhood that you visit often?',
-                answer:
-                  'In my neighborhood, I mostly visit local cafes, casual restaurants, and nearby walking paths. There’s a quiet cafe not far from home where I sometimes go just to change my scenery and clear my head. Having basic shops and transit close by saves a lot of time, especially on busy weekdays.'
-              },
-              {
-                label: '질문 3 · 이사/거주지 변화 경험',
-                question: 'Tell me about a time you moved or changed your living environment.',
-                answer:
-                  'When I moved to a new place a while ago, packing up my books, prototypes, and everyday stuff took way longer than I expected. The first few days felt a bit unfamiliar because I didn’t know where the best grocery spots or quiet corners were yet. After about two weeks of exploring on foot, though, it started feeling like home.'
-              }
-            ]
-          }
-        ]
-      },
-      {
-        id: 'ch2',
-        number: 'CHAPTER 02',
-        title: '여가 & 라이프스타일',
-        subtitle: 'OTT·영상 시청 · 스마트폰 & 앱 · 카페·외식·쇼핑',
-        badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-        description:
-          '현대 일상에서 가장 흔히 나오는 여가·소비 주제입니다. 낡은 매체 대신 OTT, 유튜브, 스마트폰, 유용한 앱, 카페·외식·쇼핑으로 자연스럽게 연결하고 "재충전"이라는 일관된 결론으로 마무리합니다.',
-        topics: [
-          {
-            id: 'ch2-t1',
-            title: 'OTT·영화·유튜브 & 집에서 휴식',
-            tag: '빈출 콤보 · 여가/휴식',
-            summary: '집에서 쉬는 방식, 최근 본 콘텐츠, 혼자/함께 시청한 경험에 대응',
-            universalPhrases: [
-              'When I want to unwind at home, I usually put on a show or YouTube.',
-              'I prefer something light and engaging rather than overly heavy after work.',
-              'One time, I ended up binge-watching way longer than planned.',
-              'It helps me switch off and reset my mind.'
-            ],
-            combos: [
-              {
-                label: '질문 1 · 집에서 휴식하는 법',
-                question: 'What do you usually do to relax at home in your free time?',
-                answer:
-                  'When I have free time at home, I usually relax by watching OTT series or YouTube videos while having a snack or tea. Since my work involves lots of problem-solving, I like watching things that are easy to follow and interesting without being stressful. Sometimes I’ll also listen to music or just lie down for twenty minutes to recharge.'
-              },
-              {
-                label: '질문 2 · 인상 깊었던 시청 경험',
-                question: 'Tell me about a movie, show, or video you watched recently that stood out.',
-                answer:
-                  'Recently, I watched a short documentary-style video online about how everyday products and tools are made. Even though I was just watching to relax, I found myself paying attention to how cleverly the makers solved small usability problems. I ended up watching a few related clips in a row and felt weirdly energized afterward.'
-              },
-              {
-                label: '질문 3 · 시청 습관의 변화',
-                question: 'How have your watching habits changed over the last few years?',
-                answer:
-                  'A few years ago, I used to sit down and watch full movies more often. Lately, because my schedule is busier, I watch a mix of shorter YouTube videos and series episodes whenever I have a pocket of time. It’s much more flexible, though I still like setting aside a quiet evening for a good story.'
-              }
-            ]
-          },
-          {
-            id: 'ch2-t2',
-            title: '스마트폰 & 일상 앱 활용',
-            tag: '트렌드 콤보 · 디지털/도구',
-            summary: '스마트폰·앱 활용법, 유용했던 기능, 앱/기기 때문에 겪은 작은 불편 경험',
-            universalPhrases: [
-              'My smartphone is basically my pocket assistant for schedules and notes.',
-              'I like tools that save time without having too many complicated menus.',
-              'Once, a small glitch or low battery caught me off guard.',
-              'Now I keep a simple backup habit just in case.'
-            ],
-            combos: [
-              {
-                label: '질문 1 · 스마트폰·앱 활용 습관',
-                question: 'How do you use your smartphone or apps in your daily life?',
-                answer:
-                  'I use my smartphone every day for maps, messaging, quick notes, alarms, and checking schedules. As someone who likes clean design, I appreciate apps that are intuitive and don’t make me hunt around for basic buttons. I try to keep my home screen simple so I’m not distracted by unnecessary notifications.'
-              },
-              {
-                label: '질문 2 · 기기/앱 관련 불편 경험',
-                question: 'Tell me about a time when a phone, app, or tech tool caused an issue for you.',
-                answer:
-                  'Not long ago, my phone battery dropped much faster than usual while I was out meeting someone. I had my transit pass, map, and notes all on my phone, so it got stressful for a minute. I quickly lowered the screen brightness, closed heavy apps, and found a place to charge up. After that, I started carrying a small power bank on longer days.'
-              },
-              {
-                label: '질문 3 · 디지털 기기 사용 팁/변화',
-                question: 'What has changed in how you use technology or apps recently?',
-                answer:
-                  'Lately, I’ve been trying to be more intentional about screen time. Using smart tools and AI features can save a lot of time when summarizing or organizing thoughts, but constant alerts can drain focus. So I turn off non-urgent alerts when I need deep focus or rest.'
-              }
-            ]
-          },
-          {
-            id: 'ch2-t3',
-            title: '카페·외식 & 쇼핑',
-            tag: '빈출 콤보 · 일상 소비',
-            summary: '자주 가는 카페/맛집, 쇼핑 스타일, 물건 구매 후 만족/아쉬웠던 경험',
-            universalPhrases: [
-              'I’m a pretty practical shopper—I think about whether I’ll actually use it.',
-              'Going out for coffee or a good meal is a great way to catch up with people.',
-              'Once, I bought something on impulse and learned what to check next time.',
-              'Good value and comfort matter most to me.'
-            ],
-            combos: [
-              {
-                label: '질문 1 · 카페·외식 선호',
-                question: 'Do you enjoy going to cafes or eating out? What kind of places do you like?',
-                answer:
-                  'Yes, I really enjoy going to cafes and eating out, especially on weekends or after a long week. For cafes, I prefer spots with good coffee, comfortable seating, and a calm vibe rather than overly loud places. When eating out, I like simple, hearty food and usually pick places based on a friend’s recommendation or a quick look at reviews.'
-              },
-              {
-                label: '질문 2 · 쇼핑 습관 & 최근 구매',
-                question: 'Tell me about your shopping habits or something you bought recently.',
-                answer:
-                  'I usually shop with a clear purpose in mind, whether I’m buying clothes, gear, or everyday household items. Recently, I bought a practical bag/item after checking size and durability details carefully. Because I think about how it fits into my daily routine, I rarely regret what I buy—and when I do buy something on a whim, I take it as a lesson.'
-              },
-              {
-                label: '질문 3 · 쇼핑/외식 중 아쉬웠던 경험',
-                question: 'Tell me about a time you were disappointed with a purchase or dining experience.',
-                answer:
-                  'Once, I went to a popular-looking spot expecting a great experience, but the service was rushed and the food didn’t match the hype. It wasn’t a huge disaster, just a bit underwhelming for the price. Since then, I don’t get swayed only by flashy photos—I look for consistent reviews and practical details.'
-              }
-            ]
-          }
-        ]
-      },
-      {
-        id: 'ch3',
-        number: 'CHAPTER 03',
-        title: '여행 & 야외 활동',
-        subtitle: '국내/해외 여행 · 공원 산책 & 가벼운 운동 · 돌발 상황 해결',
-        badgeClass: 'bg-sky-50 text-sky-700 border-sky-200',
-        description:
-          '오픽 단골 콤보인 여행·야외활동·돌발문제 해결 챕터입니다. 한 번 익혀둔 "장소 묘사 → 기분/이유 → 예상치 못한 변수와 대처" 흐름을 여러 질문에 유연하게 적용할 수 있습니다.',
-        topics: [
-          {
-            id: 'ch3-t1',
-            title: '국내·해외 여행 & 인상 깊은 장소',
-            tag: '빈출 콤보 · 여행',
-            summary: '여행 스타일, 기억에 남는 장소 묘사, 여행 중 계획 변경 경험',
-            universalPhrases: [
-              'I like a balanced trip—some planned highlights plus time to just wander.',
-              'What made that place memorable was the atmosphere and pace.',
-              'Things don’t always go according to plan when traveling.',
-              'Adapting on the spot often leads to the best memories.'
-            ],
-            combos: [
-              {
-                label: '질문 1 · 여행 스타일 & 선호',
-                question: 'What kind of trips do you usually enjoy, and how do you plan them?',
-                answer:
-                  'I enjoy both short domestic trips and occasional overseas travel when I have enough time. I usually plan a loose outline—like key places to visit and transit routes—but leave plenty of room for spontaneous stops. Packing too tight a schedule can make a vacation feel like work, so I like keeping a relaxed rhythm.'
-              },
-              {
-                label: '질문 2 · 기억에 남는 여행지 묘사',
-                question: 'Tell me about a memorable place you visited on a trip.',
-                answer:
-                  'One trip that really stayed with me was visiting a coastal/quiet city where we spent time walking near the water and local streets. The weather was mild, the air felt fresh, and the pace of life was noticeably slower than back home. Just sitting outdoors with a warm drink and taking in the scenery made me feel completely refreshed.'
-              },
-              {
-                label: '질문 3 · 여행 중 예상 밖의 일',
-                question: 'Tell me about an unexpected situation that happened during a trip.',
-                answer:
-                  'On one trip, rain or a schedule delay changed our outdoor plan right in the middle of the day. At first, it felt a little frustrating because we had looked forward to that spot. Instead of forcing it, we pivoted to an indoor café and nearby market, which ended up being super relaxing and fun.'
-              }
-            ]
-          },
-          {
-            id: 'ch3-t2',
-            title: '공원 산책 & 가벼운 운동',
-            tag: '기초 콤보 · 야외/건강',
-            summary: '공원·산책로 묘사, 가벼운 운동 습관, 날씨/컨디션에 따른 변화',
-            universalPhrases: [
-              'Going for a walk outside is one of the easiest ways I clear my head.',
-              'I prefer steady, light exercise that I can stick with consistently.',
-              'Even a thirty-minute walk can change my mood.',
-              'It keeps me grounded when things get busy.'
-            ],
-            combos: [
-              {
-                label: '질문 1 · 공원·야외 공간 묘사',
-                question: 'Describe a park or outdoor space you like to visit.',
-                answer:
-                  'There’s a nice park/trail area I like where you can walk along trees and open paths without traffic noise. In the late afternoon or evening, you see joggers, families, and people walking their dogs. It’s a great place to stretch your legs and breathe fresh air after sitting down for hours.'
-              },
-              {
-                label: '질문 2 · 가벼운 운동 루틴',
-                question: 'What kind of light exercise or outdoor activity do you do?',
-                answer:
-                  'I’m not into extreme workouts every single day, so I focus on consistent walking and light stretching or conditioning. Walking helps me organize thoughts in my head, especially when I’m stuck on a tricky problem. Keeping the bar realistic makes it much easier to keep up over time.'
-              },
-              {
-                label: '질문 3 · 야외 활동 관련 경험',
-                question: 'Tell me about a time you went out for a walk or exercise and something notable happened.',
-                answer:
-                  'One evening I went out for a quick walk just to clear my mind after a long day. The sunset sky looked amazing, and I ended up walking much farther than I planned. By the time I got back, my stress was way down and I slept really well that night.'
-              }
-            ]
-          },
-          {
-            id: 'ch3-t3',
-            title: '예상치 못한 문제 & 해결하기',
-            tag: '핵심 콤보 · 돌발 대처',
-            summary: '약속 지연, 예약/일정 착오, 길/상황 꼬임 등 오픽 돌발 문제 해결 만능 뼈대',
-            universalPhrases: [
-              'When an unexpected problem pops up, I try to stay calm and check what’s fixable.',
-              'First, I figure out the main constraint—time, budget, or location.',
-              'Then I communicate clearly and pick a practical backup option.',
-              'It usually turns out okay once you focus on the next step.'
-            ],
-            combos: [
-              {
-                label: '질문 1 · 돌발 문제 대처 방식',
-                question: 'How do you usually handle unexpected problems in your daily life?',
-                answer:
-                  'When something unexpected happens, I try not to panic and instead ask myself what can still be controlled. Usually, problems come down to time, information, or logistics. I check the facts quickly, let the other person know if it affects them, and look for a workable Plan B.'
-              },
-              {
-                label: '질문 2 · 실제 문제 해결 사례',
-                question: 'Tell me about a time you faced an unexpected problem and solved it.',
-                answer:
-                  'A while ago, a plan/schedule shifted unexpectedly right before I needed to get somewhere on time. Instead of rushing blindly, I quickly checked alternative routes and adjusted the order of what I needed to do. Things still took a little extra effort, but I handled the core priority smoothly.'
-              },
-              {
-                label: '질문 3 · 문제 해결 후 배운 점',
-                question: 'What did that experience teach you about handling trouble?',
-                answer:
-                  'It reminded me that staying calm is half the solution. When you’re flustered, it’s easy to miss simple options right in front of you. Having a bit of buffer time and keeping a cool head makes tricky moments much easier to manage.'
-              }
-            ]
-          }
-        ]
-      },
-      {
-        id: 'ch4',
-        number: 'CHAPTER 04',
-        title: '실전 롤플레이 (11~13번)',
-        subtitle: '정보 문의 3~4개 · 문제 제기 & 대안 2가지 · 과거 경험 연결',
-        badgeClass: 'bg-rose-50 text-rose-700 border-rose-200',
-        description:
-          '시험 후반부 롤플레이 구간 공략입니다. 질문 3개 묶음, 불만/문제 설명 후 대안 2개 제시, 그리고 유사한 과거 경험 연결까지 한 세트로 연습하면 IM2+ 롤플레이 대응력이 크게 올라갑니다.',
-        topics: [
-          {
-            id: 'ch4-t1',
-            title: '상황 설명 & 질문 3~4개 하기',
-            tag: '롤플레이 1유형 · 정보 문의',
-            summary: '정중한 인사 + 목적 밝히기 + 핵심 질문 3가지(일정/요금·조건/변경·환불) 묶음',
-            universalPhrases: [
-              'Hi, I’m calling because I’m interested in… and have a few quick questions.',
-              'First, could you tell me about…?',
-              'Second, I’d also like to know…',
-              'Lastly, what happens if I need to change or cancel?'
-            ],
-            combos: [
-              {
-                label: '질문 1 · 오프닝 & 첫 번째·두 번째 질문',
-                question: 'You want to use a service, class, rental, or venue. Call and ask a few questions to find out if it fits.',
-                answer:
-                  'Hi there! Thanks for taking my call. I’m looking into using your service/space soon, and I have a couple of quick questions before I decide. First, could you let me know your availability and operating hours? Second, could you walk me through the basic pricing or any extra fees I should know about?'
-              },
-              {
-                label: '질문 2 · 추가 질문 & 마무리 인사',
-                question: 'Ask one or two more practical questions and wrap up the call politely.',
-                answer:
-                  'Also, I wanted to ask about rules or flexibility—for example, whether I can reschedule if my plans change last minute, and if there’s anything I need to prepare in advance. That covers what I needed for now. Thanks so much for your help, and have a great day!'
-              },
-              {
-                label: '질문 3 · 핵심 포인트 요약',
-                question: 'Why is asking clear questions helpful in this kind of situation?',
-                answer:
-                  'Asking clear questions upfront saves time for both sides and prevents misunderstandings later. When I know the exact rules, cost, and timing in advance, I can decide quickly whether it’s the right fit.'
-              }
-            ]
-          },
-          {
-            id: 'ch4-t2',
-            title: '문제 발생 설명 & 대안 2가지 제시',
-            tag: '롤플레이 2유형 · 이슈 & 대안',
-            summary: '문제 상황 차분히 전달 + 현실적인 대안 2가지 제안 + 협조 요청',
-            universalPhrases: [
-              'Hi, I’m reaching out because there’s an issue with…',
-              'I understand things happen, so here are two options that could work.',
-              'Option one would be…, and another option is…',
-              'Which of those works better on your end?'
-            ],
-            combos: [
-              {
-                label: '질문 1 · 문제 상황 전달',
-                question: 'Something you booked, ordered, or arranged has a problem. Explain the situation to the person in charge.',
-                answer:
-                  'Hi, I’m calling because there’s a bit of a problem with my recent booking/order. The details or timing didn’t match what I expected, and it’s affecting my schedule today. I wanted to let you know right away so we can figure out the best fix together.'
-              },
-              {
-                label: '질문 2 · 대안 2가지 제시',
-                question: 'Suggest two practical alternatives to resolve the issue.',
-                answer:
-                  'To solve this smoothly, I have two options in mind. One option is to switch to a comparable available slot or item today if that’s open. Another option is to reschedule or get a refund/credit if today’s option isn’t possible. How does that sound to you?'
-              },
-              {
-                label: '질문 3 · 확인 & 마무리',
-                question: 'Confirm the next step and close politely.',
-                answer:
-                  'Great, let’s go with whichever option works fastest and cleanest for both of us. Could you confirm that by message or email as well? Thank you for helping sort this out!'
-              }
-            ]
-          },
-          {
-            id: 'ch4-t3',
-            title: '롤플레이 관련 과거 경험 말하기',
-            tag: '롤플레이 3유형 · 과거 경험',
-            summary: '과거에 비슷한 문제/문의 상황을 겪었던 이야기(배경 → 사건 → 결과/교훈)',
-            universalPhrases: [
-              'Actually, something similar happened to me a while back when…',
-              'At first, it was a little frustrating because…',
-              'Once I explained clearly and stayed calm, we worked it out.',
-              'Since then, I always double-check details ahead of time.'
-            ],
-            combos: [
-              {
-                label: '질문 1 · 과거 경험 도입 & 상황',
-                question: 'Tell me about a time in the past when you had to deal with a similar issue or inquiry.',
-                answer:
-                  'Actually, a similar situation happened to me a while ago when an arrangement or schedule didn’t go as planned. I had counted on everything being ready at a certain time, so finding out there was a snag caught me off guard.'
-              },
-              {
-                label: '질문 2 · 대응 과정 & 결과',
-                question: 'What did you do at that moment, and how did it turn out?',
-                answer:
-                  'I contacted the person in charge right away, explained clearly what wasn’t working, and asked what alternatives were available. Because we talked through it calmly instead of going back and forth, we found a practical fix and got things back on track.'
-              },
-              {
-                label: '질문 3 · 교훈 정리',
-                question: 'What did you take away from that experience?',
-                answer:
-                  'That experience taught me to confirm key details early and keep a flexible mindset. Even when plans shift, communicating clearly usually gets you a much better result.'
-              }
-            ]
-          }
-        ]
+    class AudioController {
+      constructor({ onStart, onEnd, onError }) {
+        this.mode = 'web-speech-tts'; // Future-ready: 'external-audio-stream'
+        this.rate = 1.0;
+        this.onStart = onStart || (() => {});
+        this.onEnd = onEnd || (() => {});
+        this.onError = onError || (() => {});
+        this.currentUtterance = null;
       }
-    ];
 
-    // LocalStorage keys
+      setRate(rate) {
+        this.rate = parseFloat(rate) || 1.0;
+      }
+
+      stop() {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+        this.currentUtterance = null;
+        this.onEnd();
+      }
+
+      playText(text, label = '오디오 재생 중') {
+        if (!text || !text.trim()) return;
+        this.stop();
+
+        if (this.mode === 'web-speech-tts') {
+          if (!('speechSynthesis' in window)) {
+            this.onError('이 브라우저는 내장 음성 합성(TTS)을 지원하지 않습니다.');
+            return;
+          }
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = 'en-US';
+          utterance.rate = this.rate;
+
+          const voices = window.speechSynthesis.getVoices();
+          const preferredVoice =
+            voices.find(v => v.lang.startsWith('en-US') && (v.name.includes('Natural') || v.name.includes('Google') || v.name.includes('Samantha'))) ||
+            voices.find(v => v.lang.startsWith('en'));
+          if (preferredVoice) utterance.voice = preferredVoice;
+
+          utterance.onstart = () => this.onStart(label);
+          utterance.onend = () => {
+            this.currentUtterance = null;
+            this.onEnd();
+          };
+          utterance.onerror = () => {
+            this.currentUtterance = null;
+            this.onEnd();
+          };
+
+          this.currentUtterance = utterance;
+          window.speechSynthesis.speak(utterance);
+        }
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 2. APPLICATION STATE & STORAGE KEYS
+     * ============================================================================
+     */
     const STORAGE_KEYS = {
-      EXAM_INFO: 'opic_studio_exam_info_v1',
-      SCHEDULES: 'opic_studio_schedules_v1',
-      TOPIC_MEMOS: 'opic_studio_topic_memos_v1',
-      GEMINI_KEY: 'opic_studio_gemini_key_v1'
+      EXAM_DATES: 'opic_im2_exam_dates_v2',
+      SCHEDULES: 'opic_im2_schedules_v2',
+      MEMOS: 'opic_im2_topic_memos_v2',
+      GEMINI_KEY: 'opic_im2_gemini_api_key_v2'
     };
 
-    // App State
     const state = {
-      currentView: 'dashboard', // 'dashboard' | 'chapter' | 'topic'
-      selectedChapterId: null,
-      selectedTopicId: null,
-      examInfo: {
-        examDate: '',
-        scoreDate: '',
-        memo: ''
-      },
-      schedules: [],
-      topicMemos: {},
-      geminiApiKey: '',
-      // Audio / STT / Timer state
-      mediaRecorder: null,
-      audioChunks: [],
-      recordedBlob: null,
-      recordedUrl: null,
+      manifest: null,
+      topicsCache: {},
+      dataSource: 'fallback', // 'json-files' | 'fallback'
+      currentChapterId: null,
+      currentTopicId: null,
+      keywordOnlyMode: false,
       isRecording: false,
       recSeconds: 0,
-      recInterval: null,
+      recTimerInterval: null,
+      mediaRecorder: null,
+      recordedChunks: [],
+      recordedBlobUrl: null,
       recognition: null,
-      isRecognizing: false,
-      finalTranscript: '',
-      interimTranscript: '',
-      lastCorrectedText: ''
+      finalTranscript: ''
     };
 
-    // ==================== STORAGE HELPERS ====================
-    function loadPersistedState() {
-      try {
-        const rawExam = localStorage.getItem(STORAGE_KEYS.EXAM_INFO);
-        if (rawExam) {
-          state.examInfo = { ...state.examInfo, ...JSON.parse(rawExam) };
-        }
-      } catch (e) {
-        console.warn('Failed to load examInfo:', e);
-      }
+    const audioEngine = new AudioController({
+      onStart: (label) => {
+        const el = document.getElementById('ttsStatusText');
+        el.textContent = `🔊 ${label} (${audioEngine.rate}x)...`;
+        el.classList.remove('hidden');
+      },
+      onEnd: () => {
+        const el = document.getElementById('ttsStatusText');
+        el.classList.add('hidden');
+      },
+      onError: (msg) => showToast(msg, 'error')
+    });
 
-      try {
-        const rawSched = localStorage.getItem(STORAGE_KEYS.SCHEDULES);
-        if (rawSched) {
-          const parsed = JSON.parse(rawSched);
-          if (Array.isArray(parsed)) state.schedules = parsed;
-        }
-      } catch (e) {
-        console.warn('Failed to load schedules:', e);
-      }
-
-      try {
-        const rawMemos = localStorage.getItem(STORAGE_KEYS.TOPIC_MEMOS);
-        if (rawMemos) {
-          const parsed = JSON.parse(rawMemos);
-          if (parsed && typeof parsed === 'object') state.topicMemos = parsed;
-        }
-      } catch (e) {
-        console.warn('Failed to load topicMemos:', e);
-      }
-
-      try {
-        const rawKey = localStorage.getItem(STORAGE_KEYS.GEMINI_KEY);
-        if (rawKey) state.geminiApiKey = rawKey;
-      } catch (e) {
-        console.warn('Failed to load geminiApiKey:', e);
-      }
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
     }
 
-    function saveExamInfo() {
-      try {
-        localStorage.setItem(STORAGE_KEYS.EXAM_INFO, JSON.stringify(state.examInfo));
-      } catch (e) {
-        console.warn('Failed to save examInfo:', e);
-      }
-    }
-
-    function saveSchedules() {
-      try {
-        localStorage.setItem(STORAGE_KEYS.SCHEDULES, JSON.stringify(state.schedules));
-      } catch (e) {
-        console.warn('Failed to save schedules:', e);
-      }
-    }
-
-    function saveTopicMemo(topicId, text) {
-      state.topicMemos[topicId] = text;
-      try {
-        localStorage.setItem(STORAGE_KEYS.TOPIC_MEMOS, JSON.stringify(state.topicMemos));
-      } catch (e) {
-        console.warn('Failed to save topicMemo:', e);
-      }
-    }
-
-    // ==================== TOAST NOTIFICATION ====================
+    /**
+     * ============================================================================
+     * 3. UTILITY HELPERS
+     * ============================================================================
+     */
     function showToast(message, type = 'info') {
       const container = document.getElementById('toastContainer');
-      const el = document.createElement('div');
-      const colorMap = {
+      const toast = document.createElement('div');
+      const colors = {
         info: 'bg-slate-900 text-white border-slate-700',
         success: 'bg-emerald-700 text-white border-emerald-600',
-        warn: 'bg-amber-600 text-white border-amber-500',
         error: 'bg-rose-700 text-white border-rose-600'
       };
-      el.className = `px-4 py-3 rounded-xl border text-xs sm:text-sm font-medium shadow-lg transition-all duration-300 ${colorMap[type] || colorMap.info}`;
-      el.textContent = message;
-      container.appendChild(el);
-
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-medium transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
       setTimeout(() => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(8px)';
-        setTimeout(() => el.remove(), 300);
-      }, 2800);
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
     }
 
-    // ==================== DATA LOOKUP HELPERS ====================
-    function getAllTopicsFlat() {
-      const list = [];
-      CHAPTERS.forEach((ch) => {
-        ch.topics.forEach((tp) => {
-          list.push({ chapter: ch, topic: tp });
-        });
-      });
-      return list;
-    }
-
-    function findChapterById(chapterId) {
-      return CHAPTERS.find((c) => c.id === chapterId) || null;
-    }
-
-    function findTopicContext(topicId) {
-      for (const ch of CHAPTERS) {
-        const tp = ch.topics.find((t) => t.id === topicId);
-        if (tp) return { chapter: ch, topic: tp };
-      }
-      return null;
-    }
-
-    function pickRandomTopic(excludeTopicId = null, chapterId = null) {
-      let pool = [];
-      if (chapterId) {
-        const ch = findChapterById(chapterId);
-        if (ch) pool = ch.topics.map((t) => ({ chapter: ch, topic: t }));
-      } else {
-        pool = getAllTopicsFlat();
-      }
-      if (pool.length === 0) return null;
-      if (pool.length > 1 && excludeTopicId) {
-        const filtered = pool.filter((item) => item.topic.id !== excludeTopicId);
-        if (filtered.length > 0) pool = filtered;
-      }
-      const idx = Math.floor(Math.random() * pool.length);
-      return pool[idx];
-    }
-
-    // ==================== VIEW NAVIGATION ====================
-    function stopAllAudioActivities() {
-      stopTts();
-      if (state.isRecording) {
-        stopRecordingSession();
-      }
-    }
-
-    function showView(viewName) {
-      state.currentView = viewName;
-      document.getElementById('dashboardView').classList.toggle('hidden', viewName !== 'dashboard');
-      document.getElementById('chapterView').classList.toggle('hidden', viewName !== 'chapter');
-      document.getElementById('topicDetailView').classList.toggle('hidden', viewName !== 'topic');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function openDashboard() {
-      stopAllAudioActivities();
-      renderDashboard();
-      showView('dashboard');
-    }
-
-    function openChapter(chapterId) {
-      const ch = findChapterById(chapterId);
-      if (!ch) return;
-      stopAllAudioActivities();
-      state.selectedChapterId = ch.id;
-      renderChapterView(ch);
-      showView('chapter');
-    }
-
-    function openTopic(topicId) {
-      const ctx = findTopicContext(topicId);
-      if (!ctx) return;
-      stopAllAudioActivities();
-      state.selectedChapterId = ctx.chapter.id;
-      state.selectedTopicId = ctx.topic.id;
-
-      // Reset session audio/review UI for the newly opened topic
-      resetTopicPracticeSession();
-      renderTopicDetailView(ctx.chapter, ctx.topic);
-      showView('topic');
-    }
-
-    // ==================== DASHBOARD RENDERING ====================
-    function calculateDDayString(dateStr) {
-      if (!dateStr) return 'D-?';
-      const parts = dateStr.split('-').map(Number);
-      if (parts.length !== 3) return 'D-?';
-      const target = new Date(parts[0], parts[1] - 1, parts[2]);
-      const now = new Date();
-      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const diffDays = Math.round((target - today) / (1000 * 60 * 60 * 24));
-      if (diffDays === 0) return 'D-Day';
-      if (diffDays > 0) return `D-${diffDays}`;
-      return `D+${Math.abs(diffDays)}`;
-    }
-
-    function renderExamBoard() {
-      document.getElementById('examDateInput').value = state.examInfo.examDate || '';
-      document.getElementById('scoreDateInput').value = state.examInfo.scoreDate || '';
-      document.getElementById('examMemoInput').value = state.examInfo.memo || '';
-
-      const ddayStr = calculateDDayString(state.examInfo.examDate);
-      const badge = document.getElementById('ddayBadge');
-      badge.textContent = state.examInfo.examDate ? `${ddayStr} (${state.examInfo.examDate})` : 'D-?';
-
-      const scoreDisplay = document.getElementById('scoreDateDisplay');
-      if (state.examInfo.scoreDate) {
-        scoreDisplay.textContent = `성적 발표 예정: ${state.examInfo.scoreDate}`;
-      } else {
-        scoreDisplay.textContent = state.examInfo.memo ? `메모: ${state.examInfo.memo}` : '발표일 미지정';
-      }
-    }
-
-    function renderSchedulesList() {
-      const container = document.getElementById('scheduleListContainer');
-      const countBadge = document.getElementById('scheduleCountBadge');
-      const sorted = [...state.schedules].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
-
-      countBadge.textContent = `${sorted.length}개 일정`;
-
-      if (sorted.length === 0) {
-        container.innerHTML = `
-          <div class="text-center py-6 px-4 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-xs text-slate-500">
-            아직 등록된 일정이 없습니다. 위 입력창에서 시험 접수일이나 학습 계획을 추가해보세요.
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = sorted
-        .map((item) => {
-          const dday = calculateDDayString(item.date);
-          return `
-            <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100/80 border border-slate-200/70 transition">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <span class="shrink-0 text-xs font-bold px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-700">${escapeHtml(dday)}</span>
-                <span class="shrink-0 text-xs font-semibold text-slate-600">${escapeHtml(item.date)}</span>
-                <span class="text-sm text-slate-800 truncate">${escapeHtml(item.title)}</span>
-              </div>
-              <button
-                type="button"
-                data-del-sched="${escapeHtml(item.id)}"
-                class="shrink-0 text-xs text-slate-400 hover:text-rose-600 px-2 py-1 rounded transition cursor-pointer"
-                title="일정 삭제"
-              >
-                삭제
-              </button>
-            </div>
-          `;
-        })
-        .join('');
-
-      container.querySelectorAll('[data-del-sched]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const id = btn.getAttribute('data-del-sched');
-          state.schedules = state.schedules.filter((s) => s.id !== id);
-          saveSchedules();
-          renderSchedulesList();
-          showToast('일정이 삭제되었습니다.', 'info');
-        });
-      });
-    }
-
-    function renderChaptersGrid() {
-      const grid = document.getElementById('chaptersGrid');
-      const allTopics = getAllTopicsFlat();
-      document.getElementById('totalTopicsCount').textContent = String(allTopics.length);
-
-      grid.innerHTML = CHAPTERS.map((ch) => {
-        const topicButtonsHtml = ch.topics
-          .map(
-            (tp, index) => `
-            <button
-              type="button"
-              data-open-topic="${escapeHtml(tp.id)}"
-              class="w-full text-left px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-indigo-50/80 border border-slate-200/80 hover:border-indigo-200 transition flex items-center justify-between gap-2 group cursor-pointer"
-            >
-              <div class="min-w-0">
-                <span class="text-xs font-bold text-indigo-600 mr-1.5">0${index + 1}</span>
-                <span class="text-sm font-semibold text-slate-800 group-hover:text-indigo-700">${escapeHtml(tp.title)}</span>
-                <p class="text-xs text-slate-500 truncate mt-0.5">${escapeHtml(tp.summary)}</p>
-              </div>
-              <span class="text-slate-400 group-hover:text-indigo-600 text-sm shrink-0">→</span>
-            </button>
-          `
-          )
-          .join('');
-
-        return `
-          <article class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col justify-between space-y-4">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-extrabold tracking-wider px-2.5 py-1 rounded-full border ${ch.badgeClass}">
-                  ${escapeHtml(ch.number)}
-                </span>
-                <button
-                  type="button"
-                  data-open-chapter="${escapeHtml(ch.id)}"
-                  class="text-xs font-bold text-indigo-600 hover:text-indigo-800 cursor-pointer"
-                >
-                  챕터 전체 보기 →
-                </button>
-              </div>
-              <h3 class="text-lg font-bold text-slate-900">${escapeHtml(ch.title)}</h3>
-              <p class="text-xs font-medium text-slate-500">${escapeHtml(ch.subtitle)}</p>
-              <p class="text-sm text-slate-600 leading-relaxed">${escapeHtml(ch.description)}</p>
-            </div>
-
-            <div class="space-y-2 pt-2 border-t border-slate-100">
-              ${topicButtonsHtml}
-            </div>
-          </article>
-        `;
-      }).join('');
-
-      grid.querySelectorAll('[data-open-chapter]').forEach((btn) => {
-        btn.addEventListener('click', () => openChapter(btn.getAttribute('data-open-chapter')));
-      });
-
-      grid.querySelectorAll('[data-open-topic]').forEach((btn) => {
-        btn.addEventListener('click', () => openTopic(btn.getAttribute('data-open-topic')));
-      });
-    }
-
-    function renderDashboard() {
-      renderExamBoard();
-      renderSchedulesList();
-      renderChaptersGrid();
-    }
-
-    // ==================== CHAPTER VIEW RENDERING ====================
-    function renderChapterView(chapter) {
-      document.getElementById('chapterHeaderCard').innerHTML = `
-        <div class="space-y-2">
-          <span class="inline-block text-xs font-extrabold px-2.5 py-1 rounded-full border ${chapter.badgeClass}">
-            ${escapeHtml(chapter.number)}
-          </span>
-          <h1 class="text-2xl font-bold text-slate-900">${escapeHtml(chapter.title)}</h1>
-          <p class="text-sm font-medium text-indigo-700">${escapeHtml(chapter.subtitle)}</p>
-          <p class="text-sm text-slate-600 leading-relaxed pt-1">${escapeHtml(chapter.description)}</p>
-        </div>
-      `;
-
-      const listEl = document.getElementById('chapterTopicsList');
-      listEl.innerHTML = chapter.topics
-        .map(
-          (tp, i) => `
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between space-y-4 hover:border-indigo-300 transition">
-            <div class="space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-slate-400">TOPIC 0${i + 1}</span>
-                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${escapeHtml(tp.tag)}</span>
-              </div>
-              <h2 class="text-lg font-bold text-slate-900">${escapeHtml(tp.title)}</h2>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${escapeHtml(tp.summary)}</p>
-              <div class="pt-1 text-xs text-slate-500">
-                포함 문항: <strong>${tp.combos.length}개 콤보</strong> · 범용 키워드 <strong>${tp.universalPhrases.length}개</strong>
-              </div>
-            </div>
-            <button
-              type="button"
-              data-start-topic="${escapeHtml(tp.id)}"
-              class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition cursor-pointer"
-            >
-              학습 &amp; 녹음 시작하기 →
-            </button>
-          </div>
-        `
-        )
-        .join('');
-
-      listEl.querySelectorAll('[data-start-topic]').forEach((btn) => {
-        btn.addEventListener('click', () => openTopic(btn.getAttribute('data-start-topic')));
-      });
-    }
-
-    // ==================== TOPIC DETAIL VIEW RENDERING ====================
-    function renderTopicDetailView(chapter, topic) {
-      document.getElementById('backChapterLabel').textContent = `${chapter.title} 목록`;
-
-      document.getElementById('topicBannerCard').innerHTML = `
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="text-xs font-extrabold px-2.5 py-1 rounded-full border ${chapter.badgeClass}">
-            ${escapeHtml(chapter.number)} · ${escapeHtml(chapter.title)}
-          </span>
-          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">
-            ${escapeHtml(topic.tag)}
-          </span>
-        </div>
-        <h1 class="text-xl sm:text-2xl font-bold text-slate-900">${escapeHtml(topic.title)}</h1>
-        <p class="text-sm text-slate-600">${escapeHtml(topic.summary)}</p>
-      `;
-
-      // Render 3-Combo Questions and Model Answers
-      const comboContainer = document.getElementById('comboItemsContainer');
-      comboContainer.innerHTML = topic.combos
-        .map(
-          (item, idx) => `
-          <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/90 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold text-indigo-700">${escapeHtml(item.label)}</span>
-              <button
-                type="button"
-                data-speak-single="${idx}"
-                class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 transition cursor-pointer"
-              >
-                🔊 이 답변 듣기
-              </button>
-            </div>
-            <p class="text-sm font-bold text-slate-900">
-              Q. ${escapeHtml(item.question)}
-            </p>
-            <p class="text-sm text-slate-700 leading-relaxed bg-white p-3.5 rounded-xl border border-slate-200/70">
-              ${escapeHtml(item.answer)}
-            </p>
-          </div>
-        `
-        )
-        .join('');
-
-      comboContainer.querySelectorAll('[data-speak-single]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const idx = Number(btn.getAttribute('data-speak-single'));
-          const targetCombo = topic.combos[idx];
-          if (targetCombo) {
-            speakText(targetCombo.answer, `${topic.title} — ${targetCombo.label} 답변`);
-          }
-        });
-      });
-
-      // Render Reusable Universal Phrases
-      const phrasesBox = document.getElementById('universalPhrasesBox');
-      phrasesBox.innerHTML = topic.universalPhrases
-        .map(
-          (phrase) => `
-          <button
-            type="button"
-            data-insert-phrase="${escapeHtml(phrase)}"
-            class="text-left text-xs px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-200/80 transition cursor-pointer"
-            title="클릭하면 즉흥 메모에 추가됩니다"
-          >
-            + ${escapeHtml(phrase)}
-          </button>
-        `
-        )
-        .join('');
-
-      phrasesBox.querySelectorAll('[data-insert-phrase]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const phrase = btn.getAttribute('data-insert-phrase');
-          const memoEl = document.getElementById('topicMemoTextarea');
-          const current = memoEl.value.trim();
-          memoEl.value = current ? `${current}\n${phrase}` : phrase;
-          saveTopicMemo(topic.id, memoEl.value);
-          showToast('범용 표현이 즉흥 메모에 추가되었습니다.', 'info');
-        });
-      });
-
-      // Load saved topic memo
-      const memoTextarea = document.getElementById('topicMemoTextarea');
-      memoTextarea.value = state.topicMemos[topic.id] || '';
-    }
-
-    function resetTopicPracticeSession() {
-      state.finalTranscript = '';
-      state.interimTranscript = '';
-      state.lastCorrectedText = '';
-      state.recordedBlob = null;
-      if (state.recordedUrl) {
-        URL.revokeObjectURL(state.recordedUrl);
-        state.recordedUrl = null;
-      }
-      state.recSeconds = 0;
-      document.getElementById('recTimerBadge').textContent = '00:00';
-      document.getElementById('transcriptTextarea').value = '';
-      document.getElementById('correctedTextarea').value = '';
-      document.getElementById('feedbackList').innerHTML = '';
-      document.getElementById('reviewResultBox').classList.add('hidden');
-      document.getElementById('audioPreviewBox').classList.add('hidden');
-      document.getElementById('recordedAudioPlayer').removeAttribute('src');
-      document.getElementById('startRecBtn').disabled = false;
-      document.getElementById('startRecBtn').classList.remove('pulse-rec');
-      document.getElementById('stopRecBtn').disabled = true;
-      document.getElementById('liveInterimBadge').classList.add('hidden');
-    }
-
-    // ==================== TTS (TEXT-TO-SPEECH) ====================
-    function stopTts() {
-      if ('speechSynthesis' in window) {
-        try {
-          window.speechSynthesis.cancel();
-        } catch (e) {
-          // Ignore synthesis cancel errors
-        }
-      }
-      const statusEl = document.getElementById('ttsStatusText');
-      statusEl.classList.add('hidden');
-      statusEl.textContent = '';
-    }
-
-    function pickEnglishVoice() {
-      if (!('speechSynthesis' in window)) return null;
-      const voices = window.speechSynthesis.getVoices() || [];
-      if (voices.length === 0) return null;
-      return (
-        voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('en-us')) ||
-        voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('en')) ||
-        voices[0]
-      );
-    }
-
-    function speakText(text, label = '음성 재생 중') {
-      if (!text || !text.trim()) {
-        showToast('재생할 텍스트가 없습니다.', 'warn');
-        return;
-      }
-      if (!('speechSynthesis' in window)) {
-        showToast('이 브라우저는 TTS 음성 합성을 지원하지 않습니다.', 'warn');
-        return;
-      }
-
-      stopTts();
-
-      const rateVal = parseFloat(document.getElementById('ttsRateSelect').value || '1.0');
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = 'en-US';
-      utterance.rate = isNaN(rateVal) ? 1.0 : rateVal;
-
-      const voice = pickEnglishVoice();
-      if (voice) utterance.voice = voice;
-
-      const statusEl = document.getElementById('ttsStatusText');
-      statusEl.textContent = `🔊 ${label} (${utterance.rate}x)`;
-      statusEl.classList.remove('hidden');
-
-      utterance.onend = () => {
-        statusEl.classList.add('hidden');
-        statusEl.textContent = '';
-      };
-
-      utterance.onerror = () => {
-        statusEl.classList.add('hidden');
-        statusEl.textContent = '';
-        showToast('음성 재생 중 문제가 발생했습니다.', 'warn');
-      };
-
-      window.speechSynthesis.speak(utterance);
-    }
-
-    // ==================== REAL-TIME RECORDING & LIVE STT ====================
-    function formatTimer(sec) {
-      const m = String(Math.floor(sec / 60)).padStart(2, '0');
-      const s = String(sec % 60).padStart(2, '0');
-      return `${m}:${s}`;
-    }
-
-    function setupSpeechRecognition() {
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      const noticeEl = document.getElementById('sttSupportNotice');
-
-      if (!SpeechRec) {
-        noticeEl.textContent =
-          '현재 브라우저는 실시간 자동 음성인식(STT)을 지원하지 않습니다. 녹음과 직접 텍스트 입력/수정 및 자동 검토는 정상 이용 가능합니다.';
-        return null;
-      }
-
-      const recognition = new SpeechRec();
-      recognition.lang = 'en-US';
-      recognition.continuous = true;
-      recognition.interimResults = true;
-
-      recognition.onstart = () => {
-        state.isRecognizing = true;
-        document.getElementById('liveInterimBadge').classList.remove('hidden');
-      };
-
-      recognition.onresult = (event) => {
-        let interim = '';
-        for (let i = event.resultIndex; i < event.results.length; i++) {
-          const transcriptChunk = event.results[i][0].transcript;
-          if (event.results[i].isFinal) {
-            state.finalTranscript += (state.finalTranscript ? ' ' : '') + transcriptChunk.trim();
-          } else {
-            interim += transcriptChunk;
-          }
-        }
-        state.interimTranscript = interim;
-        const combined = `${state.finalTranscript} ${state.interimTranscript}`.trim();
-        document.getElementById('transcriptTextarea').value = combined;
-      };
-
-      recognition.onerror = (event) => {
-        if (event.error !== 'no-speech' && event.error !== 'aborted') {
-          showToast(`음성인식 안내: ${event.error}`, 'warn');
-        }
-      };
-
-      recognition.onend = () => {
-        state.isRecognizing = false;
-        document.getElementById('liveInterimBadge').classList.add('hidden');
-        // Keep finalTranscript synced if user stopped
-        if (state.interimTranscript) {
-          state.finalTranscript = `${state.finalTranscript} ${state.interimTranscript}`.trim();
-          state.interimTranscript = '';
-          document.getElementById('transcriptTextarea').value = state.finalTranscript;
-        }
-        // If MediaRecorder is still running, restart recognition seamlessly
-        if (state.isRecording && state.recognition) {
-          try {
-            state.recognition.start();
-          } catch (e) {
-            // Ignore restart timing conflict
-          }
-        }
-      };
-
-      return recognition;
-    }
-
-    async function startRecordingSession() {
-      if (state.isRecording) return;
-
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        showToast('마이크 녹음을 지원하지 않는 브라우저 환경입니다.', 'error');
-        return;
-      }
-
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        state.audioChunks = [];
-        state.recordedBlob = null;
-        if (state.recordedUrl) {
-          URL.revokeObjectURL(state.recordedUrl);
-          state.recordedUrl = null;
-        }
-
-        // Preserve any existing text in textarea as starting base
-        const existingText = document.getElementById('transcriptTextarea').value.trim();
-        state.finalTranscript = existingText;
-        state.interimTranscript = '';
-
-        const mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
-          ? 'audio/webm;codecs=opus'
-          : MediaRecorder.isTypeSupported('audio/webm')
-          ? 'audio/webm'
-          : '';
-
-        const recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
-
-        recorder.ondataavailable = (e) => {
-          if (e.data && e.data.size > 0) {
-            state.audioChunks.push(e.data);
-          }
-        };
-
-        recorder.onstop = () => {
-          stream.getTracks().forEach((track) => track.stop());
-          const blobType = recorder.mimeType || 'audio/webm';
-          const blob = new Blob(state.audioChunks, { type: blobType });
-          state.recordedBlob = blob;
-          state.recordedUrl = URL.createObjectURL(blob);
-
-          const player = document.getElementById('recordedAudioPlayer');
-          player.src = state.recordedUrl;
-          document.getElementById('audioPreviewBox').classList.remove('hidden');
-        };
-
-        recorder.start(250);
-        state.mediaRecorder = recorder;
-        state.isRecording = true;
-        state.recSeconds = 0;
-        document.getElementById('recTimerBadge').textContent = '00:00';
-
-        state.recInterval = setInterval(() => {
-          state.recSeconds += 1;
-          document.getElementById('recTimerBadge').textContent = formatTimer(state.recSeconds);
-        }, 1000);
-
-        // Start Live STT if supported
-        if (!state.recognition) {
-          state.recognition = setupSpeechRecognition();
-        }
-        if (state.recognition) {
-          try {
-            state.recognition.start();
-          } catch (e) {
-            // Already started
-          }
-        }
-
-        document.getElementById('startRecBtn').disabled = true;
-        document.getElementById('startRecBtn').classList.remove('pulse-rec');
-        document.getElementById('stopRecBtn').disabled = false;
-        document.getElementById('startRecBtn').classList.add('pulse-rec');
-
-        showToast('실시간 녹음을 시작했습니다. 영어로 말씀해보세요!', 'success');
-      } catch (err) {
-        console.error('Microphone error:', err);
-        showToast('마이크 권한을 허용해야 녹음할 수 있습니다.', 'error');
-      }
-    }
-
-    function stopRecordingSession() {
-      if (!state.isRecording) return;
-      state.isRecording = false;
-
-      if (state.recInterval) {
-        clearInterval(state.recInterval);
-        state.recInterval = null;
-      }
-
-      if (state.recognition) {
-        try {
-          state.recognition.stop();
-        } catch (e) {
-          // Ignore
-        }
-      }
-
-      if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') {
-        try {
-          state.mediaRecorder.stop();
-        } catch (e) {
-          // Ignore
-        }
-      }
-
-      document.getElementById('startRecBtn').disabled = false;
-      document.getElementById('startRecBtn').classList.remove('pulse-rec');
-      document.getElementById('stopRecBtn').disabled = true;
-      document.getElementById('liveInterimBadge').classList.add('hidden');
-
-      showToast('녹음이 완료되었습니다. 자동 검토를 실행해보세요.', 'info');
-    }
-
-    // ==================== AUTOMATIC REVIEW & CORRECTION ====================
-    /**
-     * Built-in Rule-Based Checker & Polisher (works offline with zero setup)
-     * Checks fillers, tense mixing, common articles/prepositions/capitalization,
-     * and produces a clean draft + actionable IM2+ feedback.
-     */
-    function runBuiltInAutoReview(rawInput) {
-      const cleanedWhitespace = rawInput.replace(/\s+/g, ' ').trim();
-      const feedback = [];
-      let working = cleanedWhitespace;
-
-      // 1. Filler words detection & cleanup
-      const fillerRegex = /\b(um+|uh+|er+|ah+|like,?\s+like|you know,?\s+you know)\b/gi;
-      const fillerMatches = working.match(fillerRegex);
-      if (fillerMatches && fillerMatches.length > 0) {
-        feedback.push(
-          `필러(${fillerMatches.slice(0, 4).join(', ')})가 ${fillerMatches.length}회 감지되었습니다. 잠깐 멈추더라도 필러를 줄이면 IM2+ 발화 안정감이 높아집니다.`
-        );
-        working = working.replace(/\b(um+|uh+|er+|ah+)\b/gi, '').replace(/\s{2,}/g, ' ').trim();
-      }
-
-      // 2. Common spoken / grammar / article / tense slips
-      const replacements = [
-        { pattern: /\bi\b/g, replacement: 'I', note: '소문자 "i"를 대문자 "I"로 교정했습니다.' },
-        { pattern: /\bim\b/gi, replacement: "I'm", note: '"im"을 자연스러운 축약형 "I\'m"으로 교정했습니다.' },
-        { pattern: /\bdont\b/gi, replacement: "don't", note: '"dont"를 "don\'t"로 교정했습니다.' },
-        { pattern: /\bcant\b/gi, replacement: "can't", note: '"cant"를 "can\'t"로 교정했습니다.' },
-        { pattern: /\bgo to home\b/gi, replacement: 'go home', note: '"go to home" 대신 자연스러운 "go home"으로 다듬었습니다.' },
-        { pattern: /\bdiscuss about\b/gi, replacement: 'discuss', note: '"discuss"는 전치사 없이 바로 목적어를 취합니다.' },
-        { pattern: /\bmore better\b/gi, replacement: 'better', note: '"more better" 대신 "better"를 사용하세요.' },
-        { pattern: /\ba lot of informations\b/gi, replacement: 'a lot of information', note: '"information"은 불가산 명사이므로 단수형으로 교정했습니다.' },
-        { pattern: /\badvices\b/gi, replacement: 'advice', note: '"advice"는 불가산 명사이므로 "advice"로 교정했습니다.' }
-      ];
-
-      let appliedRuleNotes = [];
-      replacements.forEach((rule) => {
-        if (rule.pattern.test(working)) {
-          working = working.replace(rule.pattern, rule.replacement);
-          if (!appliedRuleNotes.includes(rule.note)) {
-            appliedRuleNotes.push(rule.note);
-          }
-        }
-      });
-
-      if (appliedRuleNotes.length > 0) {
-        feedback.push(...appliedRuleNotes);
-      }
-
-      // 3. Past vs Present tense consistency check
-      const hasPastMarker = /\b(yesterday|last week|last month|last year|ago|when i was|ended up|decided|went|worked|had)\b/i.test(
-        cleanedWhitespace
-      );
-      const hasPresentHabitSlip = /\b(usually|every day|nowadays)\b/i.test(cleanedWhitespace) && /\b(went|did|saw|made)\b/i.test(cleanedWhitespace);
-
-      if (hasPastMarker) {
-        feedback.push(
-          '과거 경험 맥락이 감지되었습니다. 사건 전개는 과거형(went, tried, figured out)으로 유지하고, 현재의 느낌·교훈만 현재형으로 전환해보세요.'
-        );
-      }
-      if (hasPresentHabitSlip) {
-        feedback.push(
-          '현재 습관 표현(usually/every day)과 과거 시제 동사가 함께 쓰였습니다. 현재 루틴인지 과거 에피소드인지 시제를 구분해보세요.'
-        );
-      }
-
-      // 4. Sentence structure & length check for IM2+
-      const sentences = working
-        .split(/[.!?]+/)
-        .map((s) => s.trim())
-        .filter(Boolean);
-      const wordCount = working.split(/\s+/).filter(Boolean).length;
-
-      if (wordCount < 25) {
-        feedback.push(
-          `현재 발화량이 약 ${wordCount}단어로 짧은 편입니다. IM2+에서는 "이유(because) + 구체적 예시/경험(For example, one time...)"을 2~3문장 더 붙여보세요.`
-        );
-      } else {
-        feedback.push(
-          `총 ${wordCount}단어 분량으로 발화 길이가 좋습니다. 문장 사이에 "Actually,", "So,", "Looking back," 같은 연결어를 넣으면 흐름이 더 매끄러워집니다.`
-        );
-      }
-
-      // Capitalize start of sentences & ensure ending punctuation
-      if (sentences.length > 0) {
-        working = sentences
-          .map((s) => {
-            const trimmed = s.trim();
-            if (!trimmed) return '';
-            const cap = trimmed.charAt(0).toUpperCase() + trimmed.slice(1);
-            return cap;
-          })
-          .filter(Boolean)
-          .join('. ');
-
-        if (!/[.!?]$/.test(working)) {
-          working += '.';
-        }
-      }
-
-      if (feedback.length === 0) {
-        feedback.push('기본 문법과 구두점 상태가 깔끔합니다. 억양과 연결어(Actually, So, Because)를 살려 반복 발화해보세요.');
-      }
-
-      return {
-        engineLabel: '기본 자동 검토 완료 (오프라인 규칙 기반)',
-        feedback,
-        correctedText: working
-      };
-    }
-
-    /**
-     * Optional Gemini API Deep Review & IM2+ Rewrite
-     */
-    async function runGeminiDeepReview(rawInput, topicContext) {
-      const apiKey = (state.geminiApiKey || '').trim();
-      if (!apiKey) {
-        throw new Error('NO_API_KEY');
-      }
-
-      const topicTitle = topicContext ? topicContext.topic.title : 'OPIc General Topic';
-      const prompt = [
-        `You are an OPIc speaking coach helping a Korean product designer & design engineering grad / early-stage startup member reach OPIc IM2 or higher.`,
-        `Topic: ${topicTitle}`,
-        `User spoken transcript: "${rawInput}"`,
-        `Respond in Korean with two clear sections:`,
-        `1. [피드백]: Point out tense shifts, grammar slips, unnatural phrasing, and 2 concrete IM2+ improvement tips (keep it practical and encouraging, avoid overly dense academic jargon).`,
-        `2. [수정본]: Provide a natural, fluent English answer (around 4-6 sentences) keeping the user's intended meaning and lightweight design/startup nuance.`
-      ].join('\n');
-
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(
-        apiKey
-      )}`;
-
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }]
-        })
-      });
-
-      if (!res.ok) {
-        throw new Error(`API_ERROR_${res.status}`);
-      }
-
-      const data = await res.json();
-      const outputText =
-        data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-
-      if (!outputText.trim()) {
-        throw new Error('EMPTY_RESPONSE');
-      }
-
-      // Split into feedback and corrected English portion if possible
-      const splitMarker = outputText.indexOf('[수정본]');
-      let feedbackPart = outputText;
-      let correctedPart = rawInput;
-
-      if (splitMarker !== -1) {
-        feedbackPart = outputText.slice(0, splitMarker).replace('[피드백]', '').trim();
-        correctedPart = outputText.slice(splitMarker + '[수정본]'.length).trim();
-      }
-
-      const feedbackLines = feedbackPart
-        .split('\n')
-        .map((l) => l.replace(/^[-*•\d.)\s]+/, '').trim())
-        .filter(Boolean);
-
-      return {
-        engineLabel: '✨ Gemini AI 심층 교정 완료',
-        feedback: feedbackLines.length > 0 ? feedbackLines : [outputText],
-        correctedText: correctedPart
-      };
-    }
-
-    function renderReviewOutput(result) {
-      const box = document.getElementById('reviewResultBox');
-      const badge = document.getElementById('reviewEngineBadge');
-      const list = document.getElementById('feedbackList');
-      const corrTextarea = document.getElementById('correctedTextarea');
-
-      badge.textContent = result.engineLabel;
-      list.innerHTML = result.feedback
-        .map((f) => `<li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">•</span><span>${escapeHtml(f)}</span></li>`)
-        .join('');
-      corrTextarea.value = result.correctedText || '';
-      state.lastCorrectedText = result.correctedText || '';
-      box.classList.remove('hidden');
-    }
-
-    // ==================== FILE DOWNLOADS (.WEBM & .TXT) ====================
-    function downloadRecordedAudio() {
-      if (!state.recordedBlob) {
-        showToast('먼저 음성을 녹음해주세요.', 'warn');
-        return;
-      }
-      const ctx = findTopicContext(state.selectedTopicId);
-      const slug = ctx ? ctx.topic.id : 'opic-practice';
-      const stamp = new Date().toISOString().slice(0, 10);
-      const url = state.recordedUrl || URL.createObjectURL(state.recordedBlob);
-
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `${slug}_${stamp}.webm`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-
-      showToast('녹음 음성 파일(.webm) 다운로드를 시작했습니다.', 'success');
-    }
-
-    function downloadPracticeText() {
-      const ctx = findTopicContext(state.selectedTopicId);
-      const topicTitle = ctx ? `${ctx.chapter.title} - ${ctx.topic.title}` : 'OPIc Practice';
-      const transcript = document.getElementById('transcriptTextarea').value.trim();
-      const corrected = document.getElementById('correctedTextarea').value.trim();
-      const memo = document.getElementById('topicMemoTextarea').value.trim();
-      const feedbackItems = Array.from(document.querySelectorAll('#feedbackList li')).map((li) => li.textContent.trim());
-
-      if (!transcript && !corrected && !memo) {
-        showToast('다운로드할 텍스트나 메모가 없습니다.', 'warn');
-        return;
-      }
-
-      const content = [
-        '==================================================',
-        'OPIc IM2+ Master Studio — 학습 & 발화 기록',
-        '==================================================',
-        `주제: ${topicTitle}`,
-        `저장 일시: ${new Date().toLocaleString('ko-KR')}`,
-        '',
-        '[1. 내 발화 텍스트 (STT / 입력)]',
-        transcript || '(기록 없음)',
-        '',
-        '[2. 자동 검토 및 수정된 답변]',
-        corrected || '(검토본 없음)',
-        '',
-        '[3. 검토 피드백]',
-        feedbackItems.length > 0 ? feedbackItems.join('\n') : '(피드백 없음)',
-        '',
-        '[4. 나만의 즉흥 키워드 & 메모]',
-        memo || '(메모 없음)',
-        '=================================================='
-      ].join('\n');
-
-      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const slug = ctx ? ctx.topic.id : 'opic-notes';
-      const stamp = new Date().toISOString().slice(0, 10);
-
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `${slug}_${stamp}.txt`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-
-      showToast('학습 기록 텍스트(.txt) 다운로드를 시작했습니다.', 'success');
-    }
-
-    // ==================== UTILITY: HTML ESCAPE ====================
     function escapeHtml(str) {
       return String(str || '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+        .replace(/"/g, '&quot;');
     }
 
-    // ==================== AI MODAL & STATUS ====================
-    function updateAiStatusIndicator() {
-      const dot = document.getElementById('aiStatusDot');
-      if (state.geminiApiKey && state.geminiApiKey.trim().length > 0) {
-        dot.classList.remove('bg-slate-400');
-        dot.classList.add('bg-emerald-500');
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateWordCount() {
+      const text = document.getElementById('transcriptTextarea').value.trim();
+      const words = text ? text.split(/\s+/).filter(Boolean).length : 0;
+      const badge = document.getElementById('wordCountBadge');
+      badge.textContent = `${words} words`;
+      if (words >= 90) {
+        badge.className = 'text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200';
       } else {
-        dot.classList.remove('bg-emerald-500');
-        dot.classList.add('bg-slate-400');
+        badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700';
       }
     }
 
-    function openAiModal() {
-      document.getElementById('geminiApiKeyInput').value = state.geminiApiKey || '';
-      document.getElementById('aiModal').classList.remove('hidden');
+    /**
+     * ============================================================================
+     * 4. MODULAR JSON DATA LOADER (scripts/manifest.json + scripts/chXX/*.json)
+     * ============================================================================
+     */
+    async function initData() {
+      const fallbackManifest = JSON.parse(document.getElementById('fallbackManifestData').textContent);
+      const fallbackTopics = JSON.parse(document.getElementById('fallbackTopicsData').textContent);
+
+      try {
+        const res = await fetch('./scripts/manifest.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error('Manifest fetch failed');
+        state.manifest = await res.json();
+        state.dataSource = 'json-files';
+      } catch (err) {
+        state.manifest = fallbackManifest;
+        state.topicsCache = fallbackTopics;
+        state.dataSource = 'fallback';
+      }
+
+      const badge = document.getElementById('dataSourceBadge');
+      if (state.dataSource === 'json-files') {
+        badge.innerHTML = '<span>📂</span><span>외부 JSON 지문 연동됨</span>';
+        badge.className = 'hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+      } else {
+        badge.innerHTML = '<span>📦</span><span>내장 지문 모드 (로컬/단독)</span>';
+        badge.className = 'hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200';
+      }
     }
 
-    function closeAiModal() {
-      document.getElementById('aiModal').classList.add('hidden');
+    async function loadTopicData(topicId) {
+      if (state.topicsCache[topicId]) {
+        return state.topicsCache[topicId];
+      }
+
+      const fallbackTopics = JSON.parse(document.getElementById('fallbackTopicsData').textContent);
+      let topicMeta = null;
+      for (const ch of state.manifest.chapters) {
+        const found = ch.topics.find(t => t.id === topicId);
+        if (found) {
+          topicMeta = found;
+          break;
+        }
+      }
+
+      if (state.dataSource === 'json-files' && topicMeta && topicMeta.file) {
+        try {
+          const res = await fetch(`./${topicMeta.file}`, { cache: 'no-store' });
+          if (!res.ok) throw new Error('Topic JSON fetch failed');
+          const data = await res.json();
+          state.topicsCache[topicId] = data;
+          return data;
+        } catch (err) {
+          if (fallbackTopics[topicId]) {
+            state.topicsCache[topicId] = fallbackTopics[topicId];
+            return fallbackTopics[topicId];
+          }
+        }
+      }
+
+      if (fallbackTopics[topicId]) {
+        state.topicsCache[topicId] = fallbackTopics[topicId];
+        return fallbackTopics[topicId];
+      }
+      return null;
     }
 
-    // ==================== EVENT BINDINGS ====================
-    function bindEvents() {
+    /**
+     * ============================================================================
+     * 5. EXAM SCHEDULE, D-DAY & CALENDAR LOGIC
+     * ============================================================================
+     */
+    function loadExamDates() {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.EXAM_DATES) || '{}');
+      if (saved.examDate) document.getElementById('examDateInput').value = saved.examDate;
+      if (saved.scoreDate) document.getElementById('scoreDateInput').value = saved.scoreDate;
+      if (saved.memo) document.getElementById('examMemoInput').value = saved.memo;
+      renderDdayBadge();
+    }
+
+    function saveExamDates() {
+      const examDate = document.getElementById('examDateInput').value;
+      const scoreDate = document.getElementById('scoreDateInput').value;
+      const memo = document.getElementById('examMemoInput').value.trim();
+      localStorage.setItem(STORAGE_KEYS.EXAM_DATES, JSON.stringify({ examDate, scoreDate, memo }));
+      renderDdayBadge();
+      showToast('시험 일정 및 D-Day가 저장되었습니다.', 'success');
+    }
+
+    function renderDdayBadge() {
+      const examDate = document.getElementById('examDateInput').value;
+      const scoreDate = document.getElementById('scoreDateInput').value;
+      const badge = document.getElementById('ddayBadge');
+      const scoreDisplay = document.getElementById('scoreDateDisplay');
+
+      if (!examDate) {
+        badge.textContent = 'D-?';
+        badge.className = 'px-3 py-1.5 rounded-xl text-sm font-extrabold bg-slate-100 text-slate-600 border border-slate-200';
+      } else {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const target = new Date(examDate + 'T00:00:00');
+        const diffDays = Math.round((target - today) / (1000 * 60 * 60 * 24));
+        if (diffDays > 0) {
+          badge.textContent = `D-${diffDays}`;
+          badge.className = 'px-3 py-1.5 rounded-xl text-sm font-extrabold bg-indigo-50 text-indigo-700 border border-indigo-200';
+        } else if (diffDays === 0) {
+          badge.textContent = 'D-DAY 🔥';
+          badge.className = 'px-3 py-1.5 rounded-xl text-sm font-extrabold bg-rose-50 text-rose-700 border border-rose-200';
+        } else {
+          badge.textContent = `D+${Math.abs(diffDays)}`;
+          badge.className = 'px-3 py-1.5 rounded-xl text-sm font-extrabold bg-slate-100 text-slate-600 border border-slate-200';
+        }
+      }
+
+      scoreDisplay.textContent = scoreDate ? `성적 발표 예정: ${scoreDate}` : '성적 발표일 미지정';
+    }
+
+    function renderSchedules() {
+      const list = JSON.parse(localStorage.getItem(STORAGE_KEYS.SCHEDULES) || '[]');
+      list.sort((a, b) => a.date.localeCompare(b.date));
+      document.getElementById('scheduleCountBadge').textContent = `${list.length}개 일정`;
+
+      const container = document.getElementById('scheduleListContainer');
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 px-4 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-xs text-slate-500">
+            등록된 학습·시험 일정이 없습니다. 위 입력란에서 날짜와 일정을 추가해 보세요.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map(item => `
+        <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-indigo-200 transition">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-mono font-bold text-indigo-700 shrink-0">
+              ${escapeHtml(item.date)}
+            </span>
+            <span class="text-sm text-slate-800 font-medium truncate">${escapeHtml(item.title)}</span>
+          </div>
+          <button
+            type="button"
+            data-del-id="${escapeHtml(item.id)}"
+            class="text-xs text-slate-400 hover:text-rose-600 px-2 py-1 rounded-lg hover:bg-rose-50 transition shrink-0 cursor-pointer"
+            title="삭제"
+          >
+            삭제
+          </button>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('[data-del-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-del-id');
+          const updated = list.filter(x => x.id !== id);
+          localStorage.setItem(STORAGE_KEYS.SCHEDULES, JSON.stringify(updated));
+          renderSchedules();
+          showToast('일정이 삭제되었습니다.');
+        });
+      });
+    }
+
+    /**
+     * ============================================================================
+     * 6. NAVIGATION & VIEW RENDERERS
+     * ============================================================================
+     */
+    function switchView(viewId) {
+      audioEngine.stop();
+      ['dashboardView', 'chapterView', 'topicDetailView'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', id !== viewId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderDashboard() {
+      const chapters = state.manifest.chapters;
+      const totalTopics = chapters.reduce((acc, ch) => acc + ch.topics.length, 0);
+      document.getElementById('totalTopicsCount').textContent = totalTopics;
+
+      const grid = document.getElementById('chaptersGrid');
+      grid.innerHTML = chapters.map(ch => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm hover:shadow-md hover:border-indigo-300 transition flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-extrabold tracking-wider px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">
+                ${escapeHtml(ch.badge)}
+              </span>
+              <span class="text-xs font-semibold text-slate-500">${ch.topics.length}개 주제 · <code class="text-[11px] text-slate-400">${escapeHtml(ch.folder)}/</code></span>
+            </div>
+            <div>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900">${escapeHtml(ch.title)}</h3>
+              <p class="text-xs font-semibold text-indigo-600 mt-0.5">${escapeHtml(ch.subtitle)}</p>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${escapeHtml(ch.description)}</p>
+          </div>
+
+          <div class="space-y-2 pt-2 border-t border-slate-100">
+            <div class="space-y-1.5">
+              ${ch.topics.map((t, idx) => `
+                <button
+                  type="button"
+                  data-open-topic="${escapeHtml(t.id)}"
+                  data-chapter-id="${escapeHtml(ch.id)}"
+                  class="w-full text-left px-3 py-2 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200/70 hover:border-indigo-200 flex items-center justify-between gap-2 transition group cursor-pointer"
+                >
+                  <span class="text-xs sm:text-sm font-medium text-slate-800 group-hover:text-indigo-900 truncate">
+                    <strong class="text-indigo-600 mr-1">${idx + 1}.</strong>${escapeHtml(t.title)}
+                  </span>
+                  <span class="text-[11px] text-slate-400 group-hover:text-indigo-600 shrink-0">학습 →</span>
+                </button>
+              `).join('')}
+            </div>
+
+            <button
+              type="button"
+              data-open-chapter="${escapeHtml(ch.id)}"
+              class="w-full mt-2 py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs sm:text-sm font-semibold transition cursor-pointer"
+            >
+              ${escapeHtml(ch.title)} 전체 보기
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      grid.querySelectorAll('[data-open-chapter]').forEach(btn => {
+        btn.addEventListener('click', () => openChapter(btn.getAttribute('data-open-chapter')));
+      });
+
+      grid.querySelectorAll('[data-open-topic]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          openTopic(btn.getAttribute('data-chapter-id'), btn.getAttribute('data-open-topic'));
+        });
+      });
+    }
+
+    function openChapter(chapterId) {
+      const ch = state.manifest.chapters.find(c => c.id === chapterId);
+      if (!ch) return;
+      state.currentChapterId = chapterId;
+
+      document.getElementById('chapterHeaderCard').innerHTML = `
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">${escapeHtml(ch.badge)}</span>
+            <span class="text-xs text-slate-500 font-mono">scripts/${escapeHtml(ch.folder)}/</span>
+          </div>
+          <h1 class="text-2xl font-bold text-slate-900">${escapeHtml(ch.title)}</h1>
+          <p class="text-sm text-slate-600">${escapeHtml(ch.description)}</p>
+        </div>
+      `;
+
+      const listEl = document.getElementById('chapterTopicsList');
+      listEl.innerHTML = ch.topics.map((t, idx) => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-indigo-300 hover:shadow-md transition flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <span class="inline-block text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">
+              ${escapeHtml(t.tag)}
+            </span>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">
+              ${idx + 1}. ${escapeHtml(t.title)}
+            </h2>
+            <p class="text-xs text-slate-400 font-mono truncate">${escapeHtml(t.file)}</p>
+          </div>
+          <button
+            type="button"
+            data-start-topic="${escapeHtml(t.id)}"
+            class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition cursor-pointer"
+          >
+            실전 스튜디오 열기 →
+          </button>
+        </div>
+      `).join('');
+
+      listEl.querySelectorAll('[data-start-topic]').forEach(btn => {
+        btn.addEventListener('click', () => openTopic(chapterId, btn.getAttribute('data-start-topic')));
+      });
+
+      switchView('chapterView');
+    }
+
+    async function openTopic(chapterId, topicId) {
+      const ch = state.manifest.chapters.find(c => c.id === chapterId) ||
+                 state.manifest.chapters.find(c => c.topics.some(t => t.id === topicId));
+      if (!ch) return;
+
+      const topicMeta = ch.topics.find(t => t.id === topicId);
+      const topicData = await loadTopicData(topicId);
+      if (!topicData) {
+        showToast('지문 데이터를 불러오지 못했습니다.', 'error');
+        return;
+      }
+
+      state.currentChapterId = ch.id;
+      state.currentTopicId = topicId;
+
+      document.getElementById('backChapterLabel').textContent = `${ch.title} 목록`;
+
+      document.getElementById('topicBannerCard').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">${escapeHtml(ch.badge)} · ${escapeHtml(ch.title)}</span>
+            ${topicMeta ? `<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">${escapeHtml(topicMeta.tag)}</span>` : ''}
+          </div>
+          ${topicMeta ? `<span class="text-[11px] font-mono text-slate-400">${escapeHtml(topicMeta.file)}</span>` : ''}
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold text-slate-900">${escapeHtml(topicData.title)}</h1>
+        <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100 text-xs sm:text-sm text-indigo-950 leading-relaxed">
+          <strong>💡 공략 전략:</strong> ${escapeHtml(topicData.strategy)}
+        </div>
+      `;
+
+      renderComboBlocks(topicData);
+
+      // Render Universal Phrases
+      const phrasesBox = document.getElementById('universalPhrasesBox');
+      phrasesBox.innerHTML = (topicData.universalPhrases || []).map(p => `
+        <button
+          type="button"
+          data-speak-phrase="${escapeHtml(p)}"
+          class="text-left px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-800 hover:text-indigo-800 border border-slate-200 hover:border-indigo-200 text-xs font-medium transition cursor-pointer"
+          title="클릭하여 발음 듣기"
+        >
+          🔊 ${escapeHtml(p)}
+        </button>
+      `).join('');
+
+      phrasesBox.querySelectorAll('[data-speak-phrase]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          audioEngine.playText(btn.getAttribute('data-speak-phrase'), '만능 표현 듣기');
+        });
+      });
+
+      // Load saved user memo for this topic
+      const memos = JSON.parse(localStorage.getItem(STORAGE_KEYS.MEMOS) || '{}');
+      document.getElementById('topicMemoTextarea').value = memos[topicId] || '';
+
+      switchView('topicDetailView');
+    }
+
+    function renderComboBlocks(topicData) {
+      const container = document.getElementById('comboItemsContainer');
+      container.innerHTML = (topicData.combos || []).map((combo, cIdx) => {
+        const fullAnswerText = combo.blocks.map(b => b.text).join(' ');
+        const wordTotal = fullAnswerText.split(/\s+/).filter(Boolean).length;
+
+        return `
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-900 text-white">
+                ${escapeHtml(combo.step)}
+              </span>
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-semibold text-slate-500">약 ${wordTotal} words · 45~55초 분량</span>
+                <button
+                  type="button"
+                  data-play-combo-q="${cIdx}"
+                  class="px-2.5 py-1 rounded-lg bg-white hover:bg-indigo-50 text-indigo-700 border border-slate-200 text-xs font-semibold transition cursor-pointer"
+                >
+                  ▶ 질문
+                </button>
+                <button
+                  type="button"
+                  data-play-combo-a="${cIdx}"
+                  class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition cursor-pointer"
+                >
+                  ▶ 문항 답변
+                </button>
+              </div>
+            </div>
+
+            <!-- Question Box -->
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+              <div class="text-[11px] font-bold text-indigo-600 uppercase tracking-wider mb-1">AVA Question</div>
+              <p class="text-sm font-semibold text-slate-900 leading-relaxed">${escapeHtml(combo.question)}</p>
+            </div>
+
+            <!-- 3-Block Keyword-Driven Answer -->
+            <div class="space-y-3">
+              ${combo.blocks.map(block => `
+                <div class="p-3.5 rounded-xl bg-white border border-slate-200/90 space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <span class="text-xs font-bold text-slate-700">${escapeHtml(block.label)}</span>
+                    <div class="flex flex-wrap gap-1">
+                      ${(block.keywords || []).map(kw => `
+                        <span class="px-2 py-0.5 rounded-md bg-amber-100/80 text-amber-900 border border-amber-200 text-[11px] font-bold">
+                          ${escapeHtml(kw)}
+                        </span>
+                      `).join('')}
+                    </div>
+                  </div>
+                  <p class="answer-script-text text-sm text-slate-800 leading-relaxed ${state.keywordOnlyMode ? 'blur-xs select-none opacity-40' : ''} transition">
+                    ${escapeHtml(block.text)}
+                  </p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-play-combo-q]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-play-combo-q'));
+          audioEngine.playText(topicData.combos[idx].question, `${topicData.combos[idx].step} 질문`);
+        });
+      });
+
+      container.querySelectorAll('[data-play-combo-a]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-play-combo-a'));
+          const text = topicData.combos[idx].blocks.map(b => b.text).join(' ');
+          audioEngine.playText(text, `${topicData.combos[idx].step} 답변`);
+        });
+      });
+    }
+
+    function openRandomTopic(filterChapterId = null) {
+      let pool = [];
+      state.manifest.chapters.forEach(ch => {
+        if (!filterChapterId || ch.id === filterChapterId) {
+          ch.topics.forEach(t => pool.push({ chapterId: ch.id, topicId: t.id }));
+        }
+      });
+      if (pool.length === 0) return;
+
+      const candidates = pool.length > 1 ? pool.filter(p => p.topicId !== state.currentTopicId) : pool;
+      const pick = candidates[Math.floor(Math.random() * candidates.length)];
+      openTopic(pick.chapterId, pick.topicId);
+      showToast('🎲 랜덤 실전 주제가 선택되었습니다!');
+    }
+
+    function navigateAdjacentTopic(offset) {
+      const flat = [];
+      state.manifest.chapters.forEach(ch => {
+        ch.topics.forEach(t => flat.push({ chapterId: ch.id, topicId: t.id }));
+      });
+      const idx = flat.findIndex(x => x.topicId === state.currentTopicId);
+      if (idx === -1) return;
+      const nextIdx = (idx + offset + flat.length) % flat.length;
+      openTopic(flat[nextIdx].chapterId, flat[nextIdx].topicId);
+    }
+
+    /**
+     * ============================================================================
+     * 7. LIVE RECORDING & SPEECH-TO-TEXT (STT)
+     * ============================================================================
+     */
+    async function startRecording() {
+      if (state.isRecording) return;
+      audioEngine.stop();
+
+      const textarea = document.getElementById('transcriptTextarea');
+      state.finalTranscript = textarea.value.trim();
+
+      // 1. Start Microphone Audio Recording
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        state.recordedChunks = [];
+        state.mediaRecorder = new MediaRecorder(stream);
+
+        state.mediaRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) state.recordedChunks.push(e.data);
+        };
+
+        state.mediaRecorder.onstop = () => {
+          stream.getTracks().forEach(track => track.stop());
+          if (state.recordedChunks.length > 0) {
+            const blob = new Blob(state.recordedChunks, { type: 'audio/webm' });
+            if (state.recordedBlobUrl) URL.revokeObjectURL(state.recordedBlobUrl);
+            state.recordedBlobUrl = URL.createObjectURL(blob);
+            const player = document.getElementById('recordedAudioPlayer');
+            player.src = state.recordedBlobUrl;
+            document.getElementById('audioPreviewBox').classList.remove('hidden');
+          }
+        };
+
+        state.mediaRecorder.start();
+      } catch (err) {
+        showToast('마이크 접근 권한이 필요합니다. 브라우저 설정을 확인해 주세요.', 'error');
+        return;
+      }
+
+      // 2. Start Web Speech Recognition (Live STT)
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SpeechRecognition) {
+        state.recognition = new SpeechRecognition();
+        state.recognition.lang = 'en-US';
+        state.recognition.continuous = true;
+        state.recognition.interimResults = true;
+
+        state.recognition.onresult = (event) => {
+          let interim = '';
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            const transcriptPart = event.results[i][0].transcript;
+            if (event.results[i].isFinal) {
+              state.finalTranscript = (state.finalTranscript + ' ' + transcriptPart).trim();
+            } else {
+              interim += transcriptPart;
+            }
+          }
+          textarea.value = (state.finalTranscript + (interim ? ' ' + interim : '')).trim();
+          updateWordCount();
+        };
+
+        state.recognition.onerror = () => {};
+        state.recognition.onend = () => {
+          if (state.isRecording && state.recognition) {
+            try { state.recognition.start(); } catch (_) {}
+          }
+        };
+
+        try {
+          state.recognition.start();
+          document.getElementById('liveInterimBadge').classList.remove('hidden');
+        } catch (_) {}
+      }
+
+      // 3. UI & Timer
+      state.isRecording = true;
+      state.recSeconds = 0;
+      document.getElementById('recTimerBadge').textContent = '00:00';
+      document.getElementById('startRecBtn').disabled = true;
+      document.getElementById('startRecBtn').classList.add('pulse-rec');
+      document.getElementById('stopRecBtn').disabled = false;
+
+      state.recTimerInterval = setInterval(() => {
+        state.recSeconds += 1;
+        document.getElementById('recTimerBadge').textContent = formatTime(state.recSeconds);
+      }, 1000);
+
+      showToast('🎙️ 녹음과 실시간 음성 변환이 시작되었습니다.');
+    }
+
+    function stopRecording() {
+      if (!state.isRecording) return;
+      state.isRecording = false;
+
+      clearInterval(state.recTimerInterval);
+      document.getElementById('startRecBtn').disabled = false;
+      document.getElementById('startRecBtn').classList.remove('pulse-rec');
+      document.getElementById('stopRecBtn').disabled = true;
+      document.getElementById('liveInterimBadge').classList.add('hidden');
+
+      if (state.recognition) {
+        const rec = state.recognition;
+        state.recognition = null;
+        try { rec.stop(); } catch (_) {}
+      }
+
+      if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') {
+        state.mediaRecorder.stop();
+      }
+
+      showToast('녹음이 완료되었습니다. 아래에서 자동 검토를 실행해 보세요.', 'success');
+    }
+
+    /**
+     * ============================================================================
+     * 8. AUTOMATIC REVIEW & CORRECTION (Offline Rules + Optional Gemini AI)
+     * ============================================================================
+     */
+    function runOfflineAutoReview() {
+      const raw = document.getElementById('transcriptTextarea').value.trim();
+      if (!raw) {
+        showToast('검토할 발화 텍스트가 없습니다. 먼저 녹음하거나 문장을 입력해 주세요.', 'error');
+        return;
+      }
+
+      const feedback = [];
+      let polished = raw;
+
+      // 1. Word count & IM2+ length check
+      const wordCount = raw.split(/\s+/).filter(Boolean).length;
+      if (wordCount < 60) {
+        feedback.push(`⚠️ 현재 발화량(${wordCount}단어)이 다소 짧습니다. IM2+ 이상에서는 도입-디테일-마무리 3블록을 채워 90~130단어(45~60초) 이상 말하는 것을 권장합니다.`);
+      } else if (wordCount < 90) {
+        feedback.push(`👍 기본 구조는 갖췄습니다(${wordCount}단어). 구체적인 이유나 감정 문장을 1~2문장 더 붙이면 IM2+ 안정권입니다.`);
+      } else {
+        feedback.push(`✅ 발화량이 매우 충분합니다(${wordCount}단어). 실전 시험에서 45초~1분 기준을 잘 충족합니다.`);
+      }
+
+      // 2. Filler word cleanup
+      const fillerMatches = polished.match(/\b(um+|uh+|er+|ah+|you know|like,)\b/gi);
+      if (fillerMatches && fillerMatches.length > 0) {
+        feedback.push(`🧹 불필요한 간투사/필러(${fillerMatches.length}회)를 정리하고 자연스러운 연결어(Actually, Well, First of all)로 다듬었습니다.`);
+        polished = polished.replace(/\b(um+|uh+|er+|ah+)\b[,\s]*/gi, '');
+      }
+
+      // 3. Common grammar & capitalization fixes
+      polished = polished
+        .replace(/\bi\b/g, 'I')
+        .replace(/\bi'm\b/gi, "I'm")
+        .replace(/\bi've\b/gi, "I've")
+        .replace(/\bi'd\b/gi, "I'd")
+        .replace(/\bdont\b/gi, "don't")
+        .replace(/\bdidnt\b/gi, "didn't")
+        .replace(/\bcant\b/gi, "can't")
+        .replace(/\bwont\b/gi, "won't")
+        .replace(/\bgo to home\b/gi, 'go home')
+        .replace(/\bdiscuss about\b/gi, 'discuss')
+        .replace(/\bmarried with\b/gi, 'married to')
+        .replace(/\bmore better\b/gi, 'much better')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+
+      // Ensure sentence capitalization and ending punctuation
+      polished = polished.replace(/(^\s*[a-z])|([.!?]\s+[a-z])/g, m => m.toUpperCase());
+      if (!/[.!?]$/.test(polished)) polished += '.';
+
+      // 4. Tense consistency hint
+      const hasPastCue = /\b(yesterday|last|ago|when i was|back then|in college)\b/i.test(raw);
+      const hasPastVerb = /\b(went|was|were|had|made|worked|visited|started|finished|did)\b/i.test(raw);
+      if (hasPastCue && !hasPastVerb) {
+        feedback.push('⏰ 과거 시점 표현(last, ago 등)이 보이지만 과거형 동사가 부족합니다. 경험 문항에서는 동사 과거형(went, worked, tried)을 일관되게 유지해 주세요.');
+      } else {
+        feedback.push('🎯 문장 대소문자, 축약형 및 기본 어법 정리를 완료했습니다.');
+      }
+
+      displayReviewOutput('기본 자동 검토 완료', feedback, polished, false);
+    }
+
+    async function runGeminiDeepReview() {
+      const raw = document.getElementById('transcriptTextarea').value.trim();
+      if (!raw) {
+        showToast('검토할 발화 텍스트가 없습니다.', 'error');
+        return;
+      }
+
+      const apiKey = localStorage.getItem(STORAGE_KEYS.GEMINI_KEY);
+      if (!apiKey) {
+        showToast('상단 [AI 교정 설정]에 Gemini API 키를 입력하면 AI 심층 교정을 사용할 수 있습니다.', 'info');
+        document.getElementById('aiModal').classList.remove('hidden');
+        return;
+      }
+
+      const btn = document.getElementById('aiPolishBtn');
+      const origLabel = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = '⏳ AI 분석 중...';
+
+      const prompt = `You are an OPIc speaking coach helping a Korean product designer & design engineering graduate reach IM2+ / IH level.
+Review the user's spoken English transcript below.
+Return ONLY valid JSON with two keys:
+1. "feedback": an array of 3 concise Korean bullet points covering tense consistency, natural phrasing, and length/structure for OPIc IM2+.
+2. "corrected": a natural, spoken-style corrected English version of the user's answer (around 90-130 words, keeping the user's original meaning and adding natural connectors).
+
+User transcript:
+"""${raw}"""`;
+
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { responseMimeType: 'application/json' }
+          })
+        });
+
+        if (!res.ok) throw new Error(`API 오류 (${res.status})`);
+        const data = await res.json();
+        const textOut = data.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+        const parsed = JSON.parse(textOut);
+
+        displayReviewOutput(
+          '✨ Gemini AI 심층 교정 완료',
+          parsed.feedback || ['교정이 완료되었습니다.'],
+          parsed.corrected || raw,
+          true
+        );
+        showToast('Gemini AI 심층 교정이 완료되었습니다!', 'success');
+      } catch (err) {
+        showToast(`AI 교정 호출 실패: ${err.message}. 기본 자동 검토를 대신 실행합니다.`, 'error');
+        runOfflineAutoReview();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origLabel;
+      }
+    }
+
+    function displayReviewOutput(badgeText, feedbackItems, correctedText, isAi) {
+      const box = document.getElementById('reviewResultBox');
+      const badge = document.getElementById('reviewEngineBadge');
+      const list = document.getElementById('feedbackList');
+      const outArea = document.getElementById('correctedTextarea');
+
+      badge.textContent = badgeText;
+      badge.className = isAi
+        ? 'text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200'
+        : 'text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+
+      list.innerHTML = feedbackItems.map(item => `<li>• ${escapeHtml(item)}</li>`).join('');
+      outArea.value = correctedText;
+      box.classList.remove('hidden');
+    }
+
+    /**
+     * ============================================================================
+     * 9. DOWNLOAD AUDIO (.webm) & TEXT (.txt)
+     * ============================================================================
+     */
+    function downloadAudioFile() {
+      if (!state.recordedBlobUrl) {
+        showToast('다운로드할 녹음 파일이 없습니다.', 'error');
+        return;
+      }
+      const a = document.createElement('a');
+      const dateStr = new Date().toISOString().slice(0, 10);
+      a.href = state.recordedBlobUrl;
+      a.download = `OPIc_${state.currentTopicId || 'practice'}_${dateStr}.webm`;
+      a.click();
+    }
+
+    function downloadTextFile() {
+      const transcript = document.getElementById('transcriptTextarea').value.trim();
+      const corrected = document.getElementById('correctedTextarea').value.trim();
+      const memo = document.getElementById('topicMemoTextarea').value.trim();
+      const topicTitle = document.querySelector('#topicBannerCard h1')?.textContent || 'OPIc Practice';
+      const dateStr = new Date().toISOString().slice(0, 10);
+
+      const content = [
+        `==================================================`,
+        `OPIc IM2+ Master Studio — Practice Log (${dateStr})`,
+        `Topic: ${topicTitle} (${state.currentTopicId || ''})`,
+        `==================================================`,
+        ``,
+        `[1. 나의 발화 텍스트 (Original Transcript)]`,
+        transcript || '(기록 없음)',
+        ``,
+        `[2. 자동 수정 및 교정본 (Corrected Version)]`,
+        corrected || '(교정 미실행)',
+        ``,
+        `[3. 나만의 즉흥 키워드 메모 (Personal Notes)]`,
+        memo || '(메모 없음)',
+        ``
+      ].join('\n');
+
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `OPIc_${state.currentTopicId || 'practice'}_${dateStr}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('텍스트 파일(.txt)이 다운로드되었습니다.', 'success');
+    }
+
+    /**
+     * ============================================================================
+     * 10. EVENT LISTENERS & INITIALIZATION
+     * ============================================================================
+     */
+    function updateAiStatusDot() {
+      const hasKey = Boolean(localStorage.getItem(STORAGE_KEYS.GEMINI_KEY));
+      const dot = document.getElementById('aiStatusDot');
+      dot.className = hasKey ? 'w-2 h-2 rounded-full bg-emerald-500' : 'w-2 h-2 rounded-full bg-slate-400';
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await initData();
+      loadExamDates();
+      renderSchedules();
+      renderDashboard();
+      updateAiStatusDot();
+
       // Navigation
-      document.getElementById('navHomeBtn').addEventListener('click', openDashboard);
-      document.getElementById('backToDashFromChapterBtn').addEventListener('click', openDashboard);
-      document.getElementById('backToDashFromTopicBtn').addEventListener('click', openDashboard);
-      document.getElementById('backToChapterBtn').addEventListener('click', () => {
-        if (state.selectedChapterId) openChapter(state.selectedChapterId);
-        else openDashboard();
-      });
+      document.getElementById('navHomeBtn').addEventListener('click', () => switchView('dashboardView'));
+      document.getElementById('backToDashFromChapterBtn').addEventListener('click', () => switchView('dashboardView'));
+      document.getElementById('backToDashFromTopicBtn').addEventListener('click', () => switchView('dashboardView'));
+      document.getElementById('backToChapterBtn').addEventListener('click', () => openChapter(state.currentChapterId));
 
-      // Random Training Triggers
-      const triggerGlobalRandom = () => {
-        const picked = pickRandomTopic(state.selectedTopicId, null);
-        if (picked) {
-          showToast(`랜덤 주제 선택: [${picked.chapter.title}] ${picked.topic.title}`, 'info');
-          openTopic(picked.topic.id);
-        }
-      };
+      // Random Topic Triggers
+      document.getElementById('headerRandomBtn').addEventListener('click', () => openRandomTopic());
+      document.getElementById('heroRandomBtn').addEventListener('click', () => openRandomTopic());
+      document.getElementById('chapterRandomBtn').addEventListener('click', () => openRandomTopic(state.currentChapterId));
+      document.getElementById('topicRandomBtn').addEventListener('click', () => openRandomTopic());
 
-      document.getElementById('headerRandomBtn').addEventListener('click', triggerGlobalRandom);
-      document.getElementById('heroRandomBtn').addEventListener('click', triggerGlobalRandom);
-      document.getElementById('topicRandomBtn').addEventListener('click', triggerGlobalRandom);
+      // Prev / Next Topic
+      document.getElementById('prevTopicBtn').addEventListener('click', () => navigateAdjacentTopic(-1));
+      document.getElementById('nextTopicBtn').addEventListener('click', () => navigateAdjacentTopic(1));
 
-      document.getElementById('chapterRandomBtn').addEventListener('click', () => {
-        const picked = pickRandomTopic(null, state.selectedChapterId);
-        if (picked) {
-          showToast(`챕터 랜덤 선택: ${picked.topic.title}`, 'info');
-          openTopic(picked.topic.id);
-        }
-      });
-
-      // Prev / Next Topic inside chapter
-      document.getElementById('prevTopicBtn').addEventListener('click', () => {
-        const ch = findChapterById(state.selectedChapterId);
-        if (!ch) return;
-        const idx = ch.topics.findIndex((t) => t.id === state.selectedTopicId);
-        if (idx > 0) {
-          openTopic(ch.topics[idx - 1].id);
-        } else {
-          showToast('이 챕터의 첫 번째 주제입니다.', 'info');
-        }
-      });
-
-      document.getElementById('nextTopicBtn').addEventListener('click', () => {
-        const ch = findChapterById(state.selectedChapterId);
-        if (!ch) return;
-        const idx = ch.topics.findIndex((t) => t.id === state.selectedTopicId);
-        if (idx !== -1 && idx < ch.topics.length - 1) {
-          openTopic(ch.topics[idx + 1].id);
-        } else {
-          showToast('이 챕터의 마지막 주제입니다.', 'info');
-        }
-      });
-
-      // Exam Info Save
-      document.getElementById('saveExamDatesBtn').addEventListener('click', () => {
-        state.examInfo.examDate = document.getElementById('examDateInput').value;
-        state.examInfo.scoreDate = document.getElementById('scoreDateInput').value;
-        state.examInfo.memo = document.getElementById('examMemoInput').value.trim();
-        saveExamInfo();
-        renderExamBoard();
-        showToast('오픽 시험 일정과 D-Day가 저장되었습니다.', 'success');
-      });
-
-      // Schedule Add Form
+      // Exam Schedule & Calendar
+      document.getElementById('saveExamDatesBtn').addEventListener('click', saveExamDates);
       document.getElementById('addScheduleForm').addEventListener('submit', (e) => {
         e.preventDefault();
-        const dateVal = document.getElementById('schedDateInput').value;
-        const titleVal = document.getElementById('schedTitleInput').value.trim();
-        if (!dateVal || !titleVal) return;
-
-        state.schedules.push({
-          id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-          date: dateVal,
-          title: titleVal
-        });
-        saveSchedules();
-        renderSchedulesList();
+        const date = document.getElementById('schedDateInput').value;
+        const title = document.getElementById('schedTitleInput').value.trim();
+        if (!date || !title) return;
+        const list = JSON.parse(localStorage.getItem(STORAGE_KEYS.SCHEDULES) || '[]');
+        list.push({ id: String(Date.now()), date, title });
+        localStorage.setItem(STORAGE_KEYS.SCHEDULES, JSON.stringify(list));
         document.getElementById('schedTitleInput').value = '';
-        showToast('캘린더 메모가 추가되었습니다.', 'success');
+        renderSchedules();
+        showToast('학습 일정이 추가되었습니다.', 'success');
+      });
+
+      // TTS & Keyword-Only Mode
+      document.getElementById('ttsRateSelect').addEventListener('change', (e) => {
+        audioEngine.setRate(e.target.value);
+      });
+      document.getElementById('ttsPlayQuestionBtn').addEventListener('click', async () => {
+        const topic = await loadTopicData(state.currentTopicId);
+        if (!topic) return;
+        const allQ = topic.combos.map((c, i) => `Question ${i + 1}. ${c.question}`).join(' ... ');
+        audioEngine.playText(allQ, '전체 질문 듣기');
+      });
+      document.getElementById('ttsPlayAnswerBtn').addEventListener('click', async () => {
+        const topic = await loadTopicData(state.currentTopicId);
+        if (!topic) return;
+        const allA = topic.combos.map((c, i) => `Answer ${i + 1}. ` + c.blocks.map(b => b.text).join(' ')).join(' ... ');
+        audioEngine.playText(allA, '전체 답변 듣기');
+      });
+      document.getElementById('ttsStopBtn').addEventListener('click', () => audioEngine.stop());
+
+      document.getElementById('toggleKeywordOnlyBtn').addEventListener('click', () => {
+        state.keywordOnlyMode = !state.keywordOnlyMode;
+        document.querySelectorAll('.answer-script-text').forEach(el => {
+          el.classList.toggle('blur-xs', state.keywordOnlyMode);
+          el.classList.toggle('select-none', state.keywordOnlyMode);
+          el.classList.toggle('opacity-40', state.keywordOnlyMode);
+        });
+        showToast(state.keywordOnlyMode ? '🙈 본문 가리기 ON: 키워드 배지만 보고 말해보세요!' : '👀 본문 가리기 OFF');
       });
 
       // Topic Memo Auto-Save
       document.getElementById('topicMemoTextarea').addEventListener('input', (e) => {
-        if (state.selectedTopicId) {
-          saveTopicMemo(state.selectedTopicId, e.target.value);
-        }
+        if (!state.currentTopicId) return;
+        const memos = JSON.parse(localStorage.getItem(STORAGE_KEYS.MEMOS) || '{}');
+        memos[state.currentTopicId] = e.target.value;
+        localStorage.setItem(STORAGE_KEYS.MEMOS, JSON.stringify(memos));
       });
 
-      // TTS Buttons
-      document.getElementById('ttsPlayQuestionBtn').addEventListener('click', () => {
-        const ctx = findTopicContext(state.selectedTopicId);
-        if (!ctx) return;
-        const allQ = ctx.topic.combos.map((c, i) => `Question ${i + 1}: ${c.question}`).join(' ');
-        speakText(allQ, `${ctx.topic.title} — 전체 질문`);
-      });
-
-      document.getElementById('ttsPlayAnswerBtn').addEventListener('click', () => {
-        const ctx = findTopicContext(state.selectedTopicId);
-        if (!ctx) return;
-        const allA = ctx.topic.combos.map((c) => c.answer).join(' ');
-        speakText(allA, `${ctx.topic.title} — 전체 모범 답변`);
-      });
-
-      document.getElementById('ttsStopBtn').addEventListener('click', stopTts);
-
-      document.getElementById('ttsCorrectedBtn').addEventListener('click', () => {
-        const text = document.getElementById('correctedTextarea').value.trim();
-        speakText(text, '자동 수정된 답변');
-      });
-
-      // Recording & Transcript Buttons
-      document.getElementById('startRecBtn').addEventListener('click', startRecordingSession);
-      document.getElementById('stopRecBtn').addEventListener('click', stopRecordingSession);
-
+      // Recording & Transcript
+      document.getElementById('startRecBtn').addEventListener('click', startRecording);
+      document.getElementById('stopRecBtn').addEventListener('click', stopRecording);
       document.getElementById('clearTranscriptBtn').addEventListener('click', () => {
-        state.finalTranscript = '';
-        state.interimTranscript = '';
         document.getElementById('transcriptTextarea').value = '';
-        showToast('발화 텍스트를 비웠습니다.', 'info');
+        state.finalTranscript = '';
+        updateWordCount();
+      });
+      document.getElementById('transcriptTextarea').addEventListener('input', () => {
+        state.finalTranscript = document.getElementById('transcriptTextarea').value;
+        updateWordCount();
       });
 
-      document.getElementById('transcriptTextarea').addEventListener('input', (e) => {
-        state.finalTranscript = e.target.value;
-      });
-
-      // Auto Check (Rule-based)
-      document.getElementById('autoCheckBtn').addEventListener('click', () => {
-        const raw = document.getElementById('transcriptTextarea').value.trim();
-        if (!raw) {
-          showToast('검토할 영어 텍스트를 말하거나 입력해주세요.', 'warn');
-          return;
-        }
-        const res = runBuiltInAutoReview(raw);
-        renderReviewOutput(res);
-        showToast('자동 검토 및 수정이 완료되었습니다.', 'success');
-      });
-
-      // Gemini AI Deep Polish
-      document.getElementById('aiPolishBtn').addEventListener('click', async () => {
-        const raw = document.getElementById('transcriptTextarea').value.trim();
-        if (!raw) {
-          showToast('교정할 영어 텍스트를 먼저 입력하거나 녹음해주세요.', 'warn');
-          return;
-        }
-        if (!state.geminiApiKey || !state.geminiApiKey.trim()) {
-          showToast('Gemini API 키가 없어 기본 자동 검토를 실행합니다. (상단 AI 교정 설정에서 키 등록 가능)', 'info');
-          renderReviewOutput(runBuiltInAutoReview(raw));
-          return;
-        }
-
-        const btn = document.getElementById('aiPolishBtn');
-        btn.disabled = true;
-        btn.textContent = '✨ 분석 중...';
-
-        try {
-          const ctx = findTopicContext(state.selectedTopicId);
-          const aiRes = await runGeminiDeepReview(raw, ctx);
-          renderReviewOutput(aiRes);
-          showToast('Gemini AI 교정이 완료되었습니다.', 'success');
-        } catch (err) {
-          console.warn('Gemini review fallback:', err);
-          showToast('Gemini 연결에 문제가 있어 기본 자동 검토 결과로 대체했습니다.', 'warn');
-          renderReviewOutput(runBuiltInAutoReview(raw));
-        } finally {
-          btn.disabled = false;
-          btn.textContent = '✨ Gemini 심층 교정';
-        }
-      });
-
-      // Apply corrected text to transcript textarea
+      // Review & Correction
+      document.getElementById('autoCheckBtn').addEventListener('click', runOfflineAutoReview);
+      document.getElementById('aiPolishBtn').addEventListener('click', runGeminiDeepReview);
       document.getElementById('applyCorrectedBtn').addEventListener('click', () => {
-        const corr = document.getElementById('correctedTextarea').value.trim();
-        if (!corr) return;
-        document.getElementById('transcriptTextarea').value = corr;
-        state.finalTranscript = corr;
-        showToast('수정본이 발화 텍스트 칸에 반영되었습니다.', 'success');
+        const corrected = document.getElementById('correctedTextarea').value.trim();
+        if (!corrected) return;
+        document.getElementById('transcriptTextarea').value = corrected;
+        state.finalTranscript = corrected;
+        updateWordCount();
+        showToast('수정본이 상단 텍스트란에 반영되었습니다.', 'success');
+      });
+      document.getElementById('ttsCorrectedBtn').addEventListener('click', () => {
+        const corrected = document.getElementById('correctedTextarea').value.trim();
+        audioEngine.playText(corrected, '수정된 답변 듣기');
       });
 
       // Downloads
-      document.getElementById('downloadAudioBtn').addEventListener('click', downloadRecordedAudio);
-      document.getElementById('downloadTextBtn').addEventListener('click', downloadPracticeText);
+      document.getElementById('downloadAudioBtn').addEventListener('click', downloadAudioFile);
+      document.getElementById('downloadTextBtn').addEventListener('click', downloadTextFile);
 
-      // AI Modal Events
-      document.getElementById('openAiSettingsBtn').addEventListener('click', openAiModal);
-      document.getElementById('closeAiModalBtn').addEventListener('click', closeAiModal);
-      document.getElementById('cancelAiModalBtn').addEventListener('click', closeAiModal);
-
+      // Gemini API Modal
+      const aiModal = document.getElementById('aiModal');
+      document.getElementById('openAiSettingsBtn').addEventListener('click', () => {
+        document.getElementById('geminiApiKeyInput').value = localStorage.getItem(STORAGE_KEYS.GEMINI_KEY) || '';
+        aiModal.classList.remove('hidden');
+      });
+      const closeModal = () => aiModal.classList.add('hidden');
+      document.getElementById('closeAiModalBtn').addEventListener('click', closeModal);
+      document.getElementById('cancelAiModalBtn').addEventListener('click', closeModal);
       document.getElementById('saveAiKeyBtn').addEventListener('click', () => {
-        const keyVal = document.getElementById('geminiApiKeyInput').value.trim();
-        state.geminiApiKey = keyVal;
-        try {
-          localStorage.setItem(STORAGE_KEYS.GEMINI_KEY, keyVal);
-        } catch (e) {
-          // Ignore
+        const key = document.getElementById('geminiApiKeyInput').value.trim();
+        if (key) {
+          localStorage.setItem(STORAGE_KEYS.GEMINI_KEY, key);
+          showToast('Gemini API 키가 브라우저에 안전하게 저장되었습니다.', 'success');
         }
-        updateAiStatusIndicator();
-        closeAiModal();
-        showToast(keyVal ? 'Gemini API 키가 저장되었습니다.' : 'API 키가 비워졌습니다.', 'success');
+        updateAiStatusDot();
+        closeModal();
       });
-
       document.getElementById('clearAiKeyBtn').addEventListener('click', () => {
-        state.geminiApiKey = '';
+        localStorage.removeItem(STORAGE_KEYS.GEMINI_KEY);
         document.getElementById('geminiApiKeyInput').value = '';
-        try {
-          localStorage.removeItem(STORAGE_KEYS.GEMINI_KEY);
-        } catch (e) {
-          // Ignore
-        }
-        updateAiStatusIndicator();
-        showToast('저장된 Gemini API 키를 삭제했습니다.', 'info');
+        updateAiStatusDot();
+        showToast('저장된 API 키가 삭제되었습니다.');
+        closeModal();
       });
-
-      // Ensure speech synthesis voices are loaded when available
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.onvoiceschanged = () => {
-          pickEnglishVoice();
-        };
-      }
-    }
-
-    // ==================== INITIALIZATION ====================
-    document.addEventListener('DOMContentLoaded', () => {
-      loadPersistedState();
-      updateAiStatusIndicator();
-      bindEvents();
-      renderDashboard();
     });
   </script>
-<!-- OPIc Studio 애드온 v2: 기존 앱 HTML의 마지막 </script> 바로 뒤, </body> 바로 앞에 통째로 붙여넣으세요. -->
-<style>
-.snt{border-radius:4px;padding:0 1px}.snt.on{background:#fde68a}
-.w{cursor:pointer}.w:hover{background:#e0e7ff;border-radius:3px}
-.sbtn{font-size:11px;margin-right:3px;cursor:pointer;color:#4f46e5}
-.kobtn{display:block;margin-top:6px;font-size:12px;font-weight:600;color:#4338ca;background:#fff;border:1px solid #c7d2fe;border-radius:8px;padding:3px 10px;cursor:pointer}
-.kobox{margin-top:6px;padding:8px 10px;border-radius:10px;background:#eef2ff;color:#312e81;font-size:13px;line-height:1.6}
-#dictPop{position:fixed;z-index:60;max-width:240px;background:#0f172a;color:#fff;border-radius:10px;padding:8px 10px;font-size:13px;display:none}
-#dictPop a{color:#a5b4fc;text-decoration:underline}
-</style>
-<div id="dictPop"></div>
-<script>
-(() => {
-  /* ---------- 1. 모범답안 슬래시 표현 정리 ---------- */
-  const FIX = [['coastal/quiet city','quiet coastal city'],['bag/item','bag'],['plan/schedule','plan'],['service/space','service'],['booking/order','booking'],['refund/credit','refund or credit'],['park/trail area','park']];
-  CHAPTERS.forEach(ch => ch.topics.forEach(t => t.combos.forEach(c => FIX.forEach(([a, b]) => { c.answer = c.answer.split(a).join(b); }))));
-
-  /* ---------- 2. 한글 번역 [질문3개],[답변3개] (답변은 챕터1만 내장, 나머지는 파파고 링크) ---------- */
-  const KO = {
-    'ch1-t1': [['자기소개를 간단히 해주세요. 어떤 일을 하시나요?','당신의 배경은 오늘날 문제를 해결하는 방식에 어떤 영향을 주었나요?','최근 평소 하루는 어떤 모습인가요?'],
-      ['안녕하세요, 저는 한국에 사는 제품 디자이너입니다. 학사와 석사 모두 디자인공학을 공부해서, 사용자의 니즈와 기본적인 기술적 실현 가능성을 연결하는 데 익숙합니다. 그동안 초기 단계의 테크 스타트업에서도 일했는데, 모두가 여러 역할을 맡으며 빠르게 움직였습니다. 일 외의 시간에는 꽤 느긋한 편이라 커피, 산책, 드라마 보기로 재충전합니다.',
-       '디자인공학을 공부하며 복잡한 아이디어에 너무 일찍 빠지지 말라는 것을 배웠습니다. 석사 때는 간단한 프로토타입을 빠르게 테스트하고 실제 피드백을 듣는 법을 익혔습니다. 작은 스타트업 팀에 합류했을 때 그 습관이 정말 도움이 됐는데, 시간도 예산도 무한하지 않았기 때문입니다. 지금은 업무든 개인 계획이든 작게 시작해서 효과를 보고 조정합니다.',
-       '평일에는 커피로 아침을 시작하고 할 일 목록을 확인한 뒤 주요 디자인 업무에 집중합니다. 빠르게 돌아가는 환경에서 일해서, 정신이 분산되지 않도록 오후에 조용한 시간을 확보하는 편입니다. 저녁에는 화면에서 벗어나 산책하거나 저녁을 먹고 다음 날을 준비합니다.']],
-    'ch1-t2': [['직장이나 주로 하는 프로젝트에 대해 말해주세요.','최근에 했던 의미 있는 프로젝트나 업무에 대해 말해주세요.','몇 년 전과 비교해 일하는 방식이 어떻게 달라졌나요?'],
-      ['저는 제품 디자인·개발 프로젝트를 하며, 엔지니어를 비롯해 배경이 다른 팀원들과 자주 협업합니다. 작고 빠르게 움직이는 팀에서는 우선순위가 금방 바뀌기 때문에 소통이 매우 중요합니다. 보통 아이디어를 열어놓고 공유하고, 여러 안을 스케치하며, 사용자에게 무엇이 가장 중요한지 맞춥니다. 일이 역동적이지만 체계적으로 정리하는 것도 중요합니다.',
-       '몇 달 전 마감이 꽤 촉박한 프로젝트에서 제품 콘셉트를 빠르게 다듬어야 했습니다. 처음에는 아이디어는 많은데 전부 만들 시간이 부족했습니다. 그래서 가장 단순하고 명확한 버전에 먼저 집중해 실제 사용감을 테스트하자고 제안했습니다. 범위를 좁히자 팀 전체가 훨씬 빨라졌고 자신감도 생겼습니다.',
-       '몇 년 전에는 뭔가를 공유하기 전에 세부를 다듬느라 시간을 너무 많이 썼습니다. 스타트업 같은 환경에서는 너무 오래 기다리면 모두가 느려지기 때문에 달라졌습니다. 지금도 품질을 중시하지만, 거친 초안을 일찍 공유하고 솔직한 피드백을 받아 단계적으로 개선하는 편을 선호합니다.']],
-    'ch1-t3': [['지금 살고 계신 곳을 설명해주실 수 있나요?','동네에서 자주 가는 곳은 어디인가요?','이사하거나 생활 환경이 바뀐 경험에 대해 말해주세요.'],
-      ['저는 일상 루틴에 잘 맞는 아담하고 실용적인 아파트에 삽니다. 화면을 오래 보고 생각을 정리하는 일이 많아서, 집을 차분하고 어수선하지 않게 유지하는 걸 좋아합니다. 간단한 책상 공간과 물건이 쌓이지 않을 만큼의 수납, 낮에 드는 좋은 자연광이 있습니다. 바쁜 하루 뒤에 쉬기 편한 곳입니다.',
-       '동네에서는 주로 동네 카페, 편한 식당, 근처 산책로를 갑니다. 집에서 멀지 않은 조용한 카페가 있어서 분위기를 바꾸고 머리를 식히러 가끔 갑니다. 기본 가게와 대중교통이 가까워서 바쁜 평일에 시간을 많이 아낄 수 있습니다.',
-       '얼마 전 새 집으로 이사했을 때, 책, 프로토타입, 생활용품을 싸는 데 예상보다 훨씬 오래 걸렸습니다. 처음 며칠은 좋은 마트나 조용한 곳을 몰라서 낯설었습니다. 하지만 약 2주 동안 걸어서 돌아다니고 나니 집처럼 느껴지기 시작했습니다.']],
-    'ch2-t1': [['여가 시간에 집에서 보통 무엇을 하며 쉬시나요?','최근에 본 영화, 드라마, 영상 중 인상 깊었던 것에 대해 말해주세요.','지난 몇 년간 시청 습관이 어떻게 변했나요?']],
-    'ch2-t2': [['일상에서 스마트폰이나 앱을 어떻게 사용하나요?','휴대폰, 앱, 기술 도구 때문에 문제가 생긴 경험을 말해주세요.','최근 기술이나 앱을 사용하는 방식에서 무엇이 달라졌나요?']],
-    'ch2-t3': [['카페나 외식을 좋아하시나요? 어떤 곳을 좋아하세요?','쇼핑 습관이나 최근에 산 물건에 대해 말해주세요.','구매나 식당 경험에서 실망했던 때를 말해주세요.']],
-    'ch3-t1': [['보통 어떤 여행을 즐기고 어떻게 계획하나요?','여행에서 방문했던 기억에 남는 장소를 말해주세요.','여행 중에 일어난 예상치 못한 상황을 말해주세요.']],
-    'ch3-t2': [['좋아하는 공원이나 야외 공간을 설명해주세요.','어떤 가벼운 운동이나 야외 활동을 하나요?','산책이나 운동 중 특별한 일이 있었던 때를 말해주세요.']],
-    'ch3-t3': [['일상에서 예상치 못한 문제를 보통 어떻게 처리하나요?','예상치 못한 문제를 겪고 해결했던 경험을 말해주세요.','그 경험에서 문제 대처에 대해 무엇을 배웠나요?']],
-    'ch4-t1': [['서비스, 수업, 대여, 장소를 이용하려 합니다. 전화해서 적합한지 알아보기 위해 몇 가지 질문을 하세요.','실용적인 질문을 한두 개 더 하고 정중하게 통화를 마무리하세요.','이런 상황에서 명확한 질문이 왜 도움이 되나요?']],
-    'ch4-t2': [['예약, 주문, 준비해둔 일에 문제가 생겼습니다. 담당자에게 상황을 설명하세요.','문제를 해결할 현실적인 대안 두 가지를 제안하세요.','다음 단계를 확인하고 정중하게 마무리하세요.']],
-    'ch4-t3': [['과거에 비슷한 문제나 문의를 처리했던 경험을 말해주세요.','그때 어떻게 했고 결과는 어땠나요?','그 경험에서 무엇을 얻었나요?']]
-  };
-
-  /* ---------- 3. 탭 사전 (핵심 단어 내장, 나머지는 네이버 사전 링크) ---------- */
-  const G = `bridge:연결하다|feasibility:실현 가능성|laid-back:느긋한|recharge:재충전하다|fast-paced:빠르게 돌아가는|scattered:산만한|prototype:프로토타입|budget:예산|adjust:조정하다|priority:우선순위|align:맞추다|dynamic:역동적인|organized:체계적인|tight:빡빡한|deadline:마감|refine:다듬다|concept:콘셉트|narrow:좁히다|confident:자신감 있는|polish:다듬다|compact:아담한|uncluttered:어수선하지 않은|storage:수납|pile:쌓이다|scenery:풍경|transit:대중교통|unfamiliar:낯선|grocery:식료품|explore:탐색하다|unwind:긴장을 풀다|documentary:다큐멘터리|cleverly:영리하게|usability:사용성|energized:활력이 넘치는|weirdly:이상하게도|flexible:유연한|pocket:(짧게 비는) 틈|intuitive:직관적인|hunt:찾아 헤매다|notification:알림|alert:알림|unnecessary:불필요한|glitch:오류|brightness:밝기|intentional:의도적인|drain:갉아먹다|urgent:긴급한|impulse:충동|whim:충동적 변덕|hype:과대 선전|underwhelming:기대에 못 미치는|consistent:일관된|sway:휘두르다|hearty:푸짐한|durability:내구성|spontaneous:즉흥적인|pace:속도|mild:온화한|refreshed:상쾌한|pivot:방향을 바꾸다|frustrating:답답한|force:억지로 하다|stretch:스트레칭하다|jogger:조깅하는 사람|trail:산책로|conditioning:체력 단련|tricky:까다로운|constraint:제약|logistics:실무 준비|workable:실행 가능한|flustered:당황한|buffer:여유 시간|availability:이용 가능 여부|price:가격|fee:요금|flexibility:융통성|reschedule:일정을 변경하다|upfront:미리|misunderstanding:오해|snag:문제|count:기대하다|refund:환불|comparable:비슷한|slot:시간대|sort:해결하다|recharge:재충전하다|laid:느긋한|startup:스타트업|collaborate:협업하다|cozy:아늑한|neighborhood:동네|underwhelmed:실망한|binge:몰아서 보다|glance:힐끗 봄|assistant:비서|durable:튼튼한|disappointed:실망한|rushed:서두른|occasional:가끔의|overseas:해외의|wander:거닐다|atmosphere:분위기|delay:지연|alternative:대안|issue:문제|booking:예약|order:주문|curious:궁금한|rough:거친|draft:초안|honest:솔직한|step:단계|improve:개선하다|quality:품질|detail:세부 사항|waiting:기다림|slow:느리게 하다|environment:환경|engineer:엔지니어|background:배경|whole:전체의`
-    .split('|').reduce((o, p) => { const i = p.indexOf(':'); o[p.slice(0, i)] = p.slice(i + 1); return o; }, {});
-  const look = w => {
-    w = w.toLowerCase().split(/[’']/)[0];
-    const c = [w, w.replace(/ies$/, 'y'), w.replace(/s$/, ''), w.replace(/es$/, ''), w.replace(/ed$/, ''), w.replace(/d$/, ''), w.replace(/ied$/, 'y'), w.replace(/ing$/, ''), w.replace(/ing$/, 'e'), w.replace(/ly$/, ''), w.replace(/ment$/, '')];
-    for (const k of c) if (G[k]) return G[k];
-    return '';
-  };
-  const pop = document.getElementById('dictPop');
-  document.addEventListener('click', e => {
-    const w = e.target.closest('.w');
-    pop.style.display = 'none';
-    if (!w) return;
-    const word = w.textContent, m = look(word);
-    pop.innerHTML = '';
-    const b = document.createElement('b'); b.textContent = word;
-    const s = document.createElement('div'); s.textContent = m || '내장 사전에 없는 단어예요.';
-    const a = document.createElement('a');
-    a.href = 'https://en.dict.naver.com/#/search?query=' + encodeURIComponent(word.split(/[’']/)[0]);
-    a.target = '_blank'; a.rel = 'noopener'; a.textContent = '네이버 사전 ↗';
-    pop.append(b, s, a);
-    const r = w.getBoundingClientRect();
-    pop.style.left = Math.max(8, Math.min(r.left, innerWidth - 250)) + 'px';
-    pop.style.top = (r.bottom + 6) + 'px';
-    pop.style.display = 'block';
-  });
-  window.addEventListener('scroll', () => { pop.style.display = 'none'; }, { passive: true });
-
-  /* ---------- 4. TTS: 문장 단위 재생(끊김 방지) + 하이라이트 ---------- */
-  const sp = t => t.match(/[^.!?]+[.!?]*\s*/g) || [t];
-  let tok = 0;
-  const origStop = window.stopTts;
-  const hl = txt => {
-    document.querySelectorAll('.snt.on').forEach(e => e.classList.remove('on'));
-    if (!txt) return;
-    const n = txt.trim();
-    const el = [...document.querySelectorAll('.snt')].find(e => e.dataset.s === n);
-    if (el) el.classList.add('on');
-  };
-  window.stopTts = function () { tok++; origStop(); hl(); };
-  window.speakText = function (text, label = '음성 재생 중') {
-    if (!text || !text.trim()) return showToast('재생할 텍스트가 없습니다.', 'warn');
-    if (!('speechSynthesis' in window)) return showToast('이 브라우저는 TTS를 지원하지 않습니다.', 'warn');
-    stopTts();
-    const my = tok;
-    const rate = parseFloat(document.getElementById('ttsRateSelect').value) || 1;
-    const st = document.getElementById('ttsStatusText');
-    st.textContent = `🔊 ${label} (${rate}x)`; st.classList.remove('hidden');
-    const parts = sp(text).map(s => s.trim()).filter(Boolean), v = pickEnglishVoice();
-    const next = i => {
-      if (my !== tok) return;
-      if (i >= parts.length) { st.classList.add('hidden'); hl(); return; }
-      hl(parts[i]);
-      const u = new SpeechSynthesisUtterance(parts[i]);
-      u.lang = 'en-US'; u.rate = rate; if (v) u.voice = v;
-      u.onend = () => next(i + 1);
-      u.onerror = () => { if (my === tok) { st.classList.add('hidden'); hl(); } };
-      speechSynthesis.speak(u);
-    };
-    next(0);
-  };
-  const say = t => new Promise(r => {
-    stopTts();
-    const u = new SpeechSynthesisUtterance(t), v = pickEnglishVoice();
-    u.lang = 'en-US'; if (v) u.voice = v;
-    u.onend = u.onerror = () => r();
-    speechSynthesis.speak(u);
-  });
-
-  /* ---------- 5. 자동 검토 오탐/구두점 보정 ---------- */
-  const rv = window.runBuiltInAutoReview;
-  window.runBuiltInAutoReview = function (raw) {
-    const r = rv(raw.replace(/\?/g, ' ⟦Q⟧.').replace(/!/g, ' ⟦E⟧.'));
-    r.correctedText = r.correctedText.replace(/\s*⟦Q⟧\.?/g, '?').replace(/\s*⟦E⟧\.?/g, '!');
-    const strong = /yesterday|last (week|month|year)|\bago\b|when i was/i.test(raw);
-    r.feedback = r.feedback.filter(f => strong || !f.startsWith('과거 경험 맥락'));
-    return r;
-  };
-
-  /* ---------- 6. 주제 화면 꾸미기: 번역 버튼 · 문장/단어 클릭 · 모의 버튼 ---------- */
-  function decorate(T) {
-    const ko = KO[T.id] || [];
-    [...document.getElementById('comboItemsContainer').children].forEach((card, i) => {
-      const c = T.combos[i]; if (!c) return;
-      const ps = card.querySelectorAll('p'), qp = ps[0], ap = ps[1];
-      ap.textContent = '';
-      sp(c.answer).forEach(s => {
-        const sn = document.createElement('span'); sn.className = 'snt'; sn.dataset.s = s.trim();
-        const b = document.createElement('span'); b.className = 'sbtn'; b.textContent = '▶'; b.title = '이 문장 듣기(쉐도잉)';
-        b.onclick = e => { e.stopPropagation(); speakText(s.trim(), '문장 쉐도잉'); };
-        sn.append(b);
-        s.split(/([A-Za-z]+(?:[’'][A-Za-z]+)?)/).forEach(x => {
-          if (/^[A-Za-z]/.test(x)) { const w = document.createElement('span'); w.className = 'w'; w.textContent = x; sn.append(w); }
-          else sn.append(x);
-        });
-        ap.append(sn);
-      });
-      const mk = (p, txt, k, label) => {
-        const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'kobtn'; btn.textContent = `한글 보기 (${label})`;
-        const box = document.createElement('div'); box.className = 'kobox'; box.style.display = 'none';
-        if (k) box.textContent = k;
-        else {
-          const a = document.createElement('a');
-          a.href = 'https://papago.naver.com/?sk=en&tk=ko&st=' + encodeURIComponent(txt);
-          a.target = '_blank'; a.rel = 'noopener'; a.style.textDecoration = 'underline';
-          a.textContent = '번역 준비 중 — 파파고에서 바로 번역 보기 ↗';
-          box.append(a);
-        }
-        btn.onclick = () => {
-          const open = box.style.display === 'none';
-          box.style.display = open ? 'block' : 'none';
-          btn.textContent = `${open ? '한글 숨기기' : '한글 보기'} (${label})`;
-        };
-        p.after(btn, box);
-      };
-      mk(qp, c.question, ko[0] && ko[0][i], '질문');
-      mk(ap, c.answer, ko[1] && ko[1][i], '답변');
-    });
-    const mb = document.createElement('button');
-    mb.type = 'button';
-    mb.className = 'px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold cursor-pointer';
-    mb.textContent = '🎯 실전 모의 시작 (질문 3개 연속)';
-    mb.onclick = () => mock(T);
-    document.getElementById('topicBannerCard').append(mb);
-  }
-  const rt = window.renderTopicDetailView;
-  window.renderTopicDetailView = function (ch, t) { rt(ch, t); decorate(t); };
-
-  /* ---------- 7. 실전 모의 모드: 질문 듣기 → 준비 15초 → 녹음 최대 90초 ---------- */
-  let M = null;
-  async function mock(t) {
-    if (M) return;
-    stopAllAudioActivities();
-    const ov = document.createElement('div');
-    ov.className = 'fixed inset-0 z-50 bg-slate-950/80 flex items-center justify-center p-4';
-    ov.innerHTML = '<div class="bg-white rounded-2xl p-6 max-w-lg w-full space-y-3 text-center"><div id="mHead" class="text-xs font-bold text-indigo-600"></div><p id="mQ" class="text-base font-bold text-slate-900"></p><div id="mT" class="text-4xl font-mono font-bold"></div><div id="mPh" class="text-sm text-slate-600"></div><div class="flex gap-2 justify-center"><button id="mNext" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold">다음 ▶</button><button id="mStop" class="px-4 py-2 rounded-xl bg-slate-200 text-sm font-bold">중단</button></div><div id="mRes" class="text-left text-sm space-y-2 max-h-64 overflow-y-auto"></div></div>';
-    document.body.append(ov);
-    const $ = id => ov.querySelector('#' + id), m = M = { cancel: false, skip: null };
-    const close = () => { m.cancel = true; stopTts(); if (state.isRecording) stopRecordingSession(); ov.remove(); M = null; };
-    $('mStop').onclick = close; $('mNext').onclick = () => m.skip && m.skip();
-    const wait = (sec, label) => new Promise(r => {
-      let s = sec; $('mPh').textContent = label; $('mT').textContent = s;
-      const fin = () => { clearInterval(iv); m.skip = null; r(); };
-      const iv = setInterval(() => { s--; $('mT').textContent = Math.max(s, 0); if (s <= 0 || m.cancel) fin(); }, 1000);
-      m.skip = fin;
-    });
-    const ta = document.getElementById('transcriptTextarea'), res = [];
-    for (let i = 0; i < t.combos.length; i++) {
-      const c = t.combos[i];
-      $('mHead').textContent = `Question ${i + 1} / ${t.combos.length}`; $('mQ').textContent = ''; $('mT').textContent = '';
-      $('mPh').textContent = '🔊 질문을 듣는 중...'; $('mNext').style.display = 'none';
-      await say(`Question ${i + 1}. ${c.question}`); if (m.cancel) return;
-      $('mQ').textContent = c.question; $('mNext').style.display = ''; $('mNext').textContent = '바로 녹음 ▶';
-      await wait(15, '⏳ 준비 시간'); if (m.cancel) return;
-      ta.value = ''; state.finalTranscript = '';
-      await startRecordingSession();
-      if (!state.isRecording) { close(); return; }
-      $('mNext').textContent = '답변 끝 ■';
-      await wait(90, '🔴 녹음 중 (최대 90초)'); if (m.cancel) return;
-      stopRecordingSession();
-      await new Promise(r => setTimeout(r, 900));
-      res.push({ q: c.question, a: ta.value.trim() });
-    }
-    if (m.cancel) return;
-    $('mHead').textContent = '모의 종료'; $('mQ').textContent = ''; $('mT').textContent = '';
-    $('mPh').textContent = '내 답변(STT) — 전체가 발화 텍스트 칸에도 들어갔어요'; $('mNext').style.display = 'none'; $('mStop').textContent = '닫기';
-    res.forEach((r, i) => {
-      const d = document.createElement('div'); d.className = 'p-3 rounded-xl bg-slate-50 border border-slate-200';
-      const q = document.createElement('b'); q.textContent = `Q${i + 1}. ${r.q}`;
-      const a = document.createElement('p'); a.textContent = r.a || '(인식된 텍스트 없음)';
-      d.append(q, a); $('mRes').append(d);
-    });
-    ta.value = res.map((r, i) => `[Q${i + 1}] ${r.a}`).join('\n\n');
-  }
-})();
-</script>
 </body>
 </html>

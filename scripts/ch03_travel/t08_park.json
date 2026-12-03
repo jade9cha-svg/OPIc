@@ -1,0 +1,112 @@
+{
+  "id": "t08_park",
+  "chapterId": "ch03",
+  "title": "동네 공원 산책 & 가벼운 야외 운동",
+  "strategy": "공원 가기, 걷기/조깅, 건강 관리, 과거와 현재의 운동 습관 비교까지 한 번에 해결되는 만능 야외 활동 세트입니다.",
+  "universalPhrases": [
+    "Walking in the park is the easiest way for me to stay active.",
+    "I usually go there in the early evening when the air is cool.",
+    "In the past, I barely exercised, but now I make it a regular habit.",
+    "Fresh air and light exercise clear my mind right away."
+  ],
+  "combos": [
+    {
+      "step": "Q1. 자주 가는 공원 묘사 & 하는 활동",
+      "question": "Tell me about a park you like to visit. What does it look like and what do you usually do there?",
+      "blocks": [
+        {
+          "label": "① 도입 (공원 위치와 풍경)",
+          "keywords": [
+            "ten minutes away",
+            "tall trees",
+            "paved walking track"
+          ],
+          "text": "There is a lovely public park about ten minutes on foot from my house that I visit several times a week. It has a wide paved walking track lined with tall trees, green lawns, and a small stream running through the middle."
+        },
+        {
+          "label": "② 핵심 디테일 (산책 루틴과 주변 풍경)",
+          "keywords": [
+            "brisk walk",
+            "40 minutes",
+            "listen to music",
+            "families and joggers"
+          ],
+          "text": "I usually go there around sunset when the weather cools down. I put on my earphones, listen to calm music or a podcast, and take a brisk walk for about forty minutes while seeing families walking their dogs and neighbors jogging."
+        },
+        {
+          "label": "③ 마무리 (건강·기분 효과)",
+          "keywords": [
+            "stretch my legs",
+            "clear my mind",
+            "sleep better"
+          ],
+          "text": "After sitting in front of a computer all day, stretching my legs outdoors helps me clear my mind and sleep much better at night."
+        }
+      ]
+    },
+    {
+      "step": "Q2. 과거와 현재의 운동/야외활동 습관 비교",
+      "question": "How have your exercise or outdoor habits changed compared to when you were younger?",
+      "blocks": [
+        {
+          "label": "① 도입 (과거: 불규칙하고 실내 위주)",
+          "keywords": [
+            "in college",
+            "stayed up late",
+            "rarely exercised"
+          ],
+          "text": "My habits have changed quite a bit compared to my college and graduate school days. Back then, I often stayed up late working on assignments and rarely made time for regular exercise."
+        },
+        {
+          "label": "② 핵심 디테일 (현재: 꾸준한 걷기와 컨디션 관리)",
+          "keywords": [
+            "healthier routine",
+            "consistent walking",
+            "energy levels"
+          ],
+          "text": "Over the past few years, I realized how important steady physical activity is for maintaining energy and focus. Instead of doing intense workouts that are hard to keep up, I switched to consistent daily walking and light stretching."
+        },
+        {
+          "label": "③ 마무리 (변화 체감)",
+          "keywords": [
+            "stamina improved",
+            "feel much lighter"
+          ],
+          "text": "Even though it's a simple change, my stamina has noticeably improved and I feel much healthier overall."
+        }
+      ]
+    },
+    {
+      "step": "Q3. 야외 활동 중 기억에 남는 에피소드",
+      "question": "Tell me about a memorable experience you had while exercising or spending time outdoors.",
+      "blocks": [
+        {
+          "label": "① 도입 (계절 변화와 산책)",
+          "keywords": [
+            "last autumn",
+            "colorful leaves",
+            "crisp weather"
+          ],
+          "text": "Last autumn, I went for my usual evening walk in the park on a crisp, clear weekend afternoon."
+        },
+        {
+          "label": "② 핵심 디테일 (인상 깊었던 순간)",
+          "keywords": [
+            "red and yellow foliage",
+            "small outdoor concert",
+            "peaceful vibe"
+          ],
+          "text": "The trees had just turned bright red and yellow, making the whole trail look like a painting. Near the central plaza, a local acoustic band was playing soft music, so I sat on a bench for twenty minutes just enjoying the breeze and the live performance."
+        },
+        {
+          "label": "③ 마무리 (감상)",
+          "keywords": [
+            "unexpected treat",
+            "appreciate nature"
+          ],
+          "text": "It was a wonderful, unexpected treat right in my own neighborhood and reminded me to enjoy simple outdoor moments."
+        }
+      ]
+    }
+  ]
+}

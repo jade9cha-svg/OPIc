@@ -1,0 +1,115 @@
+{
+  "id": "t03_home",
+  "chapterId": "ch01",
+  "title": "거주지 & 동네 환경 묘사하기",
+  "strategy": "집 구조와 동네 편의시설 묘사는 오픽 최다 빈출 세트입니다. '아늑한 아파트 + 도보 10분 내 공원·카페·지하철' 공식을 외워두면 어떤 집/동네 질문에도 막힘이 없습니다.",
+  "universalPhrases": [
+    "I live in a cozy apartment in a quiet residential area.",
+    "Everything I need is within walking distance.",
+    "My favorite spot at home is the living room by the window.",
+    "It's a very safe and convenient neighborhood to live in."
+  ],
+  "combos": [
+    {
+      "step": "Q1. 살고 있는 집 묘사하기",
+      "question": "Please describe the place where you live. What does it look like and what is your favorite area?",
+      "blocks": [
+        {
+          "label": "① 도입 (집 유형과 분위기)",
+          "keywords": [
+            "cozy apartment",
+            "quiet neighborhood",
+            "for several years"
+          ],
+          "text": "I currently live in a cozy apartment located in a quiet residential area. I've been living there for several years, and it suits my lifestyle really well because it's clean, bright, and easy to maintain."
+        },
+        {
+          "label": "② 핵심 디테일 (방 구조 & 가장 좋아하는 공간)",
+          "keywords": [
+            "living room",
+            "large window",
+            "comfortable desk",
+            "natural sunlight"
+          ],
+          "text": "When you walk through the front door, there is a small kitchen on the side and a bright living room straight ahead. My favorite spot in the whole place is the desk area right next to the large living room window. During the day, plenty of natural sunlight comes in, which makes it great for reading or working on my laptop."
+        },
+        {
+          "label": "③ 마무리 (집에 대한 애정)",
+          "keywords": [
+            "peaceful sanctuary",
+            "busy day",
+            "relax completely"
+          ],
+          "text": "It isn't a huge place, but it feels like a peaceful sanctuary where I can completely relax after a busy day."
+        }
+      ]
+    },
+    {
+      "step": "Q2. 집에서 주로 하는 활동 & 주말 루틴",
+      "question": "What do you usually do when you spend time at home?",
+      "blocks": [
+        {
+          "label": "① 도입 (평일 vs 주말 구분)",
+          "keywords": [
+            "unwind",
+            "catch up on rest",
+            "simple routine"
+          ],
+          "text": "When I spend time at home, my main goal is to unwind and catch up on rest. On weekday evenings, I usually keep things very simple."
+        },
+        {
+          "label": "② 핵심 디테일 (구체적 행동 2~3가지)",
+          "keywords": [
+            "light dinner",
+            "watch YouTube",
+            "tidy up",
+            "brew coffee"
+          ],
+          "text": "After having a light dinner, I like to sit on the sofa and watch videos or catch up on shows on my tablet. On weekends, I spend a bit more time tidying up my room, doing laundry, and brewing a fresh cup of coffee while listening to calm music."
+        },
+        {
+          "label": "③ 마무리 (기분 전환)",
+          "keywords": [
+            "recharge my energy",
+            "ready for the week"
+          ],
+          "text": "Staying in and following this quiet routine really helps me recharge my energy for the upcoming week."
+        }
+      ]
+    },
+    {
+      "step": "Q3. 동네 환경 & 주변 시설 묘사",
+      "question": "Tell me about your neighborhood. What kind of facilities are nearby and what do you like about it?",
+      "blocks": [
+        {
+          "label": "① 도입 (동네 전반적 인상)",
+          "keywords": [
+            "well-organized",
+            "convenient",
+            "walking distance"
+          ],
+          "text": "My neighborhood is very well-organized and convenient, so almost everything I need is within a ten-minute walk from my apartment."
+        },
+        {
+          "label": "② 핵심 디테일 (공원, 카페, 교통)",
+          "keywords": [
+            "green park",
+            "local cafes",
+            "subway station",
+            "grocery stores"
+          ],
+          "text": "Right down the street, there is a long green park with walking trails where local residents exercise every evening. There are also plenty of cozy cafes, bakeries, and grocery stores nearby, plus a subway station that connects directly to Seoul."
+        },
+        {
+          "label": "③ 마무리 (추천/만족 이유)",
+          "keywords": [
+            "safe at night",
+            "friendly vibe",
+            "happy living here"
+          ],
+          "text": "Because the streets are well-lit and safe even at night, I really enjoy living here and don't plan on moving anytime soon."
+        }
+      ]
+    }
+  ]
+}

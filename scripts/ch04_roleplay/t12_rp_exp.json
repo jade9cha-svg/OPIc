@@ -1,0 +1,47 @@
+{
+  "id": "t12_rp_exp",
+  "chapterId": "ch04",
+  "title": "RP 3단계: 비슷한 문제 겪었던 과거 경험 말하기",
+  "strategy": "13번 문항은 방금 12번에서 다룬 상황(예약 착오, 약속 변경, 물건 문제)과 연결된 과거 경험을 묻습니다. Ch3의 문제해결 스토리와 뼈대를 공유해 부담을 절반으로 줄이세요.",
+  "universalPhrases": [
+    "Actually, that reminds me of a similar situation I experienced last year.",
+    "There was a mix-up with my reservation / schedule.",
+    "I contacted the staff right away to explain the issue.",
+    "Fortunately, they offered a quick solution, and everything ended well."
+  ],
+  "combos": [
+    {
+      "step": "Q1. 예약/일정/구매 문제 해결 경험",
+      "question": "Have you ever experienced a situation where a reservation, appointment, or purchase went wrong? Tell me what happened and how it was resolved.",
+      "blocks": [
+        {
+          "label": "① 도입 (과거 시점 및 문제 발생)",
+          "keywords": [
+            "last year",
+            "ordered an item online",
+            "wrong size arrived"
+          ],
+          "text": "Actually, that reminds me of a similar situation I experienced last year when I ordered a piece of equipment online for a weekend trip."
+        },
+        {
+          "label": "② 핵심 디테일 (빠른 연락 및 해결 과정)",
+          "keywords": [
+            "contacted customer service",
+            "sent photos",
+            "same-day exchange"
+          ],
+          "text": "When the package arrived two days before my trip, I realized they had shipped the wrong model by mistake. I immediately contacted customer service, explained my travel schedule, and sent them a quick photo of the box. Thankfully, the representative apologized and arranged a fast exchange so the right item arrived the very next afternoon."
+        },
+        {
+          "label": "③ 마무리 (교훈 및 정리)",
+          "keywords": [
+            "check deliveries early",
+            "polite communication",
+            "big help"
+          ],
+          "text": "It worked out smoothly in the end, and it taught me to always open packages right away and communicate politely when solving problems."
+        }
+      ]
+    }
+  ]
+}

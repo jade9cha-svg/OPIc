@@ -1,0 +1,113 @@
+{
+  "id": "t04_ott",
+  "chapterId": "ch02",
+  "title": "집에서 OTT & 유튜브 영상 시청하기",
+  "strategy": "영화 보기, TV 시청, 집에서 휴식하기 등 수많은 서베이 주제를 한 번에 방어하는 만능 주제입니다. '거실 소파 + 태블릿/TV + 다큐/리뷰 영상' 패턴을 활용하세요.",
+  "universalPhrases": [
+    "Instead of going to a crowded theater, I prefer watching content at home.",
+    "I usually browse YouTube or streaming platforms before going to bed.",
+    "It helps me take my mind off work and relieve stress.",
+    "I recently watched a really engaging series that kept me hooked."
+  ],
+  "combos": [
+    {
+      "step": "Q1. 평소 즐겨 보는 영상 콘텐츠 & 시청 습관",
+      "question": "What kind of movies or videos do you like to watch, and how do you usually watch them?",
+      "blocks": [
+        {
+          "label": "① 도입 (선호 방식과 장르)",
+          "keywords": [
+            "streaming platforms",
+            "YouTube",
+            "documentaries and tech reviews"
+          ],
+          "text": "These days, I mostly enjoy watching videos on YouTube and popular streaming platforms rather than regular TV channels. I'm especially drawn to short documentaries, travel vlogs, and product review videos."
+        },
+        {
+          "label": "② 핵심 디테일 (시청 환경과 이유)",
+          "keywords": [
+            "tablet or laptop",
+            "pause anytime",
+            "learn something new"
+          ],
+          "text": "I usually watch them on my tablet or laptop while sitting comfortably on my sofa at night. What I love about online streaming is that I can pause anytime and pick up right where I left off, and I often pick up interesting ideas or useful tips from the videos."
+        },
+        {
+          "label": "③ 마무리 (스트레스 해소)",
+          "keywords": [
+            "relieve stress",
+            "entertaining",
+            "daily habit"
+          ],
+          "text": "It has become a really relaxing daily habit that helps me relieve stress before going to sleep."
+        }
+      ]
+    },
+    {
+      "step": "Q2. 영화관 관람 vs 집에서 스트리밍 비교",
+      "question": "Do you prefer going to a movie theater or watching movies at home? Explain why.",
+      "blocks": [
+        {
+          "label": "① 도입 (명확한 선호 선택)",
+          "keywords": [
+            "definitely prefer",
+            "comfort of my home",
+            "save time and money"
+          ],
+          "text": "While movie theaters have great sound systems, I definitely prefer watching movies in the comfort of my own home."
+        },
+        {
+          "label": "② 핵심 디테일 (집 시청의 장점 2가지)",
+          "keywords": [
+            "no crowds",
+            "flexible schedule",
+            "favorite snacks"
+          ],
+          "text": "First of all, I don't have to deal with noisy crowds, parking hassles, or fixed showtimes. At home, I can wear comfortable clothes, grab my favorite snacks, and adjust the volume or subtitles whenever I want."
+        },
+        {
+          "label": "③ 마무리 (예외 인정으로 자연스러움 추가)",
+          "keywords": [
+            "blockbuster action",
+            "special occasions",
+            "overall convenience"
+          ],
+          "text": "Of course, I still visit the theater once in a while for big action movies, but for everyday enjoyment, staying home is much more convenient."
+        }
+      ]
+    },
+    {
+      "step": "Q3. 최근 기억에 남는 영상/영화 경험",
+      "question": "Tell me about a memorable movie or video you watched recently. What was it about and why did you like it?",
+      "blocks": [
+        {
+          "label": "① 도입 (시청 시점과 제목/주제)",
+          "keywords": [
+            "last weekend",
+            "documentary series",
+            "creative design"
+          ],
+          "text": "Last weekend, I came across a fascinating documentary series on a streaming platform about how everyday objects are created and improved over time."
+        },
+        {
+          "label": "② 핵심 디테일 (인상 깊었던 내용)",
+          "keywords": [
+            "behind-the-scenes",
+            "trial and error",
+            "kept me hooked"
+          ],
+          "text": "The episode showed behind-the-scenes interviews with creators who went through dozens of failures before finding a simple solution. Watching their trial-and-error process kept me hooked from start to finish because I could relate to their persistence."
+        },
+        {
+          "label": "③ 마무리 (감상 및 여운)",
+          "keywords": [
+            "fresh inspiration",
+            "recommended it",
+            "worth watching"
+          ],
+          "text": "I ended up finishing the whole season in two days, and it gave me a lot of fresh inspiration for my own daily life."
+        }
+      ]
+    }
+  ]
+}

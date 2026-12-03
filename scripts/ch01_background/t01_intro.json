@@ -1,0 +1,48 @@
+{
+  "id": "t01_intro",
+  "chapterId": "ch01",
+  "title": "자기소개 & 전공/커리어 한눈에 말하기",
+  "strategy": "1번 자기소개는 채점 비중이 낮지만 긴장을 풀고 전체 말하기 톤을 잡는 핵심 문항입니다. 전공(디자인공학) → 직무(제품 디자이너 & 초기 스타트업 경험) → 여가 순으로 담백하게 45~55초 분량을 채우세요.",
+  "universalPhrases": [
+    "To give you a quick overview of myself,",
+    "I majored in Design Engineering in college and graduate school.",
+    "I have worked as a product designer and also joined an early-stage startup.",
+    "When I'm off work, I try to recharge my energy by..."
+  ],
+  "combos": [
+    {
+      "step": "Q1. 자기소개 (Self-Introduction)",
+      "question": "Let's start the interview now. Tell me a little bit about yourself, such as your background, work, and what you like to do in your free time.",
+      "blocks": [
+        {
+          "label": "① 도입 (인사 + 거주지/전공)",
+          "keywords": [
+            "live in Gunpo",
+            "Design Engineering",
+            "bachelor's and master's"
+          ],
+          "text": "Hi! I'm glad to be here today. To give you a quick overview of myself, I currently live in Gunpo, a quiet city right next to Seoul. In college and graduate school, I majored in Design Engineering, where I learned how to combine user-friendly design with practical technology."
+        },
+        {
+          "label": "② 핵심 디테일 (제품 디자이너 + 초기 스타트업 경험)",
+          "keywords": [
+            "product designer",
+            "early-stage startup",
+            "collaborate with engineers",
+            "user experience"
+          ],
+          "text": "After finishing my studies, I built my career as a product designer. I have worked on shaping physical products and user interfaces so that everyday devices are easier and more comfortable to use. Along the way, I also had the chance to join an early-stage startup as a founding team member, which taught me how to communicate closely with engineers and solve problems quickly."
+        },
+        {
+          "label": "③ 마무리 (여가 루틴 연결)",
+          "keywords": [
+            "walk in the park",
+            "watch videos",
+            "recharge my batteries"
+          ],
+          "text": "Outside of work, I enjoy keeping my routine simple. I usually take a walk in a nearby park or watch interesting videos on YouTube to unwind. That's pretty much who I am, and I'm ready for your questions."
+        }
+      ]
+    }
+  ]
+}
