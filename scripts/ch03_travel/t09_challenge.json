@@ -1,99 +1,103 @@
 {
-  "id": "t09_challenge",
-  "chapterId": "ch03",
-  "title": "예상치 못한 돌발 문제 해결 경험",
-  "strategy": "일정 지연, 의사소통 오해, 마감 압박 등 어떤 돌발 질문이 나와도 '상황 발생 → 침착하게 원인 파악 → 대안 실행 및 소통 → 성공적 마무리' 공식으로 대응합니다.",
-  "universalPhrases": [
+ "id": "t09_challenge",
+ "chapterId": "ch03",
+ "title": "예상치 못한 돌발 문제 해결 경험",
+ "strategy": "일정 지연, 의사소통 오해, 마감 압박 등 어떤 돌발 질문이 나와도 '상황 발생 → 침착하게 원인 파악 → 대안 실행 및 소통 → 성공적 마무리' 공식으로 대응합니다.",
+ "universalPhrases": [
+  {
+   "en": "At first, it was a stressful situation, so I took a deep breath to stay calm.",
+   "ko": "처음에는 스트레스받는 상황이었기에 침착함을 유지하려고 심호흡을 했습니다."
+  },
+  {
+   "en": "Instead of panicking, I broke the problem down step by step.",
+   "ko": "당황하는 대신 문제를 단계별로 나누어 살펴보았습니다."
+  },
+  {
+   "en": "I quickly communicated with everyone involved to adjust the schedule.",
+   "ko": "일정을 조율하기 위해 관련된 모든 사람과 신속하게 소통했습니다."
+  },
+  {
+   "en": "In the end, everything worked out smoothly, and I learned a valuable lesson.",
+   "ko": "결국 모든 일이 순조롭게 풀렸고, 값진 교훈을 얻었습니다."
+  }
+ ],
+ "combos": [
+  {
+   "step": "Q1. 촉박한 마감/일정 변경 위기 극복 경험",
+   "question": "Tell me about a difficult situation or unexpected challenge you faced recently and how you overcame it.",
+   "questionKo": "최근에 직면했던 어려운 상황이나 예상치 못한 난관과 그것을 어떻게 극복했는지 말씀해 주세요.",
+   "blocks": [
     {
-      "en": "At first, it was a stressful situation, so I took a deep breath to stay calm.",
-      "ko": "처음에는 스트레스받는 상황이었기에 침착함을 유지하려고 심호흡을 했습니다."
+     "label": "① 도입 (상황: 갑작스러운 일정 앞당김)",
+     "keywords": [
+      "moved up by two days",
+      "very little time",
+      "physical review sample"
+     ],
+     "text": "A memorable challenge happened when a project schedule was suddenly moved up by two days, leaving us with very little time to prepare a physical review sample.",
+     "ko": "기억에 남는 난관은 프로젝트 일정이 갑자기 이틀이나 앞당겨져서 실물 검토 샘플을 준비할 시간이 거의 남지 않았을 때 일어났습니다."
     },
     {
-      "en": "Instead of panicking, I broke the problem down step by step.",
-      "ko": "당황하는 대신 문제를 단계별로 나누어 살펴보았습니다."
+     "label": "② 핵심 디테일 (해결: 우선순위 정리 & 빠른 협업)",
+     "keywords": [
+      "felt pressured",
+      "instead of panicking",
+      "most essential functions",
+      "decorative parts",
+      "on schedule"
+     ],
+     "text": "At first, everyone felt pressured because we couldn't finish every minor detail in time. Instead of panicking, I talked with my teammates to prioritize the most essential functions and simplified a few decorative parts so we could finish on schedule.",
+     "ko": "처음에는 사소한 디테일까지 전부 제시간에 끝낼 수 없어서 모두가 압박감을 느꼈습니다. 당황하는 대신 저는 팀원들과 상의해 가장 필수적인 기능의 우선순위를 정했고, 일정에 맞출 수 있도록 일부 장식적인 부분을 단순화했습니다."
     },
     {
-      "en": "I quickly communicated with everyone involved to adjust the schedule.",
-      "ko": "일정을 조율하기 위해 관련된 모든 사람과 신속하게 소통했습니다."
-    },
-    {
-      "en": "In the end, everything worked out smoothly, and I learned a valuable lesson.",
-      "ko": "결국 모든 일이 순조롭게 풀렸고, 값진 교훈을 얻었습니다."
+     "label": "③ 마무리 (결과와 교훈)",
+     "keywords": [
+      "right on time",
+      "quick teamwork",
+      "clear communication",
+      "under pressure"
+     ],
+     "text": "Thanks to quick teamwork and clear communication, we delivered the sample right on time, and it taught me how important prioritization is under pressure.",
+     "ko": "빠른 팀워크와 명확한 소통 덕분에 샘플을 제시간에 딱 맞춰 전달할 수 있었고, 압박감 속에서 우선순위를 정하는 것이 얼마나 중요한지 배웠습니다."
     }
-  ],
-  "combos": [
+   ]
+  },
+  {
+   "step": "Q2. 소통 오해나 계획 차질 해결 경험 (일상 겸용)",
+   "question": "Have you ever experienced a misunderstanding or a sudden change of plans? Tell me what happened.",
+   "questionKo": "오해가 생겼거나 계획이 갑자기 변경된 적이 있나요? 무슨 일이 있었는지 말씀해 주세요.",
+   "blocks": [
     {
-      "step": "Q1. 촉박한 마감/일정 변경 위기 극복 경험",
-      "question": "Tell me about a difficult situation or unexpected challenge you faced recently and how you overcame it.",
-      "questionKo": "최근에 직면했던 어려운 상황이나 예상치 못한 난관과 그것을 어떻게 극복했는지 말씀해 주세요.",
-      "blocks": [
-        {
-          "label": "① 도입 (상황: 갑작스러운 일정 앞당김)",
-          "keywords": [
-            "unexpected challenge",
-            "moved up by two days",
-            "review sample"
-          ],
-          "text": "A memorable challenge happened when a project schedule was suddenly moved up by two days, leaving us with very little time to prepare a physical review sample.",
-          "ko": "기억에 남는 난관은 프로젝트 일정이 갑자기 이틀이나 앞당겨져서 실물 검토 샘플을 준비할 시간이 거의 남지 않았을 때 일어났습니다."
-        },
-        {
-          "label": "② 핵심 디테일 (해결: 우선순위 정리 & 빠른 협업)",
-          "keywords": [
-            "prioritized key features",
-            "coordinated with teammates",
-            "focused on essentials"
-          ],
-          "text": "At first, everyone felt pressured because we couldn't finish every minor detail in time. Instead of panicking, I talked with my teammates to prioritize the most essential functions and simplified a few decorative parts so we could finish on schedule.",
-          "ko": "처음에는 사소한 디테일까지 전부 제시간에 끝낼 수 없어서 모두가 압박감을 느꼈습니다. 당황하는 대신 저는 팀원들과 상의해 가장 필수적인 기능의 우선순위를 정했고, 일정에 맞출 수 있도록 일부 장식적인 부분을 단순화했습니다."
-        },
-        {
-          "label": "③ 마무리 (결과와 교훈)",
-          "keywords": [
-            "delivered on time",
-            "clear communication",
-            "prioritization"
-          ],
-          "text": "Thanks to quick teamwork and clear communication, we delivered the sample right on time, and it taught me how important prioritization is under pressure.",
-          "ko": "빠른 팀워크와 명확한 소통 덕분에 샘플을 제시간에 딱 맞춰 전달할 수 있었고, 압박감 속에서 우선순위를 정하는 것이 얼마나 중요한지 배웠습니다."
-        }
-      ]
+     "label": "① 도입 (상황: 약속 시간/장소 혼선)",
+     "keywords": [
+      "a few months ago",
+      "funny mix-up",
+      "Saturday afternoon"
+     ],
+     "text": "A few months ago, a friend and I had a funny mix-up about where we were supposed to meet on a Saturday afternoon.",
+     "ko": "몇 달 전, 토요일 오후에 어디서 만나기로 했는지를 두고 친구와 저 사이에 재미있는 착오가 있었습니다."
     },
     {
-      "step": "Q2. 소통 오해나 계획 차질 해결 경험 (일상 겸용)",
-      "question": "Have you ever experienced a misunderstanding or a sudden change of plans? Tell me what happened.",
-      "questionKo": "오해가 생겼거나 계획이 갑자기 변경된 적이 있나요? 무슨 일이 있었는지 말씀해 주세요.",
-      "blocks": [
-        {
-          "label": "① 도입 (상황: 약속 시간/장소 혼선)",
-          "keywords": [
-            "mix-up in schedule",
-            "different locations",
-            "weekend meetup"
-          ],
-          "text": "A few months ago, a friend and I had a funny mix-up about where we were supposed to meet on a Saturday afternoon.",
-          "ko": "몇 달 전, 토요일 오후에 어디서 만나기로 했는지를 두고 친구와 저 사이에 재미있는 착오가 있었습니다."
-        },
-        {
-          "label": "② 핵심 디테일 (해결: 빠른 확인과 중간 지점 이동)",
-          "keywords": [
-            "called right away",
-            "halfway point",
-            "adjusted our plan"
-          ],
-          "text": "I arrived at a cafe near the station, only to find out he was waiting at another branch twenty minutes away. Instead of wasting time arguing over who misread the message, I called him right away, checked the map, and suggested meeting at a restaurant halfway between us.",
-          "ko": "저는 역 근처 카페에 도착했는데, 알고 보니 친구는 20분 떨어진 다른 지점에서 기다리고 있었습니다. 누가 메시지를 잘못 읽었는지 따지며 시간을 낭비하는 대신 바로 전화를 걸어 지도를 확인하고 우리 중간 지점에 있는 식당에서 만나자고 제안했습니다."
-        },
-        {
-          "label": "③ 마무리 (교훈)",
-          "keywords": [
-            "double-check details",
-            "flexible attitude"
-          ],
-          "text": "We ended up having a great dinner together, and since then, I always double-check exact addresses before heading out.",
-          "ko": "결국 함께 즐거운 저녁 식사를 했고, 그 이후로는 집을 나서기 전에 정확한 주소를 항상 두 번씩 확인합니다."
-        }
-      ]
+     "label": "② 핵심 디테일 (해결: 빠른 확인과 중간 지점 이동)",
+     "keywords": [
+      "another branch",
+      "wasting time arguing",
+      "called him right away",
+      "halfway between us"
+     ],
+     "text": "I arrived at a cafe near the station, only to find out he was waiting at another branch twenty minutes away. Instead of wasting time arguing over who misread the message, I called him right away, checked the map, and suggested meeting at a restaurant halfway between us.",
+     "ko": "저는 역 근처 카페에 도착했는데, 알고 보니 친구는 20분 떨어진 다른 지점에서 기다리고 있었습니다. 누가 메시지를 잘못 읽었는지 따지며 시간을 낭비하는 대신 바로 전화를 걸어 지도를 확인하고 우리 중간 지점에 있는 식당에서 만나자고 제안했습니다."
+    },
+    {
+     "label": "③ 마무리 (교훈)",
+     "keywords": [
+      "great dinner together",
+      "double-check exact addresses"
+     ],
+     "text": "We ended up having a great dinner together, and since then, I always double-check exact addresses before heading out.",
+     "ko": "결국 함께 즐거운 저녁 식사를 했고, 그 이후로는 집을 나서기 전에 정확한 주소를 항상 두 번씩 확인합니다."
     }
-  ]
+   ]
+  }
+ ]
 }

@@ -1,64 +1,141 @@
 {
-  "id": "t11_rp_alt",
-  "chapterId": "ch04",
-  "title": "RP 2단계: 일정 차질·제품 문제 대안 제시하기",
-  "strategy": "12번 롤플레이는 [상황 설명 + 진심 어린 사과 + 구체적인 대안 2가지 제시] 구조만 지키면 IM2+ 점수를 안정적으로 확보할 수 있습니다.",
-  "universalPhrases": [
+ "id": "t11_rp_alt",
+ "chapterId": "ch04",
+ "title": "RP 2단계: 일정 차질·제품 문제 대안 제시하기",
+ "strategy": "12번 롤플레이는 [상황 설명 + 진심 어린 사과 + 구체적인 대안 2가지 제시] 구조만 지키면 IM2+ 점수를 안정적으로 확보할 수 있습니다.",
+ "universalPhrases": [
+  {
+   "en": "I'm really sorry to tell you this, but something unexpected came up.",
+   "ko": "이런 말씀을 드려 정말 죄송하지만, 예상치 못한 일이 생겼습니다."
+  },
+  {
+   "en": "To make up for this inconvenience, I'd like to offer two options.",
+   "ko": "이 불편을 만회하기 위해 두 가지 대안을 제안하고 싶습니다."
+  },
+  {
+   "en": "Option one is..., and option two is...",
+   "ko": "첫 번째 선택지는 ~이고, 두 번째 선택지는 ~입니다."
+  },
+  {
+   "en": "Please let me know whichever works best for you.",
+   "ko": "어느 쪽이든 가장 편하신 방법을 알려주세요."
+  }
+ ],
+ "combos": [
+  {
+   "step": "Q1. 약속 취소/제품 문제 발생 및 대안 2가지 제시",
+   "question": "I'm sorry, there is a problem you need to resolve. You promised to help a friend or coworker with an important task today, but an urgent issue came up. Leave a message explaining the situation and offering two or three alternatives.",
+   "questionKo": "죄송하지만 해결해야 할 문제가 생겼습니다. 오늘 친구나 동료의 중요한 일을 도와주기로 약속했는데 급한 일이 생겼습니다. 상황을 설명하고 두세 가지 대안을 제시하는 메시지를 남겨주세요.",
+   "blocks": [
     {
-      "en": "I'm really sorry to tell you this, but something unexpected came up.",
-      "ko": "이런 말씀을 드려 정말 죄송하지만, 예상치 못한 일이 생겼습니다."
+     "label": "① 도입 (사과 및 불가피한 상황 설명)",
+     "keywords": [
+      "really sorry",
+      "last minute",
+      "urgent matter",
+      "scheduled time"
+     ],
+     "text": "Hi, it's me. I'm really sorry to call you at the last minute, but an urgent matter just came up at work, so I won't be able to meet you at our scheduled time today.",
+     "ko": "안녕, 나야. 임박해서 전화하게 되어 정말 미안한데, 방금 회사에 급한 일이 생겨서 오늘 우리가 약속한 시간에 못 만날 것 같아."
     },
     {
-      "en": "To make up for this inconvenience, I'd like to offer two options.",
-      "ko": "이 불편을 만회하기 위해 두 가지 대안을 제안하고 싶습니다."
+     "label": "② 핵심 디테일 (대안 1 + 대안 2 제시)",
+     "keywords": [
+      "counting on my help",
+      "two alternatives",
+      "tomorrow evening",
+      "treat you to dinner",
+      "online video call"
+     ],
+     "text": "I know you were counting on my help, so I'd like to suggest two alternatives. First, we could reschedule and meet tomorrow evening around six o'clock, and I'll treat you to dinner to make up for it. Second, if you need to finish it tonight, we can jump on a quick online video call after nine o'clock and go through it together.",
+     "ko": "네가 내 도움을 기대하고 있었다는 걸 알기 때문에 두 가지 대안을 제안하고 싶어. 첫째로 일정을 다시 잡아서 내일 저녁 6시쯤 만나는 건데, 미안한 마음을 담아 내가 저녁을 살게. 둘째로 만약 오늘 밤 안에 끝내야 한다면, 9시 이후에 온라인 화상 통화로 잠깐 연결해서 같이 살펴볼 수도 있어."
     },
     {
-      "en": "Option one is..., and option two is...",
-      "ko": "첫 번째 선택지는 ~이고, 두 번째 선택지는 ~입니다."
-    },
-    {
-      "en": "Please let me know whichever works best for you.",
-      "ko": "어느 쪽이든 가장 편하신 방법을 알려주세요."
+     "label": "③ 마무리 (선택 요청 및 재사과)",
+     "keywords": [
+      "apologize",
+      "sudden change",
+      "works best for you"
+     ],
+     "text": "Again, I truly apologize for the sudden change. Please text or call me back and let me know whichever option works best for you.",
+     "ko": "갑작스러운 변경에 대해 다시 한번 진심으로 사과할게. 문자나 전화로 어느 쪽이 가장 편한지 알려줘."
     }
-  ],
-  "combos": [
+   ]
+  },
+  {
+   "step": "Q2. 식당 예약 변경 — 대안 2가지 제시",
+   "question": "There is a problem with your dinner reservation for six people on Friday night, and you need to change your plan. Call the restaurant, explain the problem, and suggest two or three alternatives.",
+   "questionKo": "금요일 밤 6명 저녁 식사 예약에 문제가 생겨 계획을 바꿔야 합니다. 식당에 전화해서 문제를 설명하고 두세 가지 대안을 제시해 보세요.",
+   "blocks": [
     {
-      "step": "Q1. 약속 취소/제품 문제 발생 및 대안 2가지 제시",
-      "question": "I'm sorry, there is a problem you need to resolve. You promised to help a friend or coworker with an important task today, but an urgent issue came up. Leave a message explaining the situation and offering two or three alternatives.",
-      "questionKo": "죄송하지만 해결해야 할 문제가 생겼습니다. 오늘 친구나 동료의 중요한 일을 도와주기로 약속했는데 급한 일이 생겼습니다. 상황을 설명하고 두세 가지 대안을 제시하는 메시지를 남겨주세요.",
-      "blocks": [
-        {
-          "label": "① 도입 (사과 및 불가피한 상황 설명)",
-          "keywords": [
-            "really sorry",
-            "urgent matter came up",
-            "won't be able to make it"
-          ],
-          "text": "Hi, it's me. I'm really sorry to call you at the last minute, but an urgent matter just came up at work, so I won't be able to meet you at our scheduled time today.",
-          "ko": "안녕, 나야. 임박해서 전화하게 되어 정말 미안한데, 방금 회사에 급한 일이 생겨서 오늘 우리가 약속한 시간에 못 만날 것 같아."
-        },
-        {
-          "label": "② 핵심 디테일 (대안 1 + 대안 2 제시)",
-          "keywords": [
-            "first option",
-            "meet tomorrow evening",
-            "second option",
-            "online video call"
-          ],
-          "text": "I know you were counting on my help, so I'd like to suggest two alternatives. First, we could reschedule and meet tomorrow evening around six o'clock, and I'll treat you to dinner to make up for it. Second, if you need to finish it tonight, we can jump on a quick online video call after nine o'clock and go through it together.",
-          "ko": "네가 내 도움을 기대하고 있었다는 걸 알기 때문에 두 가지 대안을 제안하고 싶어. 첫째로 일정을 다시 잡아서 내일 저녁 6시쯤 만나는 건데, 미안한 마음을 담아 내가 저녁을 살게. 둘째로 만약 오늘 밤 안에 끝내야 한다면, 9시 이후에 온라인 화상 통화로 잠깐 연결해서 같이 살펴볼 수도 있어."
-        },
-        {
-          "label": "③ 마무리 (선택 요청 및 재사과)",
-          "keywords": [
-            "apologize again",
-            "let me know",
-            "works best"
-          ],
-          "text": "Again, I truly apologize for the sudden change. Please text or call me back and let me know whichever option works best for you.",
-          "ko": "갑작스러운 변경에 대해 다시 한번 진심으로 사과할게. 문자나 전화로 어느 쪽이 가장 편한지 알려줘."
-        }
-      ]
+     "label": "① 도입 (예약 확인 및 문제 설명)",
+     "keywords": [
+      "reservation for six",
+      "need to change",
+      "change the booking"
+     ],
+     "text": "Hi, I have a reservation for six people this Friday at seven, but unfortunately two of my friends can't come anymore, so I need to change the booking.",
+     "ko": "안녕하세요, 이번 금요일 7시에 6명으로 예약을 했는데, 안타깝게도 친구 두 명이 못 오게 되어 예약을 변경해야 합니다."
+    },
+    {
+     "label": "② 핵심 디테일 (사과 + 대안 2가지)",
+     "keywords": [
+      "short notice",
+      "two options",
+      "reduce the table",
+      "move the reservation"
+     ],
+     "text": "I'm sorry for the short notice. Here are two options. One option is to keep the same time but reduce the table to four people. Another option is to move the reservation to Saturday at the same time, if you have a table available.",
+     "ko": "갑작스럽게 연락드려 죄송합니다. 두 가지 방법이 있습니다. 하나는 시간은 그대로 두고 테이블을 4인으로 줄이는 것입니다. 다른 하나는 자리가 있다면 같은 시간으로 예약을 토요일로 옮기는 것입니다."
+    },
+    {
+     "label": "③ 마무리 (선택 요청 및 감사)",
+     "keywords": [
+      "easier for you",
+      "appreciate your flexibility"
+     ],
+     "text": "Which option would be easier for you? I'd really appreciate your flexibility. Thank you so much!",
+     "ko": "어느 쪽이 더 편하실까요? 유연하게 대응해 주시면 정말 감사하겠습니다. 감사합니다!"
     }
-  ]
+   ]
+  },
+  {
+   "step": "Q3. 온라인 주문 지연 — 해결책 2가지 제시",
+   "question": "You ordered a gift online for a friend's birthday, but it hasn't arrived and the party is tomorrow. Call customer service, explain the problem, and suggest two or three solutions.",
+   "questionKo": "친구 생일 선물을 온라인으로 주문했는데 아직 도착하지 않았고 파티는 내일입니다. 고객센터에 전화해서 문제를 설명하고 두세 가지 해결책을 제안해 보세요.",
+   "blocks": [
+    {
+     "label": "① 도입 (주문 문제 설명)",
+     "keywords": [
+      "calling about an order",
+      "still haven't received",
+      "friend's birthday party"
+     ],
+     "text": "Hi, I'm calling about an order I placed last week. It was supposed to arrive two days ago, but I still haven't received it, and my friend's birthday party is tomorrow.",
+     "ko": "안녕하세요, 지난주에 한 주문 때문에 전화드렸습니다. 이틀 전에 도착했어야 하는데 아직 받지 못했고, 친구의 생일 파티가 내일입니다."
+    },
+    {
+     "label": "② 핵심 디테일 (해결책 2가지)",
+     "keywords": [
+      "two solutions",
+      "express delivery",
+      "full refund",
+      "local store"
+     ],
+     "text": "I understand delays can happen, so I'd like to suggest two solutions. First, could you ship it today with express delivery at no extra cost? If that's not possible, I'd like to cancel the order and get a full refund so I can buy a gift at a local store.",
+     "ko": "배송이 지연될 수 있다는 건 이해하지만 두 가지 해결책을 제안하고 싶습니다. 첫째, 추가 비용 없이 오늘 특급 배송으로 보내주실 수 있나요? 그게 어렵다면 주문을 취소하고 전액 환불받아 동네 가게에서 선물을 사겠습니다."
+    },
+    {
+     "label": "③ 마무리 (확인 요청 및 감사)",
+     "keywords": [
+      "which option works",
+      "email me a confirmation",
+      "your understanding"
+     ],
+     "text": "Please let me know which option works for you. I'd appreciate it if you could email me a confirmation. Thanks for your understanding!",
+     "ko": "어느 쪽이 가능한지 알려주세요. 확인 메일도 보내주시면 감사하겠습니다. 이해해 주셔서 감사합니다!"
+    }
+   ]
+  }
+ ]
 }

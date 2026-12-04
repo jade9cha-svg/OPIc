@@ -1,135 +1,143 @@
 {
-  "id": "t07_travel",
-  "chapterId": "ch03",
-  "title": "기억에 남는 여행지 & 준비 과정",
-  "strategy": "국내여행·해외여행·휴가·출장 질문까지 하나로 묶어 쓰는 핵심 스토리입니다. '바다/자연 풍경 + 현지 음식 + 일정 조율' 3박자를 활용하세요.",
-  "universalPhrases": [
+ "id": "t07_travel",
+ "chapterId": "ch03",
+ "title": "기억에 남는 여행지 & 준비 과정",
+ "strategy": "국내여행·해외여행·휴가·출장 질문까지 하나로 묶어 쓰는 핵심 스토리입니다. '바다/자연 풍경 + 현지 음식 + 일정 조율' 3박자를 활용하세요.",
+ "universalPhrases": [
+  {
+   "en": "One of the most memorable trips I've ever taken was...",
+   "ko": "제가 다녀온 가장 기억에 남는 여행 중 하나는 ~였습니다."
+  },
+  {
+   "en": "Before leaving, I always check transportation and book accommodations in advance.",
+   "ko": "출발하기 전에 저는 항상 교통편을 확인하고 숙소를 미리 예약합니다."
+  },
+  {
+   "en": "The scenery was breathtaking, and the local food was unforgettable.",
+   "ko": "풍경이 숨이 멎을 듯 아름다웠고, 현지 음식도 잊을 수 없었습니다."
+  },
+  {
+   "en": "Traveling gives me a fresh perspective on life.",
+   "ko": "여행은 삶에 대한 새로운 시각을 갖게 해줍니다."
+  }
+ ],
+ "combos": [
+  {
+   "step": "Q1. 여행 준비 과정 & 선호하는 여행 스타일",
+   "question": "How do you usually prepare for a trip, and what kind of travel do you enjoy most?",
+   "questionKo": "보통 여행 준비를 어떻게 하시나요? 그리고 어떤 스타일의 여행을 가장 즐기시나요?",
+   "blocks": [
     {
-      "en": "One of the most memorable trips I've ever taken was...",
-      "ko": "제가 다녀온 가장 기억에 남는 여행 중 하나는 ~였습니다."
+     "label": "① 도입 (여행 스타일)",
+     "keywords": [
+      "relaxed pace",
+      "tourist spot",
+      "scenic coastal cities",
+      "local food"
+     ],
+     "text": "When I go on a trip, I prefer traveling at a relaxed pace rather than rushing from one tourist spot to another. I enjoy visiting scenic coastal cities or quiet nature spots where I can walk around and try local food.",
+     "ko": "여행을 갈 때 저는 여러 관광지를 서둘러 돌아다니기보다는 여유로운 속도로 여행하는 것을 선호합니다. 산책하며 현지 음식을 맛볼 수 있는 경치 좋은 해안 도시나 조용한 자연 명소를 방문하는 것을 즐깁니다."
     },
     {
-      "en": "Before leaving, I always check transportation and book accommodations in advance.",
-      "ko": "출발하기 전에 저는 항상 교통편을 확인하고 숙소를 미리 예약합니다."
+     "label": "② 핵심 디테일 (사전 준비 단계)",
+     "keywords": [
+      "train tickets and accommodation",
+      "couple of weeks in advance",
+      "well-reviewed restaurants",
+      "explore spontaneously"
+     ],
+     "text": "Before leaving, I usually book my train tickets and accommodation a couple of weeks in advance. Then, I save a few well-reviewed restaurants and cafes on my map app, while leaving plenty of open time so I can explore spontaneously.",
+     "ko": "출발하기 전에는 보통 몇 주 전에 기차표와 숙소를 미리 예약합니다. 그런 다음 지도 앱에 평점이 좋은 식당과 카페 몇 곳을 저장해 두고, 즉흥적으로 둘러볼 수 있도록 여유 시간을 충분히 비워 둡니다."
     },
     {
-      "en": "The scenery was breathtaking, and the local food was unforgettable.",
-      "ko": "풍경이 숨이 멎을 듯 아름다웠고, 현지 음식도 잊을 수 없었습니다."
-    },
-    {
-      "en": "Traveling gives me a fresh perspective on life.",
-      "ko": "여행은 삶에 대한 새로운 시각을 갖게 해줍니다."
+     "label": "③ 마무리 (준비 방식의 장점)",
+     "keywords": [
+      "loose plan",
+      "stress-free",
+      "enjoy the moment"
+     ],
+     "text": "Having a loose plan like this keeps the trip stress-free and lets me truly enjoy the moment.",
+     "ko": "이렇게 느슨한 계획을 세우면 여행 중 스트레스를 받지 않고 그 순간을 진정으로 즐길 수 있습니다."
     }
-  ],
-  "combos": [
+   ]
+  },
+  {
+   "step": "Q2. 가장 기억에 남는 여행지 묘사",
+   "question": "Tell me about one of the most memorable trips you have ever taken. Where did you go and what did you do?",
+   "questionKo": "지금까지 다녀온 가장 기억에 남는 여행 중 하나에 대해 말씀해 주세요. 어디로 갔고 무엇을 했나요?",
+   "blocks": [
     {
-      "step": "Q1. 여행 준비 과정 & 선호하는 여행 스타일",
-      "question": "How do you usually prepare for a trip, and what kind of travel do you enjoy most?",
-      "questionKo": "보통 여행 준비를 어떻게 하시나요? 그리고 어떤 스타일의 여행을 가장 즐기시나요?",
-      "blocks": [
-        {
-          "label": "① 도입 (여행 스타일)",
-          "keywords": [
-            "relaxed pace",
-            "scenic places",
-            "local food"
-          ],
-          "text": "When I go on a trip, I prefer traveling at a relaxed pace rather than rushing from one tourist spot to another. I enjoy visiting scenic coastal cities or quiet nature spots where I can walk around and try local food.",
-          "ko": "여행을 갈 때 저는 여러 관광지를 서둘러 돌아다니기보다는 여유로운 속도로 여행하는 것을 선호합니다. 산책하며 현지 음식을 맛볼 수 있는 경치 좋은 해안 도시나 조용한 자연 명소를 방문하는 것을 즐깁니다."
-        },
-        {
-          "label": "② 핵심 디테일 (사전 준비 단계)",
-          "keywords": [
-            "book tickets early",
-            "save spots on a map",
-            "leave free time"
-          ],
-          "text": "Before leaving, I usually book my train tickets and accommodation a couple of weeks in advance. Then, I save a few well-reviewed restaurants and cafes on my map app, while leaving plenty of open time so I can explore spontaneously.",
-          "ko": "출발하기 전에는 보통 몇 주 전에 기차표와 숙소를 미리 예약합니다. 그런 다음 지도 앱에 평점이 좋은 식당과 카페 몇 곳을 저장해 두고, 즉흥적으로 둘러볼 수 있도록 여유 시간을 충분히 비워 둡니다."
-        },
-        {
-          "label": "③ 마무리 (준비 방식의 장점)",
-          "keywords": [
-            "stress-free",
-            "flexible",
-            "enjoy the moment"
-          ],
-          "text": "Having a loose plan like this keeps the trip stress-free and lets me truly enjoy the moment.",
-          "ko": "이렇게 느슨한 계획을 세우면 여행 중 스트레스를 받지 않고 그 순간을 진정으로 즐길 수 있습니다."
-        }
-      ]
+     "label": "① 도입 (목적지와 동행)",
+     "keywords": [
+      "short getaway",
+      "coastal town",
+      "ocean views",
+      "fresh sea air"
+     ],
+     "text": "One of the most memorable trips I took was a short getaway to a coastal town with beautiful ocean views and fresh sea air.",
+     "ko": "가장 기억에 남는 여행 중 하나는 아름다운 바다 전망과 상쾌한 바닷바람이 있는 해안 마을로 떠났던 짧은 휴가였습니다."
     },
     {
-      "step": "Q2. 가장 기억에 남는 여행지 묘사",
-      "question": "Tell me about one of the most memorable trips you have ever taken. Where did you go and what did you do?",
-      "questionKo": "지금까지 다녀온 가장 기억에 남는 여행 중 하나에 대해 말씀해 주세요. 어디로 갔고 무엇을 했나요?",
-      "blocks": [
-        {
-          "label": "① 도입 (목적지와 동행)",
-          "keywords": [
-            "coastal trip",
-            "clear blue ocean",
-            "breathtaking view"
-          ],
-          "text": "One of the most memorable trips I took was a short getaway to a coastal town with beautiful ocean views and fresh sea air.",
-          "ko": "가장 기억에 남는 여행 중 하나는 아름다운 바다 전망과 상쾌한 바닷바람이 있는 해안 마을로 떠났던 짧은 휴가였습니다."
-        },
-        {
-          "label": "② 핵심 디테일 (보고 먹고 즐긴 경험)",
-          "keywords": [
-            "walked along the beach",
-            "seafood dinner",
-            "watched the sunset"
-          ],
-          "text": "During the day, I walked along the scenic coastal trail and took lots of photos of the cliffs and clear blue water. In the evening, I had a delicious local seafood dinner at a small harbor restaurant and watched the sunset turn the sky bright orange.",
-          "ko": "낮에는 경치 좋은 해안 산책로를 따라 걸으며 절벽과 맑고 푸른 바다 사진을 많이 찍었습니다. 저녁에는 작은 항구 식당에서 맛있는 현지 해산물 저녁 식사를 하고 하늘이 주황빛으로 물드는 일몰을 감상했습니다."
-        },
-        {
-          "label": "③ 마무리 (여행이 남긴 느낌)",
-          "keywords": [
-            "completely refreshed",
-            "unforgettable memories"
-          ],
-          "text": "Being away from the busy city noise made me feel completely refreshed, and I still look at those photos whenever I need a boost.",
-          "ko": "분주한 도시 소음에서 벗어나니 기분이 완전히 상쾌해졌고, 활력이 필요할 때마다 지금도 그때 찍은 사진들을 꺼내 보곤 합니다."
-        }
-      ]
+     "label": "② 핵심 디테일 (보고 먹고 즐긴 경험)",
+     "keywords": [
+      "coastal trail",
+      "clear blue water",
+      "seafood dinner",
+      "watched the sunset"
+     ],
+     "text": "During the day, I walked along the scenic coastal trail and took lots of photos of the cliffs and clear blue water. In the evening, I had a delicious local seafood dinner at a small harbor restaurant and watched the sunset turn the sky bright orange.",
+     "ko": "낮에는 경치 좋은 해안 산책로를 따라 걸으며 절벽과 맑고 푸른 바다 사진을 많이 찍었습니다. 저녁에는 작은 항구 식당에서 맛있는 현지 해산물 저녁 식사를 하고 하늘이 주황빛으로 물드는 일몰을 감상했습니다."
     },
     {
-      "step": "Q3. 여행 중 예상치 못한 변수와 대처",
-      "question": "Did anything unexpected happen during one of your trips? How did you handle it?",
-      "questionKo": "여행 중에 예상치 못한 일이 일어난 적이 있나요? 어떻게 대처하셨나요?",
-      "blocks": [
-        {
-          "label": "① 도입 (돌발 상황: 갑작스러운 비)",
-          "keywords": [
-            "sudden rainstorm",
-            "outdoor tour canceled",
-            "disappointed at first"
-          ],
-          "text": "During one trip, a sudden heavy rainstorm hit on our second morning, so the outdoor boat tour we had planned was canceled.",
-          "ko": "한 번은 여행 둘째 날 아침에 갑자기 폭우가 쏟아져서 계획했던 야외 보트 투어가 취소된 적이 있습니다."
-        },
-        {
-          "label": "② 핵심 디테일 (대안 전환: 실내 미술관 & 로컬 카페)",
-          "keywords": [
-            "checked local recommendations",
-            "art museum",
-            "cozy cafe"
-          ],
-          "text": "At first, we were a little disappointed, but we quickly searched online for indoor spots nearby. We ended up visiting a local modern art museum and spending the afternoon at a famous bakery cafe overlooking the rainy harbor.",
-          "ko": "처음에는 조금 실망했지만, 곧바로 근처 실내 명소를 온라인으로 검색했습니다. 결국 지역의 현대 미술관을 방문하고 비 내리는 항구가 내려다보이는 유명한 베이커리 카페에서 오후 시간을 보냈습니다."
-        },
-        {
-          "label": "③ 마무리 (긍정적 반전)",
-          "keywords": [
-            "turned out great",
-            "go with the flow"
-          ],
-          "text": "Surprisingly, that relaxed indoor afternoon became our favorite memory of the trip, teaching me to always go with the flow while traveling.",
-          "ko": "놀랍게도 그 여유로운 실내에서의 오후가 여행에서 가장 좋아하는 추억이 되었고, 여행할 때는 항상 상황에 유연하게 맞추는 법을 배우게 되었습니다."
-        }
-      ]
+     "label": "③ 마무리 (여행이 남긴 느낌)",
+     "keywords": [
+      "busy city noise",
+      "completely refreshed",
+      "need a boost"
+     ],
+     "text": "Being away from the busy city noise made me feel completely refreshed, and I still look at those photos whenever I need a boost.",
+     "ko": "분주한 도시 소음에서 벗어나니 기분이 완전히 상쾌해졌고, 활력이 필요할 때마다 지금도 그때 찍은 사진들을 꺼내 보곤 합니다."
     }
-  ]
+   ]
+  },
+  {
+   "step": "Q3. 여행 중 예상치 못한 변수와 대처",
+   "question": "Did anything unexpected happen during one of your trips? How did you handle it?",
+   "questionKo": "여행 중에 예상치 못한 일이 일어난 적이 있나요? 어떻게 대처하셨나요?",
+   "blocks": [
+    {
+     "label": "① 도입 (돌발 상황: 갑작스러운 비)",
+     "keywords": [
+      "sudden heavy rainstorm",
+      "second morning",
+      "boat tour",
+      "canceled"
+     ],
+     "text": "During one trip, a sudden heavy rainstorm hit on our second morning, so the outdoor boat tour we had planned was canceled.",
+     "ko": "한 번은 여행 둘째 날 아침에 갑자기 폭우가 쏟아져서 계획했던 야외 보트 투어가 취소된 적이 있습니다."
+    },
+    {
+     "label": "② 핵심 디테일 (대안 전환: 실내 미술관 & 로컬 카페)",
+     "keywords": [
+      "a little disappointed",
+      "indoor spots nearby",
+      "modern art museum",
+      "bakery cafe"
+     ],
+     "text": "At first, we were a little disappointed, but we quickly searched online for indoor spots nearby. We ended up visiting a local modern art museum and spending the afternoon at a famous bakery cafe overlooking the rainy harbor.",
+     "ko": "처음에는 조금 실망했지만, 곧바로 근처 실내 명소를 온라인으로 검색했습니다. 결국 지역의 현대 미술관을 방문하고 비 내리는 항구가 내려다보이는 유명한 베이커리 카페에서 오후 시간을 보냈습니다."
+    },
+    {
+     "label": "③ 마무리 (긍정적 반전)",
+     "keywords": [
+      "relaxed indoor afternoon",
+      "favorite memory",
+      "go with the flow"
+     ],
+     "text": "Surprisingly, that relaxed indoor afternoon became our favorite memory of the trip, teaching me to always go with the flow while traveling.",
+     "ko": "놀랍게도 그 여유로운 실내에서의 오후가 여행에서 가장 좋아하는 추억이 되었고, 여행할 때는 항상 상황에 유연하게 맞추는 법을 배우게 되었습니다."
+    }
+   ]
+  }
+ ]
 }

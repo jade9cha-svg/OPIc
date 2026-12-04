@@ -1,63 +1,140 @@
 {
-  "id": "t10_rp_ask",
-  "chapterId": "ch04",
-  "title": "RP 1단계: 예약·구매·이용 정보 문의하기",
-  "strategy": "11번 롤플레이는 상대방에게 질문 3~4개를 자연스럽게 던지는 것이 핵심입니다. [영업시간/일정 → 비용/할인 → 예약/준비물] 만능 질문 세트를 입에 붙여두세요.",
-  "universalPhrases": [
+ "id": "t10_rp_ask",
+ "chapterId": "ch04",
+ "title": "RP 1단계: 예약·구매·이용 정보 문의하기",
+ "strategy": "11번 롤플레이는 상대방에게 질문 3~4개를 자연스럽게 던지는 것이 핵심입니다. [영업시간/일정 → 비용/할인 → 예약/준비물] 만능 질문 세트를 입에 붙여두세요.",
+ "universalPhrases": [
+  {
+   "en": "Hi, I'm calling to ask a few quick questions about...",
+   "ko": "안녕하세요, ~에 대해 몇 가지 간단한 질문을 드리려고 전화했습니다."
+  },
+  {
+   "en": "First, could you tell me what your operating hours are?",
+   "ko": "먼저, 운영 시간이 어떻게 되는지 알려주시겠어요?"
+  },
+  {
+   "en": "Second, how much does it cost, and are there any discounts available?",
+   "ko": "둘째로, 비용은 얼마이고 이용 가능한 할인이 있나요?"
+  },
+  {
+   "en": "Lastly, do I need to make a reservation in advance?",
+   "ko": "마지막으로, 미리 예약을 해야 하나요?"
+  }
+ ],
+ "combos": [
+  {
+   "step": "Q1. 상점/시설/서비스 이용 문의 롤플레이",
+   "question": "I'd like to give you a situation and ask you to act it out. You want to visit a local fitness center or studio for the first time. Call the front desk and ask three or four questions to get the information you need.",
+   "questionKo": "상황을 하나 드릴 테니 연기해 보세요. 동네 피트니스 센터나 스튜디오에 처음 방문하려고 합니다. 안내 데스크에 전화해서 필요한 정보를 얻기 위해 서너 가지 질문을 해보세요.",
+   "blocks": [
     {
-      "en": "Hi, I'm calling to ask a few quick questions about...",
-      "ko": "안녕하세요, ~에 대해 몇 가지 간단한 질문을 드리려고 전화했습니다."
+     "label": "① 도입 (인사 및 전화 목적)",
+     "keywords": [
+      "calling to get some information",
+      "first time",
+      "few questions"
+     ],
+     "text": "Hello! I'm calling to get some information because I'm interested in visiting your place for the first time this week. Do you have a quick moment to answer a few questions?",
+     "ko": "안녕하세요! 이번 주에 그곳을 처음 방문해 보고 싶어서 몇 가지 정보를 얻으려고 전화드렸습니다. 잠시 몇 가지 질문에 답해주실 수 있을까요?"
     },
     {
-      "en": "First, could you tell me what your operating hours are?",
-      "ko": "먼저, 운영 시간이 어떻게 되는지 알려주시겠어요?"
+     "label": "② 핵심 디테일 (만능 질문 3종: 시간 · 가격 · 예약/준비물)",
+     "keywords": [
+      "operating hours",
+      "one-month pass",
+      "free trial session",
+      "reservation in advance"
+     ],
+     "text": "First, could you tell me what your operating hours are on weekdays and weekends? Second, how much does a one-month pass cost, and do you offer a free trial session for beginners? Finally, do I need to make a reservation in advance, and is there anything specific I should bring with me?",
+     "ko": "첫째, 평일과 주말 운영 시간이 어떻게 되는지 알려주시겠어요? 둘째, 1개월 이용권 가격은 얼마이고 초보자를 위한 무료 체험 세션도 제공하나요? 마지막으로 미리 예약을 해야 하는지, 그리고 특별히 챙겨가야 할 준비물이 있는지 궁금합니다."
     },
     {
-      "en": "Second, how much does it cost, and are there any discounts available?",
-      "ko": "둘째로, 비용은 얼마이고 이용 가능한 할인이 있나요?"
-    },
-    {
-      "en": "Lastly, do I need to make a reservation in advance?",
-      "ko": "마지막으로, 미리 예약을 해야 하나요?"
+     "label": "③ 마무리 (감사 인사)",
+     "keywords": [
+      "sounds great",
+      "stop by",
+      "later this week"
+     ],
+     "text": "That sounds great. Thank you so much for your help, and I'll probably stop by later this week!",
+     "ko": "정말 좋네요. 친절히 안내해 주셔서 정말 감사하고, 아마 이번 주 후반에 들르겠습니다!"
     }
-  ],
-  "combos": [
+   ]
+  },
+  {
+   "step": "Q2. 도서관/문화센터 이용 문의 롤플레이",
+   "question": "I'd like to give you a situation and ask you to act it out. You want to join a public library or community center near your home. Call and ask three or four questions to get the information you need.",
+   "questionKo": "상황을 하나 드릴 테니 연기해 보세요. 집 근처 공공도서관이나 문화센터에 가입하려고 합니다. 전화해서 필요한 정보를 얻기 위해 서너 가지 질문을 해보세요.",
+   "blocks": [
     {
-      "step": "Q1. 상점/시설/서비스 이용 문의 롤플레이",
-      "question": "I'd like to give you a situation and ask you to act it out. You want to visit a local fitness center or studio for the first time. Call the front desk and ask three or four questions to get the information you need.",
-      "questionKo": "상황을 하나 드릴 테니 연기해 보세요. 동네 피트니스 센터나 스튜디오에 처음 방문하려고 합니다. 안내 데스크에 전화해서 필요한 정보를 얻기 위해 서너 가지 질문을 해보세요.",
-      "blocks": [
-        {
-          "label": "① 도입 (인사 및 전화 목적)",
-          "keywords": [
-            "calling to get some information",
-            "first-time visitor"
-          ],
-          "text": "Hello! I'm calling to get some information because I'm interested in visiting your place for the first time this week. Do you have a quick moment to answer a few questions?",
-          "ko": "안녕하세요! 이번 주에 그곳을 처음 방문해 보고 싶어서 몇 가지 정보를 얻으려고 전화드렸습니다. 잠시 몇 가지 질문에 답해주실 수 있을까요?"
-        },
-        {
-          "label": "② 핵심 디테일 (만능 질문 3종: 시간 · 가격 · 예약/준비물)",
-          "keywords": [
-            "operating hours",
-            "membership fee",
-            "free trial",
-            "reservation in advance"
-          ],
-          "text": "First, could you tell me what your operating hours are on weekdays and weekends? Second, how much does a one-month pass cost, and do you offer a free trial session for beginners? Finally, do I need to make a reservation in advance, and is there anything specific I should bring with me?",
-          "ko": "첫째, 평일과 주말 운영 시간이 어떻게 되는지 알려주시겠어요? 둘째, 1개월 이용권 가격은 얼마이고 초보자를 위한 무료 체험 세션도 제공하나요? 마지막으로 미리 예약을 해야 하는지, 그리고 특별히 챙겨가야 할 준비물이 있는지 궁금합니다."
-        },
-        {
-          "label": "③ 마무리 (감사 인사)",
-          "keywords": [
-            "sounds great",
-            "visit soon",
-            "thank you"
-          ],
-          "text": "That sounds great. Thank you so much for your help, and I'll probably stop by later this week!",
-          "ko": "정말 좋네요. 친절히 안내해 주셔서 정말 감사하고, 아마 이번 주 후반에 들르겠습니다!"
-        }
-      ]
+     "label": "① 도입 (인사 및 가입 의사)",
+     "keywords": [
+      "calling about",
+      "membership card",
+      "few quick questions"
+     ],
+     "text": "Hi, thanks for picking up! I'm calling about your public library because I'd like to get a membership card. Could I ask you a few quick questions?",
+     "ko": "안녕하세요, 전화 받아주셔서 감사합니다! 공공도서관에 대해 문의드리려고 하는데, 회원증을 만들고 싶습니다. 몇 가지 간단한 질문을 드려도 될까요?"
+    },
+    {
+     "label": "② 핵심 디테일 (가입 조건 · 대출 규정 · 이용 시간)",
+     "keywords": [
+      "sign up",
+      "loan period",
+      "open on weekends",
+      "study area"
+     ],
+     "text": "First, what do I need to bring to sign up, and is there any registration fee? Second, how many books can I borrow at a time, and how long is the loan period? Lastly, are you open on weekends, and is there a quiet study area I can use?",
+     "ko": "먼저, 가입하려면 무엇을 가져가야 하고 등록비가 있나요? 둘째, 한 번에 몇 권까지 빌릴 수 있고 대출 기간은 얼마나 되나요? 마지막으로, 주말에도 문을 여나요? 그리고 조용히 공부할 수 있는 공간이 있나요?"
+    },
+    {
+     "label": "③ 마무리 (감사 인사)",
+     "keywords": [
+      "very helpful",
+      "stop by",
+      "my ID"
+     ],
+     "text": "That's very helpful. I'll stop by this Saturday with my ID. Thank you for your time!",
+     "ko": "정말 도움이 되었습니다. 이번 토요일에 신분증을 가지고 들르겠습니다. 시간 내주셔서 감사합니다!"
     }
-  ]
+   ]
+  },
+  {
+   "step": "Q3. 렌터카 이용 문의 롤플레이",
+   "question": "You are planning a weekend trip and want to rent a car. Call the rental company and ask three or four questions about renting a car.",
+   "questionKo": "주말 여행을 계획 중이고 차를 빌리려고 합니다. 렌터카 업체에 전화해서 차량 대여에 대해 서너 가지 질문을 해보세요.",
+   "blocks": [
+    {
+     "label": "① 도입 (인사 및 목적)",
+     "keywords": [
+      "planning a weekend trip",
+      "rent a car",
+      "minute to answer"
+     ],
+     "text": "Hello, I'm planning a weekend trip and I'd like to rent a car. Do you have a minute to answer a few questions?",
+     "ko": "안녕하세요, 주말 여행을 계획하고 있어서 차를 빌리고 싶습니다. 몇 가지 질문에 답해주실 시간이 있으신가요?"
+    },
+    {
+     "label": "② 핵심 디테일 (차량 · 요금/보험 · 서류/반납)",
+     "keywords": [
+      "compact cars available",
+      "daily rate",
+      "include insurance",
+      "return the car"
+     ],
+     "text": "First, do you have any compact cars available this Saturday? Second, how much is the daily rate, and does it include insurance? Finally, what documents do I need to bring, and where should I return the car?",
+     "ko": "먼저, 이번 토요일에 이용 가능한 소형차가 있나요? 둘째, 하루 요금은 얼마이고 보험이 포함되어 있나요? 마지막으로, 어떤 서류를 가져가야 하고 차는 어디로 반납하나요?"
+    },
+    {
+     "label": "③ 마무리 (예약 의사 및 감사)",
+     "keywords": [
+      "all I needed",
+      "make a reservation",
+      "thanks again"
+     ],
+     "text": "Great, that's all I needed to know. I'll make a reservation online tonight. Thanks again for your help!",
+     "ko": "좋아요, 제가 알고 싶었던 것은 이게 전부입니다. 오늘 밤에 온라인으로 예약하겠습니다. 도와주셔서 다시 한번 감사합니다!"
+    }
+   ]
+  }
+ ]
 }
