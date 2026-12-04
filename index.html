@@ -1394,7 +1394,7 @@
         state.mediaRecorder.onstop = () => {
           stream.getTracks().forEach(track => track.stop());
           if (state.recordedChunks.length > 0) {
-            const blob = new Blob(state.recordedChunks, { type: 'audio/webm' });
+            state.recordedMime = (state.mediaRecorder && state.mediaRecorder.mimeType) || 'audio/webm'; const blob = new Blob(state.recordedChunks, { type: state.recordedMime });
             if (state.recordedBlobUrl) URL.revokeObjectURL(state.recordedBlobUrl);
             state.recordedBlobUrl = URL.createObjectURL(blob);
             const player = document.getElementById('recordedAudioPlayer');
@@ -1629,7 +1629,7 @@ User transcript:
       const a = document.createElement('a');
       const dateStr = new Date().toISOString().slice(0, 10);
       a.href = state.recordedBlobUrl;
-      a.download = `OPIc_${state.currentTopicId || 'practice'}_${dateStr}.webm`;
+      a.download = `OPIc_${state.currentTopicId || 'practice'}_${dateStr}.${(state.recordedMime||'').includes('mp4')?'m4a':'webm'}`;
       a.click();
     }
 
@@ -1815,5 +1815,162 @@ User transcript:
       });
     });
   </script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const sp = t => t.match(/[^.!?]+[.!?]*\s*/g) || [t];
+  const st = document.createElement('style');
+  st.textContent = '.snt{border-radius:4px}.snt.on{background:#fde68a}.w{cursor:pointer}.w:hover{background:#e0e7ff;border-radius:3px}.sbtn{font-size:11px;margin-right:3px;cursor:pointer;color:#4f46e5}.answer-script-text{cursor:pointer}#dictPop{position:fixed;z-index:60;max-width:240px;background:#0f172a;color:#fff;border-radius:10px;padding:8px 10px;font-size:13px;display:none}#dictPop a{color:#a5b4fc;text-decoration:underline}.chip{display:inline-block;margin:2px;padding:1px 7px;border-radius:8px;font-size:11px;font-weight:700}.chip.h{background:#d1fae5;color:#065f46}.chip.m{background:#fee2e2;color:#991b1b}';
+  document.head.append(st);
+  const pop = document.createElement('div'); pop.id = 'dictPop'; document.body.append(pop);
+
+  /* ---- 탭 사전 ---- */
+  const G = `bridge:연결하다|feasibility:실현 가능성|laid-back:느긋한|recharge:재충전하다|fast-paced:빠르게 돌아가는|prototype:프로토타입|budget:예산|adjust:조정하다|priority:우선순위|align:맞추다|dynamic:역동적인|organized:체계적인|tight:빡빡한|deadline:마감|refine:다듬다|concept:콘셉트|narrow:좁히다|polish:다듬다|compact:아담한|storage:수납|scenery:풍경|transit:대중교통|unfamiliar:낯선|grocery:식료품|explore:탐색하다|unwind:긴장을 풀다|documentary:다큐멘터리|usability:사용성|flexible:유연한|intuitive:직관적인|notification:알림|glitch:오류|intentional:의도적인|urgent:긴급한|impulse:충동|hype:과대 선전|consistent:일관된|hearty:푸짐한|durability:내구성|spontaneous:즉흥적인|pace:속도|mild:온화한|refreshed:상쾌한|pivot:방향을 바꾸다|frustrating:답답한|stretch:스트레칭하다|jogger:조깅하는 사람|trail:산책로|conditioning:체력 단련|tricky:까다로운|constraint:제약|workable:실행 가능한|flustered:당황한|buffer:여유|availability:이용 가능 여부|price:가격|fee:요금|flexibility:융통성|reschedule:일정을 변경하다|upfront:미리|misunderstanding:오해|snag:문제|refund:환불|comparable:비슷한|slot:시간대|overview:개요|physical:실물의|exterior:외형|circuitry:회로|mechanical:기구의|manufacture:제조하다|bulky:부피가 큰|grip:손잡이|curved:곡선의|decorative:장식적인|essential:필수적인|hectic:정신없는|rewarding:보람 있는|brainstorming:브레인스토밍|inconvenience:불편|sample:샘플|residential:주거의|sanctuary:안식처|maintain:유지하다|tidy:정돈하다|brew:내리다|laundry:빨래|streaming:스트리밍|fascinating:흥미로운|persistence:끈기|hassle:번거로움|subtitle:자막|trial:체험|membership:회원권|operating:운영하는|reservation:예약|accommodation:숙소|breathtaking:숨이 멎는|cliff:절벽|harbor:항구|seafood:해산물|foliage:단풍|acoustic:어쿠스틱|breeze:산들바람|stamina:체력|steady:꾸준한|crisp:선선한|barista:바리스타|pastry:페이스트리|aroma:향|single-origin:싱글 오리진|cozy:아늑한|neighborhood:동네|disappointed:실망한|alternative:대안|apologize:사과하다|schedule:일정|equipment:장비|exchange:교환|representative:상담원|mix-up:착오|halfway:중간의|persuade:설득하다|freeze:멈추다|froze:멈췄다|sync:동기화|backup:백업|relief:안도|panic:당황하다|cloud:클라우드|effortlessly:손쉽게|dramatically:극적으로|startup:스타트업|collaborate:협업하다|engineer:엔지니어|environment:환경|rough:거친|draft:초안|honest:솔직한|improve:개선하다|quality:품질|detail:세부 사항|brisk:빠른|lawn:잔디밭|stream:개울|paved:포장된`
+    .split('|').reduce((o, p) => { const i = p.indexOf(':'); o[p.slice(0, i)] = p.slice(i + 1); return o; }, {});
+  const look = w => { w = w.toLowerCase().split(/[’']/)[0]; for (const k of [w, w.replace(/ies$/, 'y'), w.replace(/s$/, ''), w.replace(/es$/, ''), w.replace(/ed$/, ''), w.replace(/d$/, ''), w.replace(/ied$/, 'y'), w.replace(/ing$/, ''), w.replace(/ing$/, 'e'), w.replace(/ly$/, '')]) if (G[k]) return G[k]; return ''; };
+  document.addEventListener('click', e => {
+    const w = e.target.closest('.w'); pop.style.display = 'none';
+    if (!w || w.closest('.blur-script')) return;
+    const word = w.textContent; pop.innerHTML = '';
+    const b = document.createElement('b'); b.textContent = word;
+    const s = document.createElement('div'); s.textContent = look(word) || '내장 사전에 없는 단어예요.';
+    const a = document.createElement('a'); a.href = 'https://en.dict.naver.com/#/search?query=' + encodeURIComponent(word.split(/[’']/)[0]); a.target = '_blank'; a.rel = 'noopener'; a.textContent = '네이버 사전 ↗';
+    pop.append(b, s, a);
+    const r = w.getBoundingClientRect(); pop.style.left = Math.max(8, Math.min(r.left, innerWidth - 250)) + 'px'; pop.style.top = (r.bottom + 6) + 'px'; pop.style.display = 'block';
+  });
+  addEventListener('scroll', () => { pop.style.display = 'none'; }, { passive: true });
+
+  /* ---- TTS: 문장 단위 재생 + 하이라이트 ---- */
+  let tok = 0;
+  const hl = t => { document.querySelectorAll('.snt.on').forEach(e => e.classList.remove('on')); if (!t) return; const el = [...document.querySelectorAll('.snt')].find(e => e.dataset.s === t.trim()); if (el) el.classList.add('on'); };
+  AudioController.prototype.stop = function () { tok++; if ('speechSynthesis' in window) speechSynthesis.cancel(); this.currentUtterance = null; this.onEnd(); hl(); };
+  AudioController.prototype.playText = function (text, label = '오디오 재생 중') {
+    if (!text || !text.trim()) return; this.stop();
+    if (!('speechSynthesis' in window)) { this.onError('이 브라우저는 TTS를 지원하지 않습니다.'); return; }
+    const my = tok, self = this, parts = sp(text).map(s => s.trim()).filter(Boolean), vs = speechSynthesis.getVoices();
+    const v = vs.find(x => x.lang.startsWith('en-US') && /Natural|Google|Samantha/.test(x.name)) || vs.find(x => x.lang.startsWith('en'));
+    self.onStart(label);
+    const next = i => {
+      if (my !== tok) return;
+      if (i >= parts.length) { self.onEnd(); hl(); return; }
+      hl(parts[i]); const u = new SpeechSynthesisUtterance(parts[i]); u.lang = 'en-US'; u.rate = self.rate; if (v) u.voice = v;
+      u.onend = () => next(i + 1); u.onerror = () => { if (my === tok) { self.onEnd(); hl(); } }; speechSynthesis.speak(u);
+    };
+    next(0);
+  };
+  const say = t => new Promise(r => { audioEngine.stop(); const u = new SpeechSynthesisUtterance(t), vs = speechSynthesis.getVoices(); const v = vs.find(x => x.lang.startsWith('en')); u.lang = 'en-US'; if (v) u.voice = v; u.onend = u.onerror = () => r(); speechSynthesis.speak(u); });
+
+  /* ---- 4단계 가리기 사다리 ---- */
+  let LV = 0; const LB = ['전체 보기', '키워드만', '첫 글자 힌트', '완전 가림'];
+  function paint(p, text, lv, peek) {
+    p.classList.remove('blur-script'); p.textContent = '';
+    if (lv === 3 && !peek) { p.textContent = '🙈 가려짐 — 눌러서 잠깐 보기'; return; }
+    if (lv === 2 && !peek) { p.textContent = text.replace(/[A-Za-z’']+/g, w => w.length < 3 ? w : w[0] + '_'.repeat(w.length - 1)); return; }
+    sp(text).forEach(s => {
+      const sn = document.createElement('span'); sn.className = 'snt'; sn.dataset.s = s.trim();
+      const b = document.createElement('span'); b.className = 'sbtn'; b.textContent = '▶'; b.title = '이 문장 듣기(쉐도잉)';
+      b.onclick = e => { e.stopPropagation(); audioEngine.playText(s.trim(), '문장 쉐도잉'); }; sn.append(b);
+      s.split(/([A-Za-z]+(?:[’'][A-Za-z]+)?)/).forEach(x => { if (/^[A-Za-z]/.test(x)) { const w = document.createElement('span'); w.className = 'w'; w.textContent = x; sn.append(w); } else sn.append(x); });
+      p.append(sn);
+    });
+    if (lv === 1 && !peek) p.classList.add('blur-script');
+  }
+  window.syncKeywordBlurUI = () => {};
+  const old = $('toggleKeywordOnlyBtn'); old.style.display = 'none';
+  const lb = document.createElement('button'); lb.type = 'button'; lb.className = 'px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-semibold text-xs transition cursor-pointer';
+  const showLv = () => { lb.textContent = `🪜 가리기 ${LV}/3 · ${LB[LV]}`; };
+  lb.onclick = () => { LV = (LV + 1) % 4; showLv(); document.querySelectorAll('.answer-script-text').forEach(p => { p._pk = false; paint(p, p._t, LV, false); }); showToast(LV ? `🪜 ${LB[LV]} — 본문을 눌러 잠깐 확인할 수 있어요` : '👀 전체 보기'); };
+  showLv();
+  const mb = document.createElement('button'); mb.type = 'button'; mb.className = 'px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs transition cursor-pointer'; mb.textContent = '🎯 실전 모의';
+  old.after(lb, mb);
+
+  /* ---- 키워드 커버율 ---- */
+  const ST = new Set('a an the to of and or in on at for with my i it is are was be that this as by from your our we you his her their so but if'.split(' '));
+  const stem = w => { const s = w.replace(/'s$/, '').replace(/(ing|ed|es|s|ly)$/, ''); return s.length >= 3 ? s : w; };
+  function cov(raw, c) {
+    const T = new Set((raw.toLowerCase().match(/[a-z0-9]+/g) || []).map(stem)); let h = 0, n = 0;
+    const blocks = c.blocks.map(b => { const hit = [], miss = []; (b.keywords || []).forEach(k => { const t = (k.toLowerCase().match(/[a-z0-9]+/g) || []).filter(w => !ST.has(w)); const m = t.filter(w => T.has(stem(w))).length; (!t.length || m / t.length >= 0.6 ? hit : miss).push(k); }); h += hit.length; n += hit.length + miss.length; return { label: b.label, hit, miss }; });
+    return { blocks, h, n, rate: n ? h / n : 0 };
+  }
+  const box = document.createElement('div'); box.className = 'p-3 rounded-xl bg-amber-50 border border-amber-200 space-y-2';
+  box.innerHTML = '<div class="flex flex-wrap items-center gap-2"><select id="covSel" class="text-xs border border-amber-300 rounded-lg px-2 py-1 bg-white"></select><button id="covBtn" type="button" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold cursor-pointer">🔑 키워드 커버율 체크</button></div><div id="covRes" class="text-xs"></div>';
+  $('autoCheckBtn').parentElement.insertAdjacentElement('beforebegin', box);
+  function draw(r) {
+    const o = $('covRes'); o.textContent = '';
+    const h = document.createElement('div'); h.className = 'font-bold text-slate-800'; h.textContent = `커버율 ${r.h}/${r.n} (${Math.round(r.rate * 100)}%) — 초록은 사용, 빨강은 빠뜨린 키워드`; o.append(h);
+    r.blocks.forEach(b => { const d = document.createElement('div'); d.className = 'mt-1'; const t = document.createElement('div'); t.className = 'text-slate-600'; t.textContent = b.label; d.append(t); [[b.hit, 'h'], [b.miss, 'm']].forEach(([arr, c]) => arr.forEach(k => { const s = document.createElement('span'); s.className = 'chip ' + c; s.textContent = k; d.append(s); })); o.append(d); });
+  }
+  function runCov(mode) {
+    const td = window.__T; if (!td) return; const raw = $('transcriptTextarea').value;
+    if (!raw.trim()) { if (!mode) showToast('먼저 말하거나 텍스트를 입력해 주세요.', 'error'); return; }
+    const rs = td.combos.map(c => cov(raw, c));
+    if (mode !== 2) { let b = 0; rs.forEach((r, i) => { if (r.rate > rs[b].rate) b = i; }); $('covSel').value = b; }
+    draw(rs[+$('covSel').value]);
+  }
+  $('covBtn').onclick = () => runCov(0); $('covSel').onchange = () => runCov(2);
+
+  /* ---- 렌더 연동 ---- */
+  const rcb = window.renderComboBlocks;
+  window.renderComboBlocks = function (td) {
+    rcb(td); window.__T = td; state.keywordOnlyMode = false;
+    const ps = [...document.querySelectorAll('.answer-script-text')]; let k = 0;
+    td.combos.forEach(c => c.blocks.forEach(b => {
+      const p = ps[k++]; if (!p) return; p._t = b.text; p._pk = false;
+      p.onclick = e => { if (!LV || (e.target.closest('.w') && p._pk)) return; p._pk = !p._pk; paint(p, p._t, LV, p._pk); };
+      paint(p, b.text, LV, false);
+    }));
+    $('covSel').innerHTML = td.combos.map((c, i) => `<option value="${i}">Q${i + 1}. ${String(c.step).replace(/^Q\d+\.\s*/, '').slice(0, 26)}</option>`).join('');
+    $('covRes').textContent = '';
+  };
+
+  /* ---- 자동 검토 보정 ---- */
+  const dro = window.displayReviewOutput;
+  window.displayReviewOutput = function (b, f, c, ai) {
+    if (!ai) {
+      try {
+        const raw = $('transcriptTextarea').value, td = window.__T, cb = td && td.combos[+$('covSel').value || 0];
+        const words = (raw.match(/\S+/g) || []).length;
+        if (state.recSeconds > 5) f = f.concat(`🗣️ 말하기 속도 약 ${Math.round(words / (state.recSeconds / 60))}WPM (실전 목표는 110~140WPM 안팎)`);
+        if (cb) {
+          const r = cov(raw, cb); f = f.concat(`🔑 모범답안 키워드 사용 ${r.h}/${r.n}개 (${Math.round(r.rate * 100)}%)`);
+          if (/(tell me about a (time|situation|project|trip)|recently|memorable|have you ever|experience)/i.test(cb.question)) {
+            const bad = raw.split(/(?<=[.!?])\s+/).filter(s => /\b(I|we) (go|do|make|have|get|take|am|can|like|use|try|spend|feel)\b/i.test(s) && !/\b(went|was|were|had|did|made|got|took|saw|felt|used|\w+ed)\b/i.test(s));
+            if (bad.length) f = f.concat(`⏰ 과거 경험 질문인데 현재형으로 보이는 문장 ${bad.length}개: "${bad[0].slice(0, 60)}"`);
+          }
+        }
+      } catch (e) { }
+    }
+    dro(b, f, c, ai); runCov(1);
+  };
+
+  /* ---- 실전 모의 ---- */
+  let M = null;
+  mb.onclick = async () => {
+    const td = window.__T; if (!td || M) return; audioEngine.stop();
+    const ov = document.createElement('div'); ov.className = 'fixed inset-0 z-50 bg-slate-950/80 flex items-center justify-center p-4';
+    ov.innerHTML = '<div class="bg-white rounded-2xl p-6 max-w-lg w-full space-y-3 text-center"><div id="mHead" class="text-xs font-bold text-indigo-600"></div><p id="mQ" class="text-base font-bold text-slate-900"></p><div id="mT" class="text-4xl font-mono font-bold"></div><div id="mPh" class="text-sm text-slate-600"></div><div class="flex gap-2 justify-center"><button id="mNext" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold">다음 ▶</button><button id="mStop" class="px-4 py-2 rounded-xl bg-slate-200 text-sm font-bold">중단</button></div><div id="mRes" class="text-left text-sm space-y-2 max-h-64 overflow-y-auto"></div></div>';
+    document.body.append(ov); const q = id => ov.querySelector('#' + id), m = M = { cancel: false, skip: null };
+    const close = () => { m.cancel = true; audioEngine.stop(); if (state.isRecording) stopRecording(); ov.remove(); M = null; };
+    q('mStop').onclick = close; q('mNext').onclick = () => m.skip && m.skip();
+    const wait = (sec, label) => new Promise(r => { let s = sec; q('mPh').textContent = label; q('mT').textContent = s; const fin = () => { clearInterval(iv); m.skip = null; r(); }; const iv = setInterval(() => { s--; q('mT').textContent = Math.max(s, 0); if (s <= 0 || m.cancel) fin(); }, 1000); m.skip = fin; });
+    const ta = $('transcriptTextarea'), res = [];
+    for (let i = 0; i < td.combos.length; i++) {
+      const c = td.combos[i]; q('mHead').textContent = `Question ${i + 1} / ${td.combos.length}`; q('mQ').textContent = ''; q('mT').textContent = ''; q('mPh').textContent = '🔊 질문을 듣는 중...'; q('mNext').style.display = 'none';
+      await say(`Question ${i + 1}. ${c.question}`); if (m.cancel) return;
+      q('mQ').textContent = c.question; q('mNext').style.display = ''; q('mNext').textContent = '바로 녹음 ▶';
+      await wait(15, '⏳ 준비 시간'); if (m.cancel) return;
+      ta.value = ''; state.finalTranscript = ''; await startRecording();
+      if (!state.isRecording) { close(); return; }
+      q('mNext').textContent = '답변 끝 ■'; await wait(90, '🔴 녹음 중 (최대 90초)'); if (m.cancel) return;
+      stopRecording(); await new Promise(r => setTimeout(r, 900));
+      res.push({ q: c.question, a: ta.value.trim(), cv: cov(ta.value, c) });
+    }
+    if (m.cancel) return;
+    q('mHead').textContent = '모의 종료'; q('mQ').textContent = ''; q('mT').textContent = ''; q('mPh').textContent = '내 답변과 키워드 커버율 (전체가 발화 텍스트 칸에도 들어갔어요)'; q('mNext').style.display = 'none'; q('mStop').textContent = '닫기';
+    res.forEach((r, i) => { const d = document.createElement('div'); d.className = 'p-3 rounded-xl bg-slate-50 border border-slate-200'; const t = document.createElement('b'); t.textContent = `Q${i + 1}. ${r.q} — 키워드 ${r.cv.h}/${r.cv.n}`; const a = document.createElement('p'); a.textContent = r.a || '(인식된 텍스트 없음)'; d.append(t, a); q('mRes').append(d); });
+    ta.value = res.map((r, i) => `[Q${i + 1}] ${r.a}`).join('\n\n');
+  };
+})();
+</script>
 </body>
 </html>
