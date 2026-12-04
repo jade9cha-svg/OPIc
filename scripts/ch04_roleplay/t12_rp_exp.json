@@ -4,15 +4,28 @@
   "title": "RP 3단계: 비슷한 문제 겪었던 과거 경험 말하기",
   "strategy": "13번 문항은 방금 12번에서 다룬 상황(예약 착오, 약속 변경, 물건 문제)과 연결된 과거 경험을 묻습니다. Ch3의 문제해결 스토리와 뼈대를 공유해 부담을 절반으로 줄이세요.",
   "universalPhrases": [
-    "Actually, that reminds me of a similar situation I experienced last year.",
-    "There was a mix-up with my reservation / schedule.",
-    "I contacted the staff right away to explain the issue.",
-    "Fortunately, they offered a quick solution, and everything ended well."
+    {
+      "en": "Actually, that reminds me of a similar situation I experienced last year.",
+      "ko": "사실, 그걸 보니 작년에 제가 겪었던 비슷한 상황이 떠오르네요."
+    },
+    {
+      "en": "There was a mix-up with my reservation / schedule.",
+      "ko": "제 예약 / 일정에 착오가 있었습니다."
+    },
+    {
+      "en": "I contacted the staff right away to explain the issue.",
+      "ko": "저는 문제를 설명하기 위해 즉시 직원에게 연락했습니다."
+    },
+    {
+      "en": "Fortunately, they offered a quick solution, and everything ended well.",
+      "ko": "다행히 그쪽에서 빠른 해결책을 제시해 주어서 모든 것이 잘 마무리되었습니다."
+    }
   ],
   "combos": [
     {
       "step": "Q1. 예약/일정/구매 문제 해결 경험",
       "question": "Have you ever experienced a situation where a reservation, appointment, or purchase went wrong? Tell me what happened and how it was resolved.",
+      "questionKo": "예약, 약속, 또는 구매가 잘못되었던 상황을 겪어본 적이 있나요? 무슨 일이 있었고 어떻게 해결되었는지 말씀해 주세요.",
       "blocks": [
         {
           "label": "① 도입 (과거 시점 및 문제 발생)",
@@ -21,7 +34,8 @@
             "ordered an item online",
             "wrong size arrived"
           ],
-          "text": "Actually, that reminds me of a similar situation I experienced last year when I ordered a piece of equipment online for a weekend trip."
+          "text": "Actually, that reminds me of a similar situation I experienced last year when I ordered a piece of equipment online for a weekend trip.",
+          "ko": "사실, 그걸 보니 작년에 주말여행을 위해 온라인으로 장비를 주문했을 때 겪었던 비슷한 상황이 떠오릅니다."
         },
         {
           "label": "② 핵심 디테일 (빠른 연락 및 해결 과정)",
@@ -30,7 +44,8 @@
             "sent photos",
             "same-day exchange"
           ],
-          "text": "When the package arrived two days before my trip, I realized they had shipped the wrong model by mistake. I immediately contacted customer service, explained my travel schedule, and sent them a quick photo of the box. Thankfully, the representative apologized and arranged a fast exchange so the right item arrived the very next afternoon."
+          "text": "When the package arrived two days before my trip, I realized they had shipped the wrong model by mistake. I immediately contacted customer service, explained my travel schedule, and sent them a quick photo of the box. Thankfully, the representative apologized and arranged a fast exchange so the right item arrived the very next afternoon.",
+          "ko": "여행 이틀 전에 택배가 도착했을 때, 업체에서 실수로 잘못된 모델을 보냈다는 것을 알게 되었습니다. 저는 즉시 고객센터에 연락해 제 여행 일정을 설명하고 상자 사진을 빠르게 찍어 보냈습니다. 다행히 상담원이 사과하며 빠른 교환을 처리해 주어서 바로 다음 날 오후에 올바른 제품이 도착했습니다."
         },
         {
           "label": "③ 마무리 (교훈 및 정리)",
@@ -39,7 +54,8 @@
             "polite communication",
             "big help"
           ],
-          "text": "It worked out smoothly in the end, and it taught me to always open packages right away and communicate politely when solving problems."
+          "text": "It worked out smoothly in the end, and it taught me to always open packages right away and communicate politely when solving problems.",
+          "ko": "결국 순조롭게 해결되었고, 문제를 해결할 때는 항상 택배를 즉시 열어 확인하고 정중하게 소통해야 한다는 교훈을 얻었습니다."
         }
       ]
     }

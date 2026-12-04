@@ -4,15 +4,28 @@
   "title": "동네 공원 산책 & 가벼운 야외 운동",
   "strategy": "공원 가기, 걷기/조깅, 건강 관리, 과거와 현재의 운동 습관 비교까지 한 번에 해결되는 만능 야외 활동 세트입니다.",
   "universalPhrases": [
-    "Walking in the park is the easiest way for me to stay active.",
-    "I usually go there in the early evening when the air is cool.",
-    "In the past, I barely exercised, but now I make it a regular habit.",
-    "Fresh air and light exercise clear my mind right away."
+    {
+      "en": "Walking in the park is the easiest way for me to stay active.",
+      "ko": "공원 산책은 제가 활동량을 유지하는 가장 쉬운 방법입니다."
+    },
+    {
+      "en": "I usually go there in the early evening when the air is cool.",
+      "ko": "저는 보통 공기가 선선한 이른 저녁에 그곳에 갑니다."
+    },
+    {
+      "en": "In the past, I barely exercised, but now I make it a regular habit.",
+      "ko": "과거에는 운동을 거의 하지 않았지만, 지금은 규칙적인 습관으로 삼고 있습니다."
+    },
+    {
+      "en": "Fresh air and light exercise clear my mind right away.",
+      "ko": "신선한 공기와 가벼운 운동은 제 머릿속을 즉시 맑게 해줍니다."
+    }
   ],
   "combos": [
     {
       "step": "Q1. 자주 가는 공원 묘사 & 하는 활동",
       "question": "Tell me about a park you like to visit. What does it look like and what do you usually do there?",
+      "questionKo": "자주 가는 공원에 대해 말씀해 주세요. 어떻게 생겼고 그곳에서 주로 무엇을 하시나요?",
       "blocks": [
         {
           "label": "① 도입 (공원 위치와 풍경)",
@@ -21,7 +34,8 @@
             "tall trees",
             "paved walking track"
           ],
-          "text": "There is a lovely public park about ten minutes on foot from my house that I visit several times a week. It has a wide paved walking track lined with tall trees, green lawns, and a small stream running through the middle."
+          "text": "There is a lovely public park about ten minutes on foot from my house that I visit several times a week. It has a wide paved walking track lined with tall trees, green lawns, and a small stream running through the middle.",
+          "ko": "집에서 걸어서 약 10분 거리에 일주일에 몇 번씩 찾는 아담하고 좋은 공원이 있습니다. 키 큰 나무들이 늘어선 넓은 포장 산책로와 푸른 잔디밭이 있고, 공원 한가운데로 작은 시냇물이 흐릅니다."
         },
         {
           "label": "② 핵심 디테일 (산책 루틴과 주변 풍경)",
@@ -31,7 +45,8 @@
             "listen to music",
             "families and joggers"
           ],
-          "text": "I usually go there around sunset when the weather cools down. I put on my earphones, listen to calm music or a podcast, and take a brisk walk for about forty minutes while seeing families walking their dogs and neighbors jogging."
+          "text": "I usually go there around sunset when the weather cools down. I put on my earphones, listen to calm music or a podcast, and take a brisk walk for about forty minutes while seeing families walking their dogs and neighbors jogging.",
+          "ko": "저는 주로 날씨가 선선해지는 해 질 녘 무렵에 그곳에 갑니다. 이어폰을 끼고 잔잔한 음악이나 팟캐스트를 들으면서, 반려견을 산책시키는 가족들과 조깅하는 이웃들을 보며 40분 정도 빠르게 걷습니다."
         },
         {
           "label": "③ 마무리 (건강·기분 효과)",
@@ -40,13 +55,15 @@
             "clear my mind",
             "sleep better"
           ],
-          "text": "After sitting in front of a computer all day, stretching my legs outdoors helps me clear my mind and sleep much better at night."
+          "text": "After sitting in front of a computer all day, stretching my legs outdoors helps me clear my mind and sleep much better at night.",
+          "ko": "하루 종일 컴퓨터 앞에 앉아 있다가 야외에서 다리를 쭉 펴고 걸으면 머리가 맑아지고 밤에 잠도 훨씬 잘 옵니다."
         }
       ]
     },
     {
       "step": "Q2. 과거와 현재의 운동/야외활동 습관 비교",
       "question": "How have your exercise or outdoor habits changed compared to when you were younger?",
+      "questionKo": "어렸을 때와 비교했을 때 운동이나 야외 활동 습관이 어떻게 변했나요?",
       "blocks": [
         {
           "label": "① 도입 (과거: 불규칙하고 실내 위주)",
@@ -55,7 +72,8 @@
             "stayed up late",
             "rarely exercised"
           ],
-          "text": "My habits have changed quite a bit compared to my college and graduate school days. Back then, I often stayed up late working on assignments and rarely made time for regular exercise."
+          "text": "My habits have changed quite a bit compared to my college and graduate school days. Back then, I often stayed up late working on assignments and rarely made time for regular exercise.",
+          "ko": "대학과 대학원 시절과 비교하면 제 습관이 꽤 많이 바뀌었습니다. 그 당시에는 과제 작업을 하느라 밤을 새우는 일이 잦았고 규칙적으로 운동할 시간을 거의 내지 못했습니다."
         },
         {
           "label": "② 핵심 디테일 (현재: 꾸준한 걷기와 컨디션 관리)",
@@ -64,7 +82,8 @@
             "consistent walking",
             "energy levels"
           ],
-          "text": "Over the past few years, I realized how important steady physical activity is for maintaining energy and focus. Instead of doing intense workouts that are hard to keep up, I switched to consistent daily walking and light stretching."
+          "text": "Over the past few years, I realized how important steady physical activity is for maintaining energy and focus. Instead of doing intense workouts that are hard to keep up, I switched to consistent daily walking and light stretching.",
+          "ko": "지난 몇 년 동안 에너지와 집중력을 유지하는 데 꾸준한 신체 활동이 얼마나 중요한지 깨달았습니다. 계속하기 힘든 격렬한 운동 대신, 매일 꾸준히 걷기와 가벼운 스트레칭을 하는 것으로 바꿨습니다."
         },
         {
           "label": "③ 마무리 (변화 체감)",
@@ -72,13 +91,15 @@
             "stamina improved",
             "feel much lighter"
           ],
-          "text": "Even though it's a simple change, my stamina has noticeably improved and I feel much healthier overall."
+          "text": "Even though it's a simple change, my stamina has noticeably improved and I feel much healthier overall.",
+          "ko": "단순한 변화이지만 체력이 눈에 띄게 좋아졌고 전반적으로 훨씬 더 건강해진 기분이 듭니다."
         }
       ]
     },
     {
       "step": "Q3. 야외 활동 중 기억에 남는 에피소드",
       "question": "Tell me about a memorable experience you had while exercising or spending time outdoors.",
+      "questionKo": "운동을 하거나 야외에서 시간을 보내면서 겪었던 기억에 남는 경험에 대해 말씀해 주세요.",
       "blocks": [
         {
           "label": "① 도입 (계절 변화와 산책)",
@@ -87,7 +108,8 @@
             "colorful leaves",
             "crisp weather"
           ],
-          "text": "Last autumn, I went for my usual evening walk in the park on a crisp, clear weekend afternoon."
+          "text": "Last autumn, I went for my usual evening walk in the park on a crisp, clear weekend afternoon.",
+          "ko": "지난가을, 선선하고 맑은 주말 오후에 평소처럼 공원으로 저녁 산책을 나갔습니다."
         },
         {
           "label": "② 핵심 디테일 (인상 깊었던 순간)",
@@ -96,7 +118,8 @@
             "small outdoor concert",
             "peaceful vibe"
           ],
-          "text": "The trees had just turned bright red and yellow, making the whole trail look like a painting. Near the central plaza, a local acoustic band was playing soft music, so I sat on a bench for twenty minutes just enjoying the breeze and the live performance."
+          "text": "The trees had just turned bright red and yellow, making the whole trail look like a painting. Near the central plaza, a local acoustic band was playing soft music, so I sat on a bench for twenty minutes just enjoying the breeze and the live performance.",
+          "ko": "나무들이 막 선명한 빨간색과 노란색으로 물들어서 산책로 전체가 한 폭의 그림 같았습니다. 중앙 광장 근처에서는 지역 어쿠스틱 밴드가 부드러운 음악을 연주하고 있어서 벤치에 20분 동안 앉아 산들바람과 라이브 공연을 즐겼습니다."
         },
         {
           "label": "③ 마무리 (감상)",
@@ -104,7 +127,8 @@
             "unexpected treat",
             "appreciate nature"
           ],
-          "text": "It was a wonderful, unexpected treat right in my own neighborhood and reminded me to enjoy simple outdoor moments."
+          "text": "It was a wonderful, unexpected treat right in my own neighborhood and reminded me to enjoy simple outdoor moments.",
+          "ko": "우리 동네 한복판에서 만난 멋지고 뜻밖의 선물이었고, 소박한 야외의 순간들을 즐겨야겠다는 생각을 다시금 하게 해주었습니다."
         }
       ]
     }

@@ -4,15 +4,28 @@
   "title": "집에서 OTT & 유튜브 영상 시청하기",
   "strategy": "영화 보기, TV 시청, 집에서 휴식하기 등 수많은 서베이 주제를 한 번에 방어하는 만능 주제입니다. '거실 소파 + 태블릿/TV + 다큐/리뷰 영상' 패턴을 활용하세요.",
   "universalPhrases": [
-    "Instead of going to a crowded theater, I prefer watching content at home.",
-    "I usually browse YouTube or streaming platforms before going to bed.",
-    "It helps me take my mind off work and relieve stress.",
-    "I recently watched a really engaging series that kept me hooked."
+    {
+      "en": "Instead of going to a crowded theater, I prefer watching content at home.",
+      "ko": "붐비는 영화관에 가는 대신, 저는 집에서 콘텐츠를 보는 것을 선호합니다."
+    },
+    {
+      "en": "I usually browse YouTube or streaming platforms before going to bed.",
+      "ko": "저는 보통 잠자리에 들기 전에 유튜브나 스트리밍 플랫폼을 둘러봅니다."
+    },
+    {
+      "en": "It helps me take my mind off work and relieve stress.",
+      "ko": "그것은 업무 생각을 떨쳐내고 스트레스를 해소하는 데 도움이 됩니다."
+    },
+    {
+      "en": "I recently watched a really engaging series that kept me hooked.",
+      "ko": "저는 최근에 저를 푹 빠지게 만든 정말 흥미진진한 시리즈를 보았습니다."
+    }
   ],
   "combos": [
     {
       "step": "Q1. 평소 즐겨 보는 영상 콘텐츠 & 시청 습관",
       "question": "What kind of movies or videos do you like to watch, and how do you usually watch them?",
+      "questionKo": "어떤 종류의 영화나 영상을 즐겨 보시나요? 그리고 주로 어떤 방식으로 시청하시나요?",
       "blocks": [
         {
           "label": "① 도입 (선호 방식과 장르)",
@@ -21,7 +34,8 @@
             "YouTube",
             "documentaries and tech reviews"
           ],
-          "text": "These days, I mostly enjoy watching videos on YouTube and popular streaming platforms rather than regular TV channels. I'm especially drawn to short documentaries, travel vlogs, and product review videos."
+          "text": "These days, I mostly enjoy watching videos on YouTube and popular streaming platforms rather than regular TV channels. I'm especially drawn to short documentaries, travel vlogs, and product review videos.",
+          "ko": "요즘 저는 일반 TV 채널보다는 유튜브나 인기 스트리밍 플랫폼에서 영상을 보는 것을 주로 즐깁니다. 특히 짧은 다큐멘터리, 여행 브이로그, 그리고 제품 리뷰 영상에 끌립니다."
         },
         {
           "label": "② 핵심 디테일 (시청 환경과 이유)",
@@ -30,7 +44,8 @@
             "pause anytime",
             "learn something new"
           ],
-          "text": "I usually watch them on my tablet or laptop while sitting comfortably on my sofa at night. What I love about online streaming is that I can pause anytime and pick up right where I left off, and I often pick up interesting ideas or useful tips from the videos."
+          "text": "I usually watch them on my tablet or laptop while sitting comfortably on my sofa at night. What I love about online streaming is that I can pause anytime and pick up right where I left off, and I often pick up interesting ideas or useful tips from the videos.",
+          "ko": "보통 밤에 소파에 편안히 앉아 태블릿이나 노트북으로 시청합니다. 온라인 스트리밍의 좋은 점은 언제든 일시 정지했다가 멈춘 부분부터 바로 이어 볼 수 있다는 것이고, 영상에서 흥미로운 아이디어나 유용한 팁을 자주 얻곤 합니다."
         },
         {
           "label": "③ 마무리 (스트레스 해소)",
@@ -39,13 +54,15 @@
             "entertaining",
             "daily habit"
           ],
-          "text": "It has become a really relaxing daily habit that helps me relieve stress before going to sleep."
+          "text": "It has become a really relaxing daily habit that helps me relieve stress before going to sleep.",
+          "ko": "이것은 잠들기 전 스트레스를 해소하는 데 도움을 주는 아주 편안한 일상의 습관이 되었습니다."
         }
       ]
     },
     {
       "step": "Q2. 영화관 관람 vs 집에서 스트리밍 비교",
       "question": "Do you prefer going to a movie theater or watching movies at home? Explain why.",
+      "questionKo": "영화관에 가는 것과 집에서 영화를 보는 것 중 어느 쪽을 더 선호하시나요? 이유를 설명해 주세요.",
       "blocks": [
         {
           "label": "① 도입 (명확한 선호 선택)",
@@ -54,7 +71,8 @@
             "comfort of my home",
             "save time and money"
           ],
-          "text": "While movie theaters have great sound systems, I definitely prefer watching movies in the comfort of my own home."
+          "text": "While movie theaters have great sound systems, I definitely prefer watching movies in the comfort of my own home.",
+          "ko": "영화관이 훌륭한 음향 시스템을 갖추고 있긴 하지만, 저는 제 집의 편안함 속에서 영화를 보는 것을 훨씬 더 선호합니다."
         },
         {
           "label": "② 핵심 디테일 (집 시청의 장점 2가지)",
@@ -63,7 +81,8 @@
             "flexible schedule",
             "favorite snacks"
           ],
-          "text": "First of all, I don't have to deal with noisy crowds, parking hassles, or fixed showtimes. At home, I can wear comfortable clothes, grab my favorite snacks, and adjust the volume or subtitles whenever I want."
+          "text": "First of all, I don't have to deal with noisy crowds, parking hassles, or fixed showtimes. At home, I can wear comfortable clothes, grab my favorite snacks, and adjust the volume or subtitles whenever I want.",
+          "ko": "우선 시끄러운 인파나 주차의 번거로움, 정해진 상영 시간에 신경 쓸 필요가 없습니다. 집에서는 편한 옷을 입고 좋아하는 간식을 챙겨 먹으며 언제든 볼륨이나 자막을 조절할 수 있습니다."
         },
         {
           "label": "③ 마무리 (예외 인정으로 자연스러움 추가)",
@@ -72,13 +91,15 @@
             "special occasions",
             "overall convenience"
           ],
-          "text": "Of course, I still visit the theater once in a while for big action movies, but for everyday enjoyment, staying home is much more convenient."
+          "text": "Of course, I still visit the theater once in a while for big action movies, but for everyday enjoyment, staying home is much more convenient.",
+          "ko": "물론 블록버스터 액션 영화를 볼 때는 가끔 영화관을 찾기도 하지만, 일상적인 즐거움을 위해서는 집에 머무는 것이 훨씬 편리합니다."
         }
       ]
     },
     {
       "step": "Q3. 최근 기억에 남는 영상/영화 경험",
       "question": "Tell me about a memorable movie or video you watched recently. What was it about and why did you like it?",
+      "questionKo": "최근에 본 기억에 남는 영화나 영상에 대해 말씀해 주세요. 어떤 내용이었고 왜 마음에 들었나요?",
       "blocks": [
         {
           "label": "① 도입 (시청 시점과 제목/주제)",
@@ -87,7 +108,8 @@
             "documentary series",
             "creative design"
           ],
-          "text": "Last weekend, I came across a fascinating documentary series on a streaming platform about how everyday objects are created and improved over time."
+          "text": "Last weekend, I came across a fascinating documentary series on a streaming platform about how everyday objects are created and improved over time.",
+          "ko": "지난 주말에 스트리밍 플랫폼에서 일상 속 물건들이 어떻게 만들어지고 시간이 지나며 개선되는지에 관한 흥미로운 다큐멘터리 시리즈를 우연히 보게 되었습니다."
         },
         {
           "label": "② 핵심 디테일 (인상 깊었던 내용)",
@@ -96,7 +118,8 @@
             "trial and error",
             "kept me hooked"
           ],
-          "text": "The episode showed behind-the-scenes interviews with creators who went through dozens of failures before finding a simple solution. Watching their trial-and-error process kept me hooked from start to finish because I could relate to their persistence."
+          "text": "The episode showed behind-the-scenes interviews with creators who went through dozens of failures before finding a simple solution. Watching their trial-and-error process kept me hooked from start to finish because I could relate to their persistence.",
+          "ko": "그 에피소드에서는 단순한 해결책을 찾기 전까지 수십 번의 실패를 겪은 창작자들의 비하인드 인터뷰를 보여주었습니다. 그들의 끈기에 공감할 수 있었기 때문에 시행착오 과정을 지켜보는 내내 처음부터 끝까지 푹 빠져들었습니다."
         },
         {
           "label": "③ 마무리 (감상 및 여운)",
@@ -105,7 +128,8 @@
             "recommended it",
             "worth watching"
           ],
-          "text": "I ended up finishing the whole season in two days, and it gave me a lot of fresh inspiration for my own daily life."
+          "text": "I ended up finishing the whole season in two days, and it gave me a lot of fresh inspiration for my own daily life.",
+          "ko": "결국 이틀 만에 시즌 전체를 다 보게 되었고, 제 일상에도 많은 신선한 영감을 주었습니다."
         }
       ]
     }

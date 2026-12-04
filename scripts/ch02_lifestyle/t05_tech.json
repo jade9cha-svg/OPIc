@@ -4,15 +4,28 @@
   "title": "스마트폰 & 유용한 앱 일상 활용",
   "strategy": "IT 기기, 인터넷, 최신 기술, 과거와 현재 비교 문제에 모두 대응하는 효자 주제입니다. '지도/메모/AI 번역 앱' 같은 구체적인 기능을 예로 들면 자연스럽게 길어집니다.",
   "universalPhrases": [
-    "My smartphone is practically an essential tool for my daily routine.",
-    "Compared to ten years ago, everything has become much faster and smarter.",
-    "I rely heavily on note-taking and navigation apps.",
-    "Technology saves me a tremendous amount of time every day."
+    {
+      "en": "My smartphone is practically an essential tool for my daily routine.",
+      "ko": "제 스마트폰은 사실상 제 일상 루틴에 필수적인 도구입니다."
+    },
+    {
+      "en": "Compared to ten years ago, everything has become much faster and smarter.",
+      "ko": "10년 전과 비교하면 모든 것이 훨씬 더 빠르고 스마트해졌습니다."
+    },
+    {
+      "en": "I rely heavily on note-taking and navigation apps.",
+      "ko": "저는 메모 앱과 내비게이션 앱에 크게 의존합니다."
+    },
+    {
+      "en": "Technology saves me a tremendous amount of time every day.",
+      "ko": "기술은 매일 엄청난 양의 시간을 절약해 줍니다."
+    }
   ],
   "combos": [
     {
       "step": "Q1. 평소 자주 쓰는 기기와 앱 묘사",
       "question": "What kind of technology or devices do you use most often in your daily life?",
+      "questionKo": "일상생활에서 가장 자주 사용하는 기술이나 기기는 어떤 것들인가요?",
       "blocks": [
         {
           "label": "① 도입 (스마트폰과 노트북 중심)",
@@ -21,7 +34,8 @@
             "essential tools",
             "stay organized"
           ],
-          "text": "Out of all the devices I own, my smartphone and laptop are definitely the two tools I rely on the most every single day. They help me stay organized both at work and in my personal life."
+          "text": "Out of all the devices I own, my smartphone and laptop are definitely the two tools I rely on the most every single day. They help me stay organized both at work and in my personal life.",
+          "ko": "제가 가진 모든 기기 중에서 스마트폰과 노트북은 매일 가장 많이 의지하는 두 가지 도구임이 분명합니다. 이 기기들은 업무와 개인 생활 모두에서 체계적으로 일상을 관리하도록 도와줍니다."
         },
         {
           "label": "② 핵심 디테일 (자주 쓰는 앱 3가지)",
@@ -30,7 +44,8 @@
             "map navigation",
             "translation tools"
           ],
-          "text": "On my phone, I constantly use cloud note-taking apps to jot down sudden ideas and manage my daily to-do list. Whenever I travel somewhere new, map and transit apps guide me step by step, and language apps help me quickly check English expressions on the go."
+          "text": "On my phone, I constantly use cloud note-taking apps to jot down sudden ideas and manage my daily to-do list. Whenever I travel somewhere new, map and transit apps guide me step by step, and language apps help me quickly check English expressions on the go.",
+          "ko": "휴대폰에서는 문득 떠오른 아이디어를 적고 일일 할 일 목록을 관리하기 위해 클라우드 메모 앱을 끊임없이 사용합니다. 새로운 곳으로 이동할 때마다 지도와 대중교통 앱이 단계별로 길을 안내해 주고, 어학 앱은 이동 중에도 영어 표현을 빠르게 확인하도록 도와줍니다."
         },
         {
           "label": "③ 마무리 (의존도와 장점)",
@@ -38,13 +53,15 @@
             "all-in-one assistant",
             "smooth and efficient"
           ],
-          "text": "Having all of these functions inside one compact device makes my daily schedule much smoother and more efficient."
+          "text": "Having all of these functions inside one compact device makes my daily schedule much smoother and more efficient.",
+          "ko": "이 모든 기능이 하나의 작은 기기 안에 들어 있어서 제 하루 일정이 훨씬 매끄럽고 효율적으로 돌아갑니다."
         }
       ]
     },
     {
       "step": "Q2. 과거와 현재의 기술 변화 비교",
       "question": "How has the way people use technology changed compared to the past?",
+      "questionKo": "과거와 비교했을 때 사람들이 기술을 사용하는 방식이 어떻게 변했나요?",
       "blocks": [
         {
           "label": "① 도입 (과거와 현재의 큰 차이)",
@@ -53,7 +70,8 @@
             "separate devices",
             "connected in real time"
           ],
-          "text": "Compared to ten or fifteen years ago, the way we use technology has changed dramatically. In the past, people had to carry separate devices like cameras, MP3 players, and paper maps."
+          "text": "Compared to ten or fifteen years ago, the way we use technology has changed dramatically. In the past, people had to carry separate devices like cameras, MP3 players, and paper maps.",
+          "ko": "10년이나 15년 전과 비교하면 우리가 기술을 사용하는 방식은 극적으로 변했습니다. 과거에는 카메라, MP3 플레이어, 종이 지도처럼 별도의 기기들을 들고 다녀야 했습니다."
         },
         {
           "label": "② 핵심 디테일 (클라우드 & AI 편의성)",
@@ -62,7 +80,8 @@
             "cloud storage",
             "instant access"
           ],
-          "text": "Now, a single smartphone handles all of those tasks effortlessly. Even better, with cloud storage and smart apps, I can start writing a note on my laptop at home and immediately view or edit it on my phone while riding the subway."
+          "text": "Now, a single smartphone handles all of those tasks effortlessly. Even better, with cloud storage and smart apps, I can start writing a note on my laptop at home and immediately view or edit it on my phone while riding the subway.",
+          "ko": "이제는 스마트폰 하나가 그 모든 작업을 손쉽게 처리합니다. 더욱 좋은 점은 클라우드 저장소와 스마트 앱 덕분에 집에서 노트북으로 작성하던 메모를 지하철을 타고 이동하면서 휴대폰으로 즉시 확인하고 수정할 수 있다는 것입니다."
         },
         {
           "label": "③ 마무리 (긍정적 평가)",
@@ -71,13 +90,15 @@
             "connected",
             "hard to imagine"
           ],
-          "text": "Overall, technology has made life far more connected, and it's hard to imagine going back to the old way of doing things."
+          "text": "Overall, technology has made life far more connected, and it's hard to imagine going back to the old way of doing things.",
+          "ko": "전반적으로 기술은 삶을 훨씬 더 긴밀하게 연결해 주었고, 예전 방식으로 돌아가는 것은 상상하기 어렵습니다."
         }
       ]
     },
     {
       "step": "Q3. 기기/앱 오류 발생 및 해결 경험",
       "question": "Tell me about a time when you had a problem with a device or an app. How did you solve it?",
+      "questionKo": "기기나 앱에 문제가 생겼던 경험에 대해 말씀해 주세요. 어떻게 해결하셨나요?",
       "blocks": [
         {
           "label": "① 도입 (문제 발생 상황)",
@@ -86,7 +107,8 @@
             "laptop froze",
             "important presentation"
           ],
-          "text": "A few months ago, I ran into a frustrating issue when my laptop suddenly froze right before an online meeting."
+          "text": "A few months ago, I ran into a frustrating issue when my laptop suddenly froze right before an online meeting.",
+          "ko": "몇 달 전, 온라인 회의 직전에 제 노트북이 갑자기 멈춰버리는 당황스러운 문제를 겪었습니다."
         },
         {
           "label": "② 핵심 디테일 (대처 과정: 재부팅 + 모바일 백업 활용)",
@@ -95,7 +117,8 @@
             "cloud backup",
             "switched to my tablet"
           ],
-          "text": "At first, I panicked for a second because the screen wouldn't respond at all. Fortunately, I stayed calm and remembered that my files were automatically backed up in the cloud. While my laptop was restarting, I quickly logged into the meeting using my tablet and opened the presentation without any delay."
+          "text": "At first, I panicked for a second because the screen wouldn't respond at all. Fortunately, I stayed calm and remembered that my files were automatically backed up in the cloud. While my laptop was restarting, I quickly logged into the meeting using my tablet and opened the presentation without any delay.",
+          "ko": "처음에는 화면이 전혀 반응하지 않아서 잠깐 당황했습니다. 다행히 침착함을 유지하며 제 파일들이 클라우드에 자동으로 백업되어 있다는 사실을 떠올렸습니다. 노트북이 재부팅되는 동안 태블릿을 이용해 회의에 빠르게 접속했고 지체 없이 발표 자료를 열 수 있었습니다."
         },
         {
           "label": "③ 마무리 (교훈)",
@@ -104,7 +127,8 @@
             "cloud sync",
             "huge relief"
           ],
-          "text": "It was a huge relief, and since then, I always make sure my important files are synced across multiple devices."
+          "text": "It was a huge relief, and since then, I always make sure my important files are synced across multiple devices.",
+          "ko": "정말 큰 안도감이 들었고, 그 이후로는 중요한 파일들이 항상 여러 기기 간에 동기화되어 있는지 꼭 확인합니다."
         }
       ]
     }

@@ -4,15 +4,28 @@
   "title": "자기소개 & 전공/커리어 한눈에 말하기",
   "strategy": "1번 자기소개는 채점 비중이 낮지만 긴장을 풀고 전체 말하기 톤을 잡는 핵심 문항입니다. 전공(디자인공학) → 직무(제품 디자이너 & 초기 스타트업 경험) → 여가 순으로 담백하게 45~55초 분량을 채우세요.",
   "universalPhrases": [
-    "To give you a quick overview of myself,",
-    "I majored in Design Engineering in college and graduate school.",
-    "I have worked as a product designer and also joined an early-stage startup.",
-    "When I'm off work, I try to recharge my energy by..."
+    {
+      "en": "To give you a quick overview of myself,",
+      "ko": "제 소개를 간단히 요약해서 말씀드리자면,"
+    },
+    {
+      "en": "I majored in Design Engineering in college and graduate school.",
+      "ko": "저는 대학과 대학원에서 디자인공학을 전공했습니다."
+    },
+    {
+      "en": "I have worked as a product designer and also joined an early-stage startup.",
+      "ko": "저는 제품 디자이너로 일해 왔고 초기 스타트업에도 참여한 경험이 있습니다."
+    },
+    {
+      "en": "When I'm off work, I try to recharge my energy by...",
+      "ko": "퇴근 후에는 ~하면서 에너지를 재충전하려고 합니다."
+    }
   ],
   "combos": [
     {
       "step": "Q1. 자기소개 (Self-Introduction)",
       "question": "Let's start the interview now. Tell me a little bit about yourself, such as your background, work, and what you like to do in your free time.",
+      "questionKo": "이제 인터뷰를 시작하겠습니다. 본인의 배경, 직업, 그리고 여가 시간에 무엇을 하는지 간단히 자기소개를 해주세요.",
       "blocks": [
         {
           "label": "① 도입 (인사 + 거주지/전공)",
@@ -21,7 +34,8 @@
             "Design Engineering",
             "bachelor's and master's"
           ],
-          "text": "Hi! I'm glad to be here today. To give you a quick overview of myself, I currently live in Gunpo, a quiet city right next to Seoul. In college and graduate school, I majored in Design Engineering, where I learned how to combine user-friendly design with practical technology."
+          "text": "Hi! I'm glad to be here today. To give you a quick overview of myself, I currently live in Gunpo, a quiet city right next to Seoul. In college and graduate school, I majored in Design Engineering, where I learned how to combine user-friendly design with practical technology.",
+          "ko": "안녕하세요! 오늘 이 자리에 함께하게 되어 반갑습니다. 제 소개를 간단히 드리자면, 저는 현재 서울 바로 옆의 조용한 도시인 군포에 살고 있습니다. 대학과 대학원에서는 디자인공학을 전공하며 사용자 친화적인 디자인과 실용적인 기술을 결합하는 방법을 배웠습니다."
         },
         {
           "label": "② 핵심 디테일 (제품 디자이너 + 초기 스타트업 경험)",
@@ -31,7 +45,8 @@
             "collaborate with engineers",
             "user experience"
           ],
-          "text": "After finishing my studies, I built my career as a product designer. I have worked on shaping physical products and user interfaces so that everyday devices are easier and more comfortable to use. Along the way, I also had the chance to join an early-stage startup as a founding team member, which taught me how to communicate closely with engineers and solve problems quickly."
+          "text": "After finishing my studies, I built my career as a product designer. I have worked on shaping physical products and user interfaces so that everyday devices are easier and more comfortable to use. Along the way, I also had the chance to join an early-stage startup as a founding team member, which taught me how to communicate closely with engineers and solve problems quickly.",
+          "ko": "학업을 마친 후에는 제품 디자이너로서 커리어를 쌓아왔습니다. 일상 기기들을 더 쉽고 편안하게 사용할 수 있도록 제품의 외형과 사용자 인터페이스를 다듬는 작업을 해왔습니다. 그 과정에서 초기 스타트업의 창립 멤버로 참여할 기회도 얻었는데, 이를 통해 엔지니어들과 긴밀히 소통하고 문제를 빠르게 해결하는 법을 배웠습니다."
         },
         {
           "label": "③ 마무리 (여가 루틴 연결)",
@@ -40,7 +55,8 @@
             "watch videos",
             "recharge my batteries"
           ],
-          "text": "Outside of work, I enjoy keeping my routine simple. I usually take a walk in a nearby park or watch interesting videos on YouTube to unwind. That's pretty much who I am, and I'm ready for your questions."
+          "text": "Outside of work, I enjoy keeping my routine simple. I usually take a walk in a nearby park or watch interesting videos on YouTube to unwind. That's pretty much who I am, and I'm ready for your questions.",
+          "ko": "업무 외 시간에는 일상을 단순하게 유지하는 것을 좋아합니다. 주로 근처 공원을 산책하거나 유튜브에서 흥미로운 영상을 보며 긴장을 풉니다. 이것이 저에 대한 대략적인 소개이며, 이제 질문에 답할 준비가 되었습니다."
         }
       ]
     }

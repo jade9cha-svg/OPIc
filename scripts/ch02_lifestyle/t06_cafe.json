@@ -4,15 +4,28 @@
   "title": "단골 카페 방문 & 가벼운 쇼핑 루틴",
   "strategy": "카페, 외식, 쇼핑, 주말 여가 주제를 한 번에 커버하는 실용 템플릿입니다. '조용한 동네 카페에서 아이스 아메리카노 마시며 생각 정리' 스토리는 어디에나 잘 붙습니다.",
   "universalPhrases": [
-    "There is a cozy local cafe near my place that I visit regularly.",
-    "I love the calm atmosphere and the aroma of freshly brewed coffee.",
-    "I usually order an iced Americano and sit by the window.",
-    "It gives me a nice change of scenery from staying indoors all day."
+    {
+      "en": "There is a cozy local cafe near my place that I visit regularly.",
+      "ko": "집 근처에 제가 정기적으로 방문하는 아늑한 동네 카페가 있습니다."
+    },
+    {
+      "en": "I love the calm atmosphere and the aroma of freshly brewed coffee.",
+      "ko": "저는 차분한 분위기와 갓 내린 커피 향을 좋아합니다."
+    },
+    {
+      "en": "I usually order an iced Americano and sit by the window.",
+      "ko": "저는 주로 아이스 아메리카노를 주문해서 창가에 앉습니다."
+    },
+    {
+      "en": "It gives me a nice change of scenery from staying indoors all day.",
+      "ko": "그것은 하루 종일 실내에 머무는 것에서 벗어나 기분 좋은 분위기 전환을 해줍니다."
+    }
   ],
   "combos": [
     {
       "step": "Q1. 자주 가는 카페 묘사하기",
       "question": "Tell me about a cafe or restaurant you like to visit. Where is it and what does it look like?",
+      "questionKo": "자주 방문하는 카페나 음식점에 대해 말씀해 주세요. 어디에 있고 어떤 모습인가요?",
       "blocks": [
         {
           "label": "① 도입 (위치와 첫인상)",
@@ -21,7 +34,8 @@
             "warm wooden interior",
             "calm music"
           ],
-          "text": "There is a cozy neighborhood cafe just a five-minute walk from my apartment that I visit almost every weekend. As soon as you step inside, you notice the warm wooden interior, soft lighting, and calm background music."
+          "text": "There is a cozy neighborhood cafe just a five-minute walk from my apartment that I visit almost every weekend. As soon as you step inside, you notice the warm wooden interior, soft lighting, and calm background music.",
+          "ko": "제 아파트에서 걸어서 불과 5분 거리에 거의 매주 주말마다 들르는 아늑한 동네 카페가 있습니다. 안으로 들어서자마자 따뜻한 원목 인테리어와 은은한 조명, 차분한 배경 음악이 눈에 들어옵니다."
         },
         {
           "label": "② 핵심 디테일 (메뉴와 좌석 분위기)",
@@ -31,7 +45,8 @@
             "window seats",
             "not too noisy"
           ],
-          "text": "It's not a huge franchise store, so it never feels overly crowded or noisy. I usually order an iced Americano along with a simple pastry and grab a seat near the window where I can watch people walking by."
+          "text": "It's not a huge franchise store, so it never feels overly crowded or noisy. I usually order an iced Americano along with a simple pastry and grab a seat near the window where I can watch people walking by.",
+          "ko": "대형 프랜차이즈 매장이 아니라서 지나치게 붐비거나 시끄러운 느낌이 전혀 없습니다. 저는 보통 간단한 페이스트리와 함께 아이스 아메리카노를 주문하고, 지나가는 사람들을 구경할 수 있는 창가 근처 자리에 앉습니다."
         },
         {
           "label": "③ 마무리 (단골이 된 이유)",
@@ -40,13 +55,15 @@
             "change of scenery",
             "clear my head"
           ],
-          "text": "The staff are always friendly, and spending an hour there gives me a wonderful change of scenery to clear my head."
+          "text": "The staff are always friendly, and spending an hour there gives me a wonderful change of scenery to clear my head.",
+          "ko": "직원분들도 항상 친절하고, 그곳에서 한 시간을 보내면 머리를 식힐 수 있는 멋진 기분 전환이 됩니다."
         }
       ]
     },
     {
       "step": "Q2. 카페/상점에서 주로 하는 일 & 쇼핑 습관",
       "question": "What do you usually do when you go out to cafes or shopping areas on weekends?",
+      "questionKo": "주말에 카페나 상점가에 외출할 때 주로 무엇을 하시나요?",
       "blocks": [
         {
           "label": "① 도입 (가벼운 외출 루틴)",
@@ -55,7 +72,8 @@
             "grab a coffee",
             "browse around"
           ],
-          "text": "On weekend afternoons, I like to step out for a couple of hours to grab a coffee and do some light shopping nearby."
+          "text": "On weekend afternoons, I like to step out for a couple of hours to grab a coffee and do some light shopping nearby.",
+          "ko": "주말 오후에는 두어 시간 정도 밖으로 나가 커피를 한 잔 마시고 근처에서 가벼운 쇼핑을 하는 것을 좋아합니다."
         },
         {
           "label": "② 핵심 디테일 (카페 활동 + 생필품 쇼핑)",
@@ -65,7 +83,8 @@
             "grocery store",
             "practical items"
           ],
-          "text": "First, I sit at the cafe for about an hour to read articles or organize my notes for the upcoming week. On my way back home, I usually stop by a local grocery store or lifestyle shop to pick up fresh fruit, snacks, and practical household items."
+          "text": "First, I sit at the cafe for about an hour to read articles or organize my notes for the upcoming week. On my way back home, I usually stop by a local grocery store or lifestyle shop to pick up fresh fruit, snacks, and practical household items.",
+          "ko": "먼저 카페에 한 시간 정도 앉아 기사를 읽거나 다가오는 한 주를 위한 메모를 정리합니다. 집으로 돌아오는 길에는 보통 동네 식료품점이나 생활용품점에 들러 신선한 과일과 간식, 실용적인 생필품을 삽니다."
         },
         {
           "label": "③ 마무리 (균형 잡힌 주말)",
@@ -73,13 +92,15 @@
             "productive yet relaxing",
             "step outside"
           ],
-          "text": "This simple routine makes my weekend feel both productive and relaxing without having to travel far."
+          "text": "This simple routine makes my weekend feel both productive and relaxing without having to travel far.",
+          "ko": "이 단순한 루틴 덕분에 멀리 이동하지 않고도 주말이 생산적이면서도 편안하게 느껴집니다."
         }
       ]
     },
     {
       "step": "Q3. 최근 방문에서 기억에 남는 일",
       "question": "Tell me about a memorable experience you had at a cafe or store recently.",
+      "questionKo": "최근에 카페나 상점에서 겪었던 기억에 남는 경험에 대해 말씀해 주세요.",
       "blocks": [
         {
           "label": "① 도입 (방문 계기)",
@@ -88,7 +109,8 @@
             "new seasonal menu",
             "quiet corner"
           ],
-          "text": "A couple of weeks ago, I stopped by my favorite cafe on a rainy afternoon to get out of the house for a bit."
+          "text": "A couple of weeks ago, I stopped by my favorite cafe on a rainy afternoon to get out of the house for a bit.",
+          "ko": "몇 주 전, 비 오는 오후에 잠시 집 밖으로 바람을 쐬러 단골 카페에 들렀습니다."
         },
         {
           "label": "② 핵심 디테일 (특별했던 에피소드)",
@@ -97,7 +119,8 @@
             "hand-drip coffee",
             "rain against the window"
           ],
-          "text": "Since it was quieter than usual because of the rain, the barista kindly recommended a new single-origin hand-drip coffee and let me sample a small cup first. Listening to the sound of rain against the window while enjoying that rich aroma was surprisingly peaceful."
+          "text": "Since it was quieter than usual because of the rain, the barista kindly recommended a new single-origin hand-drip coffee and let me sample a small cup first. Listening to the sound of rain against the window while enjoying that rich aroma was surprisingly peaceful.",
+          "ko": "비 때문에 평소보다 조용했던 덕분에 바리스타분이 친절하게 새로운 싱글 오리진 핸드드립 커피를 추천해 주시고 먼저 작은 잔으로 시음해 보게 해주셨습니다. 그 풍부한 향을 즐기며 창문을 두드리는 빗소리를 듣는 것이 놀라울 정도로 평화로웠습니다."
         },
         {
           "label": "③ 마무리 (여운)",
@@ -105,7 +128,8 @@
             "small moments",
             "memorable afternoon"
           ],
-          "text": "Nothing dramatic happened, but it reminded me how much joy those small, quiet moments can bring."
+          "text": "Nothing dramatic happened, but it reminded me how much joy those small, quiet moments can bring.",
+          "ko": "극적인 일이 일어난 것은 아니었지만, 작고 조용한 순간들이 얼마나 큰 기쁨을 줄 수 있는지 다시금 깨닫게 해주었습니다."
         }
       ]
     }

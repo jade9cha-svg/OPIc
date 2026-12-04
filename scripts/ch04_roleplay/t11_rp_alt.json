@@ -4,15 +4,28 @@
   "title": "RP 2단계: 일정 차질·제품 문제 대안 제시하기",
   "strategy": "12번 롤플레이는 [상황 설명 + 진심 어린 사과 + 구체적인 대안 2가지 제시] 구조만 지키면 IM2+ 점수를 안정적으로 확보할 수 있습니다.",
   "universalPhrases": [
-    "I'm really sorry to tell you this, but something unexpected came up.",
-    "To make up for this inconvenience, I'd like to offer two options.",
-    "Option one is..., and option two is...",
-    "Please let me know whichever works best for you."
+    {
+      "en": "I'm really sorry to tell you this, but something unexpected came up.",
+      "ko": "이런 말씀을 드려 정말 죄송하지만, 예상치 못한 일이 생겼습니다."
+    },
+    {
+      "en": "To make up for this inconvenience, I'd like to offer two options.",
+      "ko": "이 불편을 만회하기 위해 두 가지 대안을 제안하고 싶습니다."
+    },
+    {
+      "en": "Option one is..., and option two is...",
+      "ko": "첫 번째 선택지는 ~이고, 두 번째 선택지는 ~입니다."
+    },
+    {
+      "en": "Please let me know whichever works best for you.",
+      "ko": "어느 쪽이든 가장 편하신 방법을 알려주세요."
+    }
   ],
   "combos": [
     {
       "step": "Q1. 약속 취소/제품 문제 발생 및 대안 2가지 제시",
       "question": "I'm sorry, there is a problem you need to resolve. You promised to help a friend or coworker with an important task today, but an urgent issue came up. Leave a message explaining the situation and offering two or three alternatives.",
+      "questionKo": "죄송하지만 해결해야 할 문제가 생겼습니다. 오늘 친구나 동료의 중요한 일을 도와주기로 약속했는데 급한 일이 생겼습니다. 상황을 설명하고 두세 가지 대안을 제시하는 메시지를 남겨주세요.",
       "blocks": [
         {
           "label": "① 도입 (사과 및 불가피한 상황 설명)",
@@ -21,7 +34,8 @@
             "urgent matter came up",
             "won't be able to make it"
           ],
-          "text": "Hi, it's me. I'm really sorry to call you at the last minute, but an urgent matter just came up at work, so I won't be able to meet you at our scheduled time today."
+          "text": "Hi, it's me. I'm really sorry to call you at the last minute, but an urgent matter just came up at work, so I won't be able to meet you at our scheduled time today.",
+          "ko": "안녕, 나야. 임박해서 전화하게 되어 정말 미안한데, 방금 회사에 급한 일이 생겨서 오늘 우리가 약속한 시간에 못 만날 것 같아."
         },
         {
           "label": "② 핵심 디테일 (대안 1 + 대안 2 제시)",
@@ -31,7 +45,8 @@
             "second option",
             "online video call"
           ],
-          "text": "I know you were counting on my help, so I'd like to suggest two alternatives. First, we could reschedule and meet tomorrow evening around six o'clock, and I'll treat you to dinner to make up for it. Second, if you need to finish it tonight, we can jump on a quick online video call after nine o'clock and go through it together."
+          "text": "I know you were counting on my help, so I'd like to suggest two alternatives. First, we could reschedule and meet tomorrow evening around six o'clock, and I'll treat you to dinner to make up for it. Second, if you need to finish it tonight, we can jump on a quick online video call after nine o'clock and go through it together.",
+          "ko": "네가 내 도움을 기대하고 있었다는 걸 알기 때문에 두 가지 대안을 제안하고 싶어. 첫째로 일정을 다시 잡아서 내일 저녁 6시쯤 만나는 건데, 미안한 마음을 담아 내가 저녁을 살게. 둘째로 만약 오늘 밤 안에 끝내야 한다면, 9시 이후에 온라인 화상 통화로 잠깐 연결해서 같이 살펴볼 수도 있어."
         },
         {
           "label": "③ 마무리 (선택 요청 및 재사과)",
@@ -40,7 +55,8 @@
             "let me know",
             "works best"
           ],
-          "text": "Again, I truly apologize for the sudden change. Please text or call me back and let me know whichever option works best for you."
+          "text": "Again, I truly apologize for the sudden change. Please text or call me back and let me know whichever option works best for you.",
+          "ko": "갑작스러운 변경에 대해 다시 한번 진심으로 사과할게. 문자나 전화로 어느 쪽이 가장 편한지 알려줘."
         }
       ]
     }

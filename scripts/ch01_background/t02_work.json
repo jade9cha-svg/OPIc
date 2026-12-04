@@ -4,15 +4,28 @@
   "title": "직장 업무 & 제품 디자인 프로젝트 흐름",
   "strategy": "전문 공학 용어를 쓰면 말이 꼬이기 쉽습니다. '아이디어 구상 → 3D 형태 작업 → 엔지니어와 소통 → 테스트'라는 쉬운 동사 중심 흐름으로 어떤 업무 질문에도 그대로 활용하세요.",
   "universalPhrases": [
-    "My main responsibility is to...",
-    "I work closely with the engineering team to...",
-    "We go through several rounds of prototypes and feedback.",
-    "Seeing a rough idea turn into a real product is the best part."
+    {
+      "en": "My main responsibility is to...",
+      "ko": "저의 주된 업무는 ~하는 것입니다."
+    },
+    {
+      "en": "I work closely with the engineering team to...",
+      "ko": "저는 ~하기 위해 엔지니어링 팀과 긴밀히 협업합니다."
+    },
+    {
+      "en": "We go through several rounds of prototypes and feedback.",
+      "ko": "우리는 여러 차례의 시제품 제작과 피드백 과정을 거칩니다."
+    },
+    {
+      "en": "Seeing a rough idea turn into a real product is the best part.",
+      "ko": "막연한 아이디어가 실제 제품으로 구현되는 것을 보는 것이 가장 보람찬 순간입니다."
+    }
   ],
   "combos": [
     {
       "step": "Q1. 현재/최근 직무와 하루 일과 묘사",
       "question": "Tell me about your work experience and what your typical workday looks like.",
+      "questionKo": "본인의 업무 경험과 일반적인 하루 일과가 어떤 모습인지 말씀해 주세요.",
       "blocks": [
         {
           "label": "① 도입 (역할 정의)",
@@ -21,7 +34,8 @@
             "visual appearance",
             "usability"
           ],
-          "text": "As a product designer, my main job is to design the exterior shape and overall user experience of various devices. Rather than handling complex internal circuitry, I focus on how a product looks, feels in the hand, and works smoothly for the user."
+          "text": "As a product designer, my main job is to design the exterior shape and overall user experience of various devices. Rather than handling complex internal circuitry, I focus on how a product looks, feels in the hand, and works smoothly for the user.",
+          "ko": "제품 디자이너로서 저의 주된 역할은 다양한 기기의 외형과 전반적인 사용자 경험을 디자인하는 것입니다. 복잡한 내부 회로를 다루기보다는 제품이 어떻게 보이고, 손에 쥐었을 때 어떤 느낌이며, 사용자에게 얼마나 매끄럽게 작동하는지에 집중합니다."
         },
         {
           "label": "② 핵심 디테일 (하루 일과 & 협업 흐름)",
@@ -31,7 +45,8 @@
             "engineering team",
             "review prototypes"
           ],
-          "text": "On a typical workday, I usually start my morning by checking messages and reviewing the project schedule with my teammates. Most of my afternoon is spent creating 3D models on my computer and testing different design options. Since every product needs to be manufactured properly, I spend a lot of time talking directly with mechanical engineers to adjust sizes and details."
+          "text": "On a typical workday, I usually start my morning by checking messages and reviewing the project schedule with my teammates. Most of my afternoon is spent creating 3D models on my computer and testing different design options. Since every product needs to be manufactured properly, I spend a lot of time talking directly with mechanical engineers to adjust sizes and details.",
+          "ko": "보통 근무일에는 아침에 메시지를 확인하고 팀원들과 프로젝트 일정을 점검하며 하루를 시작합니다. 오후 시간의 대부분은 컴퓨터로 3D 모델링을 하고 다양한 디자인 옵션을 테스트하는 데 보냅니다. 모든 제품은 제대로 양산되어야 하므로, 기구 설계 엔지니어들과 직접 대화하며 치수와 디테일을 조율하는 데 많은 시간을 씁니다."
         },
         {
           "label": "③ 마무리 (보람 및 요약)",
@@ -40,13 +55,15 @@
             "final product",
             "rewarding"
           ],
-          "text": "Even though deadlines can get a bit hectic at times, seeing an initial sketch turn into a real, working product always makes the effort worthwhile."
+          "text": "Even though deadlines can get a bit hectic at times, seeing an initial sketch turn into a real, working product always makes the effort worthwhile.",
+          "ko": "마감 일정이 때때로 조금 정신없을 때도 있지만, 초기 스케치가 실제로 작동하는 제품으로 탄생하는 것을 보면 언제나 그 노력이 가치 있게 느껴집니다."
         }
       ]
     },
     {
       "step": "Q2. 협업 및 프로젝트 진행 방식",
       "question": "How do you usually collaborate with your coworkers when starting a new project?",
+      "questionKo": "새로운 프로젝트를 시작할 때 동료들과 주로 어떻게 협업하시나요?",
       "blocks": [
         {
           "label": "① 도입 (초기 아이디어 공유)",
@@ -55,7 +72,8 @@
             "target users",
             "clear direction"
           ],
-          "text": "Whenever we kick off a new project, we always begin with a quick brainstorming session to align on our goals. We talk about who the target users are and what inconveniences we want to fix."
+          "text": "Whenever we kick off a new project, we always begin with a quick brainstorming session to align on our goals. We talk about who the target users are and what inconveniences we want to fix.",
+          "ko": "새 프로젝트를 시작할 때마다 우리는 항상 목표를 맞추기 위해 짧은 브레인스토밍 회의로 시작합니다. 타깃 사용자가 누구인지, 어떤 불편함을 해결하고 싶은지에 대해 이야기를 나눕니다."
         },
         {
           "label": "② 핵심 디테일 (프로토타입 & 피드백 반복)",
@@ -64,7 +82,8 @@
             "3D-printed samples",
             "spot issues early"
           ],
-          "text": "After that, I prepare a few simple visual concepts and 3D-printed samples so everyone can actually hold and look at the shape. Having a physical sample makes communication much faster because teammates from different backgrounds can easily share honest feedback and spot small issues early."
+          "text": "After that, I prepare a few simple visual concepts and 3D-printed samples so everyone can actually hold and look at the shape. Having a physical sample makes communication much faster because teammates from different backgrounds can easily share honest feedback and spot small issues early.",
+          "ko": "그다음에는 모두가 실제로 형태를 쥐어보고 살펴볼 수 있도록 간단한 시각 콘셉트와 3D 프린팅 샘플을 준비합니다. 실물 샘플이 있으면 서로 다른 배경을 가진 팀원들도 솔직한 피드백을 쉽게 나누고 작은 문제점들을 초기에 발견할 수 있어서 소통이 훨씬 빨라집니다."
         },
         {
           "label": "③ 마무리 (장점 정리)",
@@ -73,13 +92,15 @@
             "save time",
             "smooth teamwork"
           ],
-          "text": "By repeating this step-by-step review process, we avoid major mistakes later on and keep the teamwork running smoothly."
+          "text": "By repeating this step-by-step review process, we avoid major mistakes later on and keep the teamwork running smoothly.",
+          "ko": "이러한 단계별 검토 과정을 반복함으로써 나중에 발생할 큰 실수를 피하고 팀워크를 원활하게 유지할 수 있습니다."
         }
       ]
     },
     {
       "step": "Q3. 기억에 남는 프로젝트 / 성취 경험",
       "question": "Tell me about a memorable project you worked on and why it stood out to you.",
+      "questionKo": "참여했던 프로젝트 중 기억에 남는 것과 그것이 특별했던 이유를 말씀해 주세요.",
       "blocks": [
         {
           "label": "① 도입 (프로젝트 배경)",
@@ -88,7 +109,8 @@
             "tight deadline",
             "compact device"
           ],
-          "text": "One project that really stands out happened back when I was working with a small startup team. We had to prepare a compact, user-friendly device under a very tight schedule."
+          "text": "One project that really stands out happened back when I was working with a small startup team. We had to prepare a compact, user-friendly device under a very tight schedule.",
+          "ko": "가장 기억에 남는 프로젝트 중 하나는 작은 스타트업 팀과 함께 일하던 시절에 있었습니다. 매우 빠듯한 일정 속에 작고 사용하기 편한 기기를 준비해야 했습니다."
         },
         {
           "label": "② 핵심 디테일 (문제 발생 및 해결 과정)",
@@ -97,7 +119,8 @@
             "redesigned the grip",
             "user testing"
           ],
-          "text": "At first, our early sample felt a bit too bulky and uncomfortable to hold for a long time. Instead of giving up on the schedule, I quickly redesigned the curved grip and tested three different versions with colleagues over two days. That small adjustment made a huge difference in comfort and balance."
+          "text": "At first, our early sample felt a bit too bulky and uncomfortable to hold for a long time. Instead of giving up on the schedule, I quickly redesigned the curved grip and tested three different versions with colleagues over two days. That small adjustment made a huge difference in comfort and balance.",
+          "ko": "처음에는 초기 샘플이 다소 크고 투박해서 오래 쥐고 있기에 불편했습니다. 일정을 포기하는 대신 저는 곡면 그립 부분을 빠르게 다시 디자인했고, 이틀 동안 동료들과 세 가지 다른 버전을 테스트했습니다. 그 작은 조정이 편안함과 무게 균형에 엄청난 차이를 만들어냈습니다."
         },
         {
           "label": "③ 마무리 (배운 점)",
@@ -106,7 +129,8 @@
             "user feedback",
             "valuable lesson"
           ],
-          "text": "That experience taught me that paying attention to small details and listening to real user feedback can completely transform a product."
+          "text": "That experience taught me that paying attention to small details and listening to real user feedback can completely transform a product.",
+          "ko": "그 경험을 통해 작은 디테일에 주의를 기울이고 실제 사용자의 피드백에 귀를 기울이는 것이 제품을 완전히 탈바꿈시킬 수 있다는 점을 배웠습니다."
         }
       ]
     }

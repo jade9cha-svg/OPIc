@@ -4,15 +4,28 @@
   "title": "RP 1단계: 예약·구매·이용 정보 문의하기",
   "strategy": "11번 롤플레이는 상대방에게 질문 3~4개를 자연스럽게 던지는 것이 핵심입니다. [영업시간/일정 → 비용/할인 → 예약/준비물] 만능 질문 세트를 입에 붙여두세요.",
   "universalPhrases": [
-    "Hi, I'm calling to ask a few quick questions about...",
-    "First, could you tell me what your operating hours are?",
-    "Second, how much does it cost, and are there any discounts available?",
-    "Lastly, do I need to make a reservation in advance?"
+    {
+      "en": "Hi, I'm calling to ask a few quick questions about...",
+      "ko": "안녕하세요, ~에 대해 몇 가지 간단한 질문을 드리려고 전화했습니다."
+    },
+    {
+      "en": "First, could you tell me what your operating hours are?",
+      "ko": "먼저, 운영 시간이 어떻게 되는지 알려주시겠어요?"
+    },
+    {
+      "en": "Second, how much does it cost, and are there any discounts available?",
+      "ko": "둘째로, 비용은 얼마이고 이용 가능한 할인이 있나요?"
+    },
+    {
+      "en": "Lastly, do I need to make a reservation in advance?",
+      "ko": "마지막으로, 미리 예약을 해야 하나요?"
+    }
   ],
   "combos": [
     {
       "step": "Q1. 상점/시설/서비스 이용 문의 롤플레이",
       "question": "I'd like to give you a situation and ask you to act it out. You want to visit a local fitness center or studio for the first time. Call the front desk and ask three or four questions to get the information you need.",
+      "questionKo": "상황을 하나 드릴 테니 연기해 보세요. 동네 피트니스 센터나 스튜디오에 처음 방문하려고 합니다. 안내 데스크에 전화해서 필요한 정보를 얻기 위해 서너 가지 질문을 해보세요.",
       "blocks": [
         {
           "label": "① 도입 (인사 및 전화 목적)",
@@ -20,7 +33,8 @@
             "calling to get some information",
             "first-time visitor"
           ],
-          "text": "Hello! I'm calling to get some information because I'm interested in visiting your place for the first time this week. Do you have a quick moment to answer a few questions?"
+          "text": "Hello! I'm calling to get some information because I'm interested in visiting your place for the first time this week. Do you have a quick moment to answer a few questions?",
+          "ko": "안녕하세요! 이번 주에 그곳을 처음 방문해 보고 싶어서 몇 가지 정보를 얻으려고 전화드렸습니다. 잠시 몇 가지 질문에 답해주실 수 있을까요?"
         },
         {
           "label": "② 핵심 디테일 (만능 질문 3종: 시간 · 가격 · 예약/준비물)",
@@ -30,7 +44,8 @@
             "free trial",
             "reservation in advance"
           ],
-          "text": "First, could you tell me what your operating hours are on weekdays and weekends? Second, how much does a one-month pass cost, and do you offer a free trial session for beginners? Finally, do I need to make a reservation in advance, and is there anything specific I should bring with me?"
+          "text": "First, could you tell me what your operating hours are on weekdays and weekends? Second, how much does a one-month pass cost, and do you offer a free trial session for beginners? Finally, do I need to make a reservation in advance, and is there anything specific I should bring with me?",
+          "ko": "첫째, 평일과 주말 운영 시간이 어떻게 되는지 알려주시겠어요? 둘째, 1개월 이용권 가격은 얼마이고 초보자를 위한 무료 체험 세션도 제공하나요? 마지막으로 미리 예약을 해야 하는지, 그리고 특별히 챙겨가야 할 준비물이 있는지 궁금합니다."
         },
         {
           "label": "③ 마무리 (감사 인사)",
@@ -39,7 +54,8 @@
             "visit soon",
             "thank you"
           ],
-          "text": "That sounds great. Thank you so much for your help, and I'll probably stop by later this week!"
+          "text": "That sounds great. Thank you so much for your help, and I'll probably stop by later this week!",
+          "ko": "정말 좋네요. 친절히 안내해 주셔서 정말 감사하고, 아마 이번 주 후반에 들르겠습니다!"
         }
       ]
     }
